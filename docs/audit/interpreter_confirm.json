@@ -1,0 +1,67 @@
+{
+ "tensorflow": "2.22.0-rc0",
+ "keras": "3.16.0.dev2026112703",
+ "input": [
+  {
+   "index": 0,
+   "name": "serving_default_keras_tensor:0",
+   "shape": [
+    1,
+    187,
+    1
+   ],
+   "dtype": "int8",
+   "scale": [
+    0.030882352963089943
+   ],
+   "zero_point": [
+    -128
+   ],
+   "quantized_dimension": 0
+  }
+ ],
+ "output": [
+  {
+   "index": 17,
+   "name": "StatefulPartitionedCall_1:0",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "int8",
+   "scale": [
+    0.00390625
+   ],
+   "zero_point": [
+    -128
+   ],
+   "quantized_dimension": 0
+  }
+ ],
+ "flatbuffer_parser_vs_interpreter_mismatches": [],
+ "n_tensors": 18,
+ "ops": [
+  "SHAPE",
+  "STRIDED_SLICE",
+  "PACK",
+  "RESHAPE",
+  "FULLY_CONNECTED",
+  "FULLY_CONNECTED",
+  "FULLY_CONNECTED",
+  "LOGISTIC",
+  "DELEGATE"
+ ],
+ "int8_test_accuracy": 0.7783333333333333,
+ "int8_output_q_range": [
+  -123,
+  127
+ ],
+ "h5_load": "ok",
+ "float32_test_accuracy": 0.775,
+ "abs_diff_prob_float32_vs_int8": {
+  "max": 0.022224903106689453,
+  "mean": 0.004412214908127984,
+  "p99": 0.01729086279869079
+ },
+ "class_disagreements": 2
+}

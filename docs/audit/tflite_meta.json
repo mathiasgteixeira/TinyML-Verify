@@ -1,0 +1,755 @@
+{
+ "file": "artefatos/modelo_cardiaco_int8.tflite",
+ "sha256": "a09bca3725c998697cb5498973bde0f62f7f0980c2523db5952a87c6ab5027be",
+ "size": 11328,
+ "identifier": "TFL3",
+ "schema_version": 3,
+ "description": "MLIR Converted.",
+ "operator_codes": [
+  {
+   "code": 77,
+   "name": "77",
+   "version": 1
+  },
+  {
+   "code": 45,
+   "name": "45",
+   "version": 1
+  },
+  {
+   "code": 83,
+   "name": "83",
+   "version": 1
+  },
+  {
+   "code": 22,
+   "name": "RESHAPE",
+   "version": 1
+  },
+  {
+   "code": 9,
+   "name": "FULLY_CONNECTED",
+   "version": 4
+  },
+  {
+   "code": 14,
+   "name": "LOGISTIC",
+   "version": 2
+  }
+ ],
+ "n_subgraphs": 1,
+ "tensors": [
+  {
+   "index": 0,
+   "name": "serving_default_keras_tensor:0",
+   "shape": [
+    1,
+    187,
+    1
+   ],
+   "dtype": "INT8",
+   "buffer": 1,
+   "has_data": false,
+   "quantization": {
+    "scale": [
+     0.030882352963089943
+    ],
+    "zero_point": [
+     -128
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": null,
+   "data_max": null
+  },
+  {
+   "index": 1,
+   "name": "arith.constant1",
+   "shape": [
+    1
+   ],
+   "dtype": "INT32",
+   "buffer": 2,
+   "has_data": true,
+   "quantization": {
+    "scale": null,
+    "zero_point": null,
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": 0.0,
+   "data_max": 0.0
+  },
+  {
+   "index": 2,
+   "name": "arith.constant",
+   "shape": [
+    1
+   ],
+   "dtype": "INT32",
+   "buffer": 3,
+   "has_data": true,
+   "quantization": {
+    "scale": null,
+    "zero_point": null,
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": 1.0,
+   "data_max": 1.0
+  },
+  {
+   "index": 3,
+   "name": "sequential/flatten/Reshape/shape/1",
+   "shape": [],
+   "dtype": "INT32",
+   "buffer": 4,
+   "has_data": true,
+   "quantization": {
+    "scale": null,
+    "zero_point": null,
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": 187.0,
+   "data_max": 187.0
+  },
+  {
+   "index": 4,
+   "name": "sequential/output/BiasAdd/ReadVariableOp",
+   "shape": [
+    1
+   ],
+   "dtype": "INT32",
+   "buffer": 5,
+   "has_data": true,
+   "quantization": {
+    "scale": [
+     0.00015869496564846486
+    ],
+    "zero_point": [
+     0
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": -459.0,
+   "data_max": -459.0
+  },
+  {
+   "index": 5,
+   "name": "sequential/output/MatMul",
+   "shape": [
+    1,
+    16
+   ],
+   "dtype": "INT8",
+   "buffer": 6,
+   "has_data": true,
+   "quantization": {
+    "scale": [
+     0.004526060074567795
+    ],
+    "zero_point": [
+     0
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": -127.0,
+   "data_max": 127.0
+  },
+  {
+   "index": 6,
+   "name": "sequential/dense_2/BiasAdd/ReadVariableOp",
+   "shape": [
+    16
+   ],
+   "dtype": "INT32",
+   "buffer": 7,
+   "has_data": true,
+   "quantization": {
+    "scale": [
+     0.00024981104070320725,
+     0.00014981946151237935,
+     0.00018841258133761585,
+     0.00012997638259548694,
+     0.00013963968376629055,
+     0.00013491956633515656,
+     0.00014338450273498893,
+     0.00014206510968506336,
+     0.00016067757678683847,
+     0.00015310244634747505,
+     0.00016654453065712005,
+     0.00020306608348619193,
+     0.00013483554357662797,
+     0.0001350136735709384,
+     0.00014026080316398293,
+     0.00029376361635513604
+    ],
+    "zero_point": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": -685.0,
+   "data_max": 484.0
+  },
+  {
+   "index": 7,
+   "name": "sequential/dense_2/MatMul",
+   "shape": [
+    16,
+    32
+   ],
+   "dtype": "INT8",
+   "buffer": 8,
+   "has_data": true,
+   "quantization": {
+    "scale": [
+     0.004815892782062292,
+     0.0028882408514618874,
+     0.003632244421169162,
+     0.002505703130736947,
+     0.0026919934898614883,
+     0.0026009983848780394,
+     0.0027641868218779564,
+     0.0027387512382119894,
+     0.003097565146163106,
+     0.0029515307396650314,
+     0.003210668917745352,
+     0.0039147366769611835,
+     0.0025993785820901394,
+     0.0026028126012533903,
+     0.002703967737033963,
+     0.005663216579705477
+    ],
+    "zero_point": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": -127.0,
+   "data_max": 127.0
+  },
+  {
+   "index": 8,
+   "name": "sequential/dense_1/BiasAdd/ReadVariableOp",
+   "shape": [
+    32
+   ],
+   "dtype": "INT32",
+   "buffer": 9,
+   "has_data": true,
+   "quantization": {
+    "scale": [
+     5.095027154311538e-05,
+     5.3345862397691235e-05,
+     4.0558948967373e-05,
+     4.1822149796644226e-05,
+     4.2362677049823105e-05,
+     4.62707357655745e-05,
+     5.06989163113758e-05,
+     4.533127139438875e-05,
+     4.450692722457461e-05,
+     4.022509165224619e-05,
+     4.1433519072597846e-05,
+     4.149051892454736e-05,
+     4.7143632400548086e-05,
+     5.2775190852116793e-05,
+     4.009809345006943e-05,
+     3.9738439227221534e-05,
+     4.073567106388509e-05,
+     4.0232931496575475e-05,
+     4.632382115232758e-05,
+     4.638520476873964e-05,
+     4.738350980915129e-05,
+     4.1059563955059275e-05,
+     4.144314516452141e-05,
+     3.9861777622718364e-05,
+     3.9870981709100306e-05,
+     4.1033668821910396e-05,
+     4.1084695112658665e-05,
+     6.705340638291091e-05,
+     4.473900480661541e-05,
+     4.231673665344715e-05,
+     4.6772267523920164e-05,
+     4.480587085708976e-05
+    ],
+    "zero_point": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": -1663.0,
+   "data_max": 1659.0
+  },
+  {
+   "index": 9,
+   "name": "sequential/dense_1/MatMul",
+   "shape": [
+    32,
+    187
+   ],
+   "dtype": "INT8",
+   "buffer": 10,
+   "has_data": true,
+   "quantization": {
+    "scale": [
+     0.0016498182667419314,
+     0.001727389870211482,
+     0.0013133373577147722,
+     0.001354241045191884,
+     0.00137174385599792,
+     0.0014982904540374875,
+     0.0016416792059317231,
+     0.0014678697334602475,
+     0.001441176631487906,
+     0.0013025267980992794,
+     0.001341656781733036,
+     0.001343502546660602,
+     0.0015265557449311018,
+     0.0017089109169319272,
+     0.001298414426855743,
+     0.00128676847089082,
+     0.001319059869274497,
+     0.0013027805835008621,
+     0.001500009442679584,
+     0.0015019971178844571,
+     0.0015343232080340385,
+     0.0013295478420332074,
+     0.0013419685419648886,
+     0.0012907623313367367,
+     0.0012910603545606136,
+     0.001328709302470088,
+     0.0013303615851327777,
+     0.0021712530869990587,
+     0.0014486915897578,
+     0.0013702561846002936,
+     0.0015145305078476667,
+     0.0014508567983284593
+    ],
+    "zero_point": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": -127.0,
+   "data_max": 127.0
+  },
+  {
+   "index": 10,
+   "name": "sequential/flatten/Shape",
+   "shape": [
+    3
+   ],
+   "dtype": "INT32",
+   "buffer": 11,
+   "has_data": false,
+   "quantization": {
+    "scale": null,
+    "zero_point": null,
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": null,
+   "data_max": null
+  },
+  {
+   "index": 11,
+   "name": "sequential/flatten/strided_slice",
+   "shape": [],
+   "dtype": "INT32",
+   "buffer": 12,
+   "has_data": false,
+   "quantization": {
+    "scale": null,
+    "zero_point": null,
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": null,
+   "data_max": null
+  },
+  {
+   "index": 12,
+   "name": "sequential/flatten/Reshape/shape",
+   "shape": [
+    2
+   ],
+   "dtype": "INT32",
+   "buffer": 13,
+   "has_data": false,
+   "quantization": {
+    "scale": null,
+    "zero_point": null,
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": null,
+   "data_max": null
+  },
+  {
+   "index": 13,
+   "name": "sequential/flatten/Reshape",
+   "shape": [
+    1,
+    187
+   ],
+   "dtype": "INT8",
+   "buffer": 14,
+   "has_data": false,
+   "quantization": {
+    "scale": [
+     0.030882352963089943
+    ],
+    "zero_point": [
+     -128
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": null,
+   "data_max": null
+  },
+  {
+   "index": 14,
+   "name": "sequential/dense_1/MatMul;sequential/dense_1/Relu;sequential/dense_1/BiasAdd",
+   "shape": [
+    1,
+    32
+   ],
+   "dtype": "INT8",
+   "buffer": 15,
+   "has_data": false,
+   "quantization": {
+    "scale": [
+     0.051872219890356064
+    ],
+    "zero_point": [
+     -128
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": null,
+   "data_max": null
+  },
+  {
+   "index": 15,
+   "name": "sequential/dense_2/MatMul;sequential/dense_2/Relu;sequential/dense_2/BiasAdd",
+   "shape": [
+    1,
+    16
+   ],
+   "dtype": "INT8",
+   "buffer": 16,
+   "has_data": false,
+   "quantization": {
+    "scale": [
+     0.03506249561905861
+    ],
+    "zero_point": [
+     -128
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": null,
+   "data_max": null
+  },
+  {
+   "index": 16,
+   "name": "sequential/output/MatMul;sequential/output/BiasAdd",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "INT8",
+   "buffer": 17,
+   "has_data": false,
+   "quantization": {
+    "scale": [
+     0.04208497330546379
+    ],
+    "zero_point": [
+     -33
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": null,
+   "data_max": null
+  },
+  {
+   "index": 17,
+   "name": "StatefulPartitionedCall_1:0",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "INT8",
+   "buffer": 18,
+   "has_data": false,
+   "quantization": {
+    "scale": [
+     0.00390625
+    ],
+    "zero_point": [
+     -128
+    ],
+    "min": null,
+    "max": null,
+    "quantized_dimension": 0
+   },
+   "data_min": null,
+   "data_max": null
+  }
+ ],
+ "inputs": [
+  0
+ ],
+ "outputs": [
+  17
+ ],
+ "operators": [
+  {
+   "op": "77",
+   "inputs": [
+    0
+   ],
+   "outputs": [
+    10
+   ],
+   "options_type": 55,
+   "options": {}
+  },
+  {
+   "op": "45",
+   "inputs": [
+    10,
+    1,
+    2,
+    2
+   ],
+   "outputs": [
+    11
+   ],
+   "options_type": 32,
+   "options": {}
+  },
+  {
+   "op": "83",
+   "inputs": [
+    11,
+    3
+   ],
+   "outputs": [
+    12
+   ],
+   "options_type": 59,
+   "options": {}
+  },
+  {
+   "op": "RESHAPE",
+   "inputs": [
+    0,
+    12
+   ],
+   "outputs": [
+    13
+   ],
+   "options_type": 0,
+   "options": {}
+  },
+  {
+   "op": "FULLY_CONNECTED",
+   "inputs": [
+    13,
+    9,
+    8
+   ],
+   "outputs": [
+    14
+   ],
+   "options_type": 8,
+   "options": {
+    "fused_activation": "RELU",
+    "weights_format": 0,
+    "keep_num_dims": false,
+    "asymmetric_quantize_inputs": false
+   }
+  },
+  {
+   "op": "FULLY_CONNECTED",
+   "inputs": [
+    14,
+    7,
+    6
+   ],
+   "outputs": [
+    15
+   ],
+   "options_type": 8,
+   "options": {
+    "fused_activation": "RELU",
+    "weights_format": 0,
+    "keep_num_dims": false,
+    "asymmetric_quantize_inputs": false
+   }
+  },
+  {
+   "op": "FULLY_CONNECTED",
+   "inputs": [
+    15,
+    5,
+    4
+   ],
+   "outputs": [
+    16
+   ],
+   "options_type": 8,
+   "options": {
+    "fused_activation": "NONE",
+    "weights_format": 0,
+    "keep_num_dims": false,
+    "asymmetric_quantize_inputs": false
+   }
+  },
+  {
+   "op": "LOGISTIC",
+   "inputs": [
+    16
+   ],
+   "outputs": [
+    17
+   ],
+   "options_type": 0,
+   "options": {}
+  }
+ ],
+ "metadata": [
+  {
+   "name": "min_runtime_version",
+   "value": "1.14.0"
+  },
+  {
+   "name": "CONVERSION_METADATA",
+   "value": "\f\u0000\u0000\u0000\b\u0000\u000e\u0000\b\u0000\u0004\u0000\b\u0000\u0000\u0000\u0010\u0000\u0000\u0000(\u0000\u0000\u0000\u0000\u0000\u0006\u0000\b\u0000\u0004\u0000\u0006\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0001\u0000\u0000\u0000\ufffd\u0003\u0000\u0000\f\u0000\u001c\u0000\u0018\u0000\u0014\u0000\u0010\u0000\u0004\u0000\f\u0000\u0000\u0000,E\u0783\ufffdW\u0010\ufffd\u0000\u0000\u0000\u0000\u0002\u0000\u0000\u0000\u0002\u0000\u0000\u0000\u0004\u0000\u0000\u0000\n\u0000\u0000\u00002.22.0-rc0"
+  }
+ ]
+}

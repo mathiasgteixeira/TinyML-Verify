@@ -1,0 +1,18 @@
+# Ambiente Python (recriável via docs/audit/python-freeze.txt)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Builds PlatformIO / ESP-IDF
+.pio/
+build/
+sdkconfig.old
+
+# Saídas regeneráveis da auditoria
+docs/audit/*.npz
+
+# Editor / SO
+/.vscode/
+Thumbs.db
+.DS_Store

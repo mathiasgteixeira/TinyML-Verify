@@ -1,0 +1,25 @@
+=== 1. Camada de Saída (Sucesso - Domínio INT8 Completo) ===
+Generated 484 VCC(s), 202 remaining after simplification (254 assignments)
+Runtime decision procedure: 3.110s
+** 0 of 24 properties failed, 24 passed
+VERIFICATION SUCCESSFUL
+
+=== 2. Camada 2 Monolítica (Timeout - 1.219 VCCs restantes) ===
+[Solver: Bitwuzla 0.9.0]
+Generated 4125 VCC(s), 1219 remaining after simplification (1798 assignments)
+Solving with solver Bitwuzla 0.9.0
+ERROR: Timed out
+
+[Solver: Z3 v4.13.3]
+Generated 4125 VCC(s), 1219 remaining after simplification (1798 assignments)
+Solving with solver Z3 v4.13.3
+ERROR: Timed out
+
+=== 3. Camada 1 k-Indução (UNKNOWN - Estagnação em k=50) ===
+No bug has been found in the base case
+The forward condition is unable to prove the property
+... [repetição do padrão de base case e forward condition até k=49] ...
+No bug has been found in the base case
+The forward condition is unable to prove the property
+Unable to prove or falsify the program, giving up.
+VERIFICATION UNKNOWN

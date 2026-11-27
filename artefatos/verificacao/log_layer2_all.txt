@@ -1,0 +1,80 @@
+=== Camada2 neuronio 0 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 1 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 2 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 3 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 4 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 5 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 6 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 7 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 8 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 9 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 10 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 11 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 12 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 13 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 14 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux
+=== Camada2 neuronio 15 ===
+** 0 of 22 properties failed, 22 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux

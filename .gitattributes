@@ -1,0 +1,11 @@
+# Artefatos originais da Parte I: armazenar byte a byte (sem conversão de fim de linha).
+# Os hashes em docs/audit/audit_data.json devem continuar válidos após checkout.
+artefatos/** -text
+
+# Binários
+*.npy binary
+*.npz binary
+*.h5 binary
+*.tflite binary
+*.dat binary
+*.atr binary

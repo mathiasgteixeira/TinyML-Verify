@@ -1,0 +1,82 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing harness_output.c
+warning: future releases of the clang compiler will prefer GCC installations containing libstdc++ include directories; '/../lib/gcc/x86_64-linux-gnu/15' would be chosen over '/../lib/gcc/x86_64-linux-gnu/16' [-Wgcc-install-dir-libstdcxx]
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.673s
+GOTO program processing time: 0.007s
+Starting Bounded Model Checking
+Unwinding loop 3 iteration 1   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 2   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 3   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 4   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 5   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 6   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 7   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 8   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 9   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 10   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 11   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 12   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 13   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 14   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 15   file harness_output.c line 7 column 5 function main
+Unwinding loop 3 iteration 16   file harness_output.c line 7 column 5 function main
+Unwinding loop 4 iteration 1   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 2   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 3   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 4   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 5   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 6   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 7   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 8   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 9   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 10   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 11   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 12   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 13   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 14   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 15   file harness_output.c line 12 column 5 function main
+Unwinding loop 4 iteration 16   file harness_output.c line 12 column 5 function main
+Symex completed in: 0.040s (444 assignments)
+Caching time: 0.002s (removed 139 assertions)
+Slicing time: 0.004s (removed 52 assignments)
+Generated 468 VCC(s), 201 remaining after simplification (253 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.006s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.880s
+BMC program time: 0.934s
+
+** Results:
+./model_weights_2.h
+  PASSED       [global.arithmetic-overflow.1]  line 12  arithmetic overflow on neg
+  PASSED       [global.arithmetic-overflow.2]  line 47  arithmetic overflow on neg
+  PASSED       [global.arithmetic-overflow.3]  line 50  arithmetic overflow on neg
+  PASSED       [global.arithmetic-overflow.4]  line 69  arithmetic overflow on neg
+  PASSED       [global.arithmetic-overflow.5]  line 72  arithmetic overflow on neg
+  PASSED       [global.arithmetic-overflow.6]  line 76  arithmetic overflow on neg
+harness_output.c, function main
+  PASSED       [main.arithmetic-overflow.1]    line  7  arithmetic overflow on add
+  PASSED       [main.array-bounds-violated.1]  line  8  array bounds violated: array `h2' lower bound
+  PASSED       [main.array-bounds-violated.2]  line  8  array bounds violated: array `h2' upper bound
+  PASSED       [main.array-bounds-violated.3]  line  9  array bounds violated: array `h2' lower bound
+  PASSED       [main.array-bounds-violated.4]  line  9  array bounds violated: array `h2' upper bound
+  PASSED       [main.arithmetic-overflow.2]    line 12  arithmetic overflow on add
+  PASSED       [main.arithmetic-overflow.3]    line 13  arithmetic overflow on add
+  PASSED       [main.arithmetic-overflow.4]    line 13  arithmetic overflow on mul
+  PASSED       [main.array-bounds-violated.5]  line 13  array bounds violated: array `weights_output'[] lower bound
+  PASSED       [main.array-bounds-violated.6]  line 13  array bounds violated: array `weights_output'[] upper bound
+  PASSED       [main.arithmetic-overflow.5]    line 14  arithmetic overflow on neg
+  PASSED       [main.assertion.1]              line 14  assertion acc >= -258064 && acc <= 258064
+  PASSED       [main.arithmetic-overflow.6]    line 15  arithmetic overflow on add
+  PASSED       [main.arithmetic-overflow.7]    line 16  arithmetic overflow on add
+  PASSED       [main.arithmetic-overflow.8]    line 16  arithmetic overflow on div
+  PASSED       [main.arithmetic-overflow.9]    line 16  arithmetic overflow on neg
+  PASSED       [main.assertion.2]              line 17  assertion s>=0 && s<=127
+
+** 0 of 23 properties failed, 23 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.5.0 64-bit x86_64 linux

@@ -1,0 +1,491 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing harness.c
+warning: future releases of the clang compiler will prefer GCC installations containing libstdc++ include directories; '/../lib/gcc/x86_64-linux-gnu/15' would be chosen over '/../lib/gcc/x86_64-linux-gnu/16' [-Wgcc-install-dir-libstdcxx]
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.659s
+GOTO program processing time: 0.004s
+Checking base case, k = 1
+Starting Bounded Model Checking
+Not unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Symex completed in: 0.026s (24 assignments)
+Slicing time: 0.000s (removed 22 assignments)
+Generated 2 VCC(s), 0 remaining after simplification (2 assignments)
+BMC program time: 0.026s
+No bug has been found in the base case
+Checking forward condition, k = 1
+Starting Bounded Model Checking
+Not unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Symex completed in: 0.026s (24 assignments)
+Slicing time: 0.000s (removed 22 assignments)
+Generated 3 VCC(s), 1 remaining after simplification (2 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.002s
+The forward condition is unable to prove the property
+Checking base case, k = 2
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Symex completed in: 0.025s (27 assignments)
+Slicing time: 0.000s (removed 25 assignments)
+Generated 4 VCC(s), 0 remaining after simplification (2 assignments)
+BMC program time: 0.025s
+No bug has been found in the base case
+Checking forward condition, k = 2
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Symex completed in: 0.028s (27 assignments)
+Slicing time: 0.000s (removed 25 assignments)
+Generated 5 VCC(s), 1 remaining after simplification (2 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.002s
+The forward condition is unable to prove the property
+Checking inductive step, k = 2
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Unwinding loop 3 iteration 1   file harness.c line 32 column 5 function layer1_forward
+Not unwinding loop 3 iteration 2   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 1   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 5 iteration 2   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 1   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 7 iteration 2   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 9 iteration 1   file harness.c line 98 column 5 function output_layer_forward
+Not unwinding loop 9 iteration 2   file harness.c line 98 column 5 function output_layer_forward
+Symex completed in: 0.052s (378 assignments)
+Slicing time: 0.010s (removed 76 assignments)
+Generated 115 VCC(s), 104 remaining after simplification (310 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.040s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.436s
+The inductive step is unable to prove the property
+Checking base case, k = 3
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Symex completed in: 0.037s (30 assignments)
+Slicing time: 0.000s (removed 28 assignments)
+Generated 6 VCC(s), 0 remaining after simplification (2 assignments)
+BMC program time: 0.037s
+No bug has been found in the base case
+Checking forward condition, k = 3
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Symex completed in: 0.038s (30 assignments)
+Slicing time: 0.000s (removed 28 assignments)
+Generated 7 VCC(s), 1 remaining after simplification (2 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+The forward condition is unable to prove the property
+Checking inductive step, k = 3
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Unwinding loop 3 iteration 1   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 3 iteration 2   file harness.c line 32 column 5 function layer1_forward
+Not unwinding loop 3 iteration 3   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 1   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 2   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 5 iteration 3   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 1   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 2   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 7 iteration 3   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 9 iteration 1   file harness.c line 98 column 5 function output_layer_forward
+Unwinding loop 9 iteration 2   file harness.c line 98 column 5 function output_layer_forward
+Not unwinding loop 9 iteration 3   file harness.c line 98 column 5 function output_layer_forward
+Symex completed in: 0.083s (663 assignments)
+Slicing time: 0.020s (removed 97 assignments)
+Generated 215 VCC(s), 197 remaining after simplification (578 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.054s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 1.132s
+The inductive step is unable to prove the property
+Checking base case, k = 4
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 4   file harness.c line 187 column 5 function main
+Symex completed in: 0.045s (33 assignments)
+Slicing time: 0.000s (removed 31 assignments)
+Generated 8 VCC(s), 0 remaining after simplification (2 assignments)
+BMC program time: 0.046s
+No bug has been found in the base case
+Checking forward condition, k = 4
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 4   file harness.c line 187 column 5 function main
+Symex completed in: 0.038s (33 assignments)
+Slicing time: 0.000s (removed 31 assignments)
+Generated 9 VCC(s), 1 remaining after simplification (2 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.002s
+The forward condition is unable to prove the property
+Checking inductive step, k = 4
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 4   file harness.c line 187 column 5 function main
+Unwinding loop 3 iteration 1   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 3 iteration 2   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 3 iteration 3   file harness.c line 32 column 5 function layer1_forward
+Not unwinding loop 3 iteration 4   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 1   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 2   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 3   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 5 iteration 4   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 1   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 2   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 3   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 7 iteration 4   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 9 iteration 1   file harness.c line 98 column 5 function output_layer_forward
+Unwinding loop 9 iteration 2   file harness.c line 98 column 5 function output_layer_forward
+Unwinding loop 9 iteration 3   file harness.c line 98 column 5 function output_layer_forward
+Not unwinding loop 9 iteration 4   file harness.c line 98 column 5 function output_layer_forward
+Symex completed in: 0.120s (1028 assignments)
+Slicing time: 0.033s (removed 122 assignments)
+Generated 345 VCC(s), 318 remaining after simplification (922 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.063s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 2.533s
+The inductive step is unable to prove the property
+Checking base case, k = 5
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 4   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 5   file harness.c line 187 column 5 function main
+Symex completed in: 0.047s (36 assignments)
+Slicing time: 0.000s (removed 34 assignments)
+Generated 10 VCC(s), 0 remaining after simplification (2 assignments)
+BMC program time: 0.047s
+No bug has been found in the base case
+Checking forward condition, k = 5
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 4   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 5   file harness.c line 187 column 5 function main
+Symex completed in: 0.042s (36 assignments)
+Slicing time: 0.000s (removed 34 assignments)
+Generated 11 VCC(s), 1 remaining after simplification (2 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.002s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+The forward condition is unable to prove the property
+Checking inductive step, k = 5
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 4   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 5   file harness.c line 187 column 5 function main
+Unwinding loop 3 iteration 1   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 3 iteration 2   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 3 iteration 3   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 3 iteration 4   file harness.c line 32 column 5 function layer1_forward
+Not unwinding loop 3 iteration 5   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 5   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 1   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 5   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 2   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 5   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 3   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 5   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 4   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 5   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 5 iteration 5   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 5   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 1   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 5   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 2   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 5   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 3   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 5   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 4   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 5   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 7 iteration 5   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 9 iteration 1   file harness.c line 98 column 5 function output_layer_forward
+Unwinding loop 9 iteration 2   file harness.c line 98 column 5 function output_layer_forward
+Unwinding loop 9 iteration 3   file harness.c line 98 column 5 function output_layer_forward
+Unwinding loop 9 iteration 4   file harness.c line 98 column 5 function output_layer_forward
+Not unwinding loop 9 iteration 5   file harness.c line 98 column 5 function output_layer_forward
+Symex completed in: 0.146s (1473 assignments)
+Slicing time: 0.038s (removed 151 assignments)
+Generated 505 VCC(s), 467 remaining after simplification (1342 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.070s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 9.162s
+The inductive step is unable to prove the property
+Checking base case, k = 6
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 4   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 5   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 6   file harness.c line 187 column 5 function main
+Symex completed in: 0.048s (39 assignments)
+Slicing time: 0.000s (removed 37 assignments)
+Generated 12 VCC(s), 0 remaining after simplification (2 assignments)
+BMC program time: 0.048s
+No bug has been found in the base case
+Checking forward condition, k = 6
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 4   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 5   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 6   file harness.c line 187 column 5 function main
+Symex completed in: 0.046s (39 assignments)
+Slicing time: 0.000s (removed 37 assignments)
+Generated 13 VCC(s), 1 remaining after simplification (2 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.002s
+The forward condition is unable to prove the property
+Checking inductive step, k = 6
+Starting Bounded Model Checking
+Unwinding loop 8 iteration 1   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 2   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 3   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 4   file harness.c line 187 column 5 function main
+Unwinding loop 8 iteration 5   file harness.c line 187 column 5 function main
+Not unwinding loop 8 iteration 6   file harness.c line 187 column 5 function main
+Unwinding loop 3 iteration 1   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 3 iteration 2   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 3 iteration 3   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 3 iteration 4   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 3 iteration 5   file harness.c line 32 column 5 function layer1_forward
+Not unwinding loop 3 iteration 6   file harness.c line 32 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 5   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 6   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 1   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 5   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 6   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 2   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 5   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 6   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 3   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 5   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 6   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 4   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 5   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 6   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 5 iteration 5   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 4 iteration 1   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 2   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 3   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 4   file harness.c line 40 column 9 function layer1_forward
+Unwinding loop 4 iteration 5   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 4 iteration 6   file harness.c line 40 column 9 function layer1_forward
+Not unwinding loop 5 iteration 6   file harness.c line 36 column 5 function layer1_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 5   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 6   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 1   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 5   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 6   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 2   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 5   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 6   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 3   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 5   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 6   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 4   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 5   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 6   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 7 iteration 5   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 6 iteration 1   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 2   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 3   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 4   file harness.c line 67 column 9 function layer2_forward
+Unwinding loop 6 iteration 5   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 6 iteration 6   file harness.c line 67 column 9 function layer2_forward
+Not unwinding loop 7 iteration 6   file harness.c line 64 column 5 function layer2_forward
+Unwinding loop 9 iteration 1   file harness.c line 98 column 5 function output_layer_forward
+Unwinding loop 9 iteration 2   file harness.c line 98 column 5 function output_layer_forward
+Unwinding loop 9 iteration 3   file harness.c line 98 column 5 function output_layer_forward
+Unwinding loop 9 iteration 4   file harness.c line 98 column 5 function output_layer_forward
+Unwinding loop 9 iteration 5   file harness.c line 98 column 5 function output_layer_forward
+Not unwinding loop 9 iteration 6   file harness.c line 98 column 5 function output_layer_forward
+Symex completed in: 0.290s (1998 assignments)
+Slicing time: 0.050s (removed 184 assignments)
+Generated 695 VCC(s), 644 remaining after simplification (1838 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.087s
+Solving with solver Bitwuzla 0.9.0
+ERROR: Timed out
