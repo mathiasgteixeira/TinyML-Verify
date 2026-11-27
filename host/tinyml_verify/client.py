@@ -53,7 +53,7 @@ class Client:
         self.retries = retries
         self.log = log
         self.clock = clock
-        self.parser = P.Parser()
+        self.parser = P.Parser(interbyte_timeout_s=P.HOST_INTERBYTE_TIMEOUT_S)
         self._next_id = 1
         self.events: list[P.Frame] = []
         self.stale: list[P.Frame] = []

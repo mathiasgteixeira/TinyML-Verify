@@ -2,6 +2,10 @@
 # Os hashes em docs/audit/audit_data.json devem continuar válidos após checkout.
 artefatos/** -text
 
+# Scripts de shell e vetores de teste usados no WSL: sempre LF
+*.sh text eol=lf
+firmware/common/tvproto/test/vectors.txt text eol=lf
+
 # Binários
 *.npy binary
 *.npz binary

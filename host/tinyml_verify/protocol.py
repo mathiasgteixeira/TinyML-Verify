@@ -15,7 +15,11 @@ CRC_LEN = 2
 OVERHEAD = HEADER_LEN + CRC_LEN
 MAX_PAYLOAD = 512
 MAX_PING_PAYLOAD = MAX_PAYLOAD - 1
-DEFAULT_INTERBYTE_TIMEOUT_S = 0.100
+DEFAULT_INTERBYTE_TIMEOUT_S = 0.100  # valor do firmware (tempo de chegada real na UART)
+# No host, o "tempo do byte" é o instante em que o processo LEU o buffer do SO, não o de
+# chegada; pausas de agendamento do Windows > 100 ms já causaram 1 descarte falso
+# (runs/phase1/20261127-020107). Por isso o host usa um limite maior.
+HOST_INTERBYTE_TIMEOUT_S = 0.500
 
 
 class MsgType(IntEnum):

@@ -115,6 +115,28 @@ def test_stale_response_ignored():
     assert [f.request_id for f in c.stale] == [999]
 
 
+def test_host_tolerates_read_stall_between_chunks():
+    """Regressão (runs/phase1/20261127-020107): a resposta chega inteira na UART, mas o
+    processo do host lê a 2ª metade 150 ms depois. Não deve haver descarte nem retransmissão."""
+    from tinyml_verify.client import Client
+
+    class Clock:
+        t = 0.0
+
+        def __call__(self):
+            return self.t
+
+    clk = Clock()
+    dev = FakeDevice()
+    c = Client(dev, timeout_s=1.0, clock=clk)
+    raw = P.encode(P.MsgType.PING | 0x80, 5, b"\x00" + bytes(300))
+    c.parser.feed(raw[:100], clk())
+    clk.t += 0.150
+    assert c.parser.feed(raw[100:], clk()) != []
+    assert c.parser.stats.timeouts == 0
+    assert c.parser.interbyte_timeout_s == P.HOST_INTERBYTE_TIMEOUT_S
+
+
 def test_boot_event_collected():
     dev = FakeDevice()
     dev.out += P.encode(P.MsgType.EVT_BOOT, 0, bytes([1, 0, 1, 0, 1]) + b"\x03abc")

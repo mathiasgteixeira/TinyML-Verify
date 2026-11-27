@@ -121,6 +121,8 @@ O parser é uma máquina de estados, alimentada byte a byte:
 
 Por que 100 ms? A 115 200 baud, um quadro de 522 bytes leva ~45 ms no total. As lacunas normais entre pacotes USB do CH340 são de poucos ms. 100 ms dá margem sem atrasar muito a recuperação.
 
+**No host, o timeout entre bytes é de 500 ms.** O host não conhece o instante de chegada de cada byte, só o instante em que o processo leu o buffer do sistema operacional. Na execução `runs/phase1/20261127-020107`, uma pausa de agendamento acima de 100 ms no Windows fez o host descartar uma resposta íntegra (1 em 4 985 trocas), o que levou a 1 retransmissão, atendida pela deduplicação. Com 500 ms, o host continua se recuperando bem antes do timeout de resposta (1 000 ms).
+
 ## 5. Códigos de status
 
 | Código | Nome | Significado |
