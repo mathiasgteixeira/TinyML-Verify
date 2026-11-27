@@ -2,6 +2,7 @@
 (deduplicação por (request_id, type, crc), ERROR para versão/tipo/payload, silêncio em CRC ruim)."""
 import io
 import json
+import struct
 
 import pytest
 
@@ -19,7 +20,8 @@ class FakeClock:
 
 
 class FakeDevice:
-    def __init__(self, drop_first_responses=0):
+    def __init__(self, drop_first_responses=0, infer_enabled=False):
+        self.infer_enabled = infer_enabled
         self.parser = P.Parser()
         self.out = bytearray()
         self.executions = 0
@@ -57,6 +59,14 @@ class FakeDevice:
         elif fr.type == P.MsgType.PING:
             self.executions += 1
             resp = P.encode(P.MsgType.PING | 0x80, fr.request_id, b"\x00" + fr.payload)
+        elif fr.type == P.MsgType.INFER_INT8 and self.infer_enabled:
+            if len(fr.payload) != 187:
+                resp = P.encode(P.MsgType.ERROR, fr.request_id, bytes([P.Status.ERR_BAD_PAYLOAD, fr.type]))
+            else:
+                self.executions += 1
+                out = (sum(fr.payload) % 256) - 128
+                body = struct.pack("<BbIIII", 0, out, 100, 24000, P.crc32(fr.payload), self.executions) + bytes(8)
+                resp = P.encode(P.MsgType.INFER_INT8 | 0x80, fr.request_id, body)
         elif fr.type == P.MsgType.INFER_INT8:
             resp = P.encode(P.MsgType.ERROR, fr.request_id, bytes([P.Status.ERR_UNSUPPORTED, fr.type]))
         else:
@@ -113,6 +123,25 @@ def test_stale_response_ignored():
     ex = c.ping(b"new")
     assert ex.response.payload == b"\x00new"
     assert [f.request_id for f in c.stale] == [999]
+
+
+def test_infer_roundtrip_crc_and_no_reexecution_on_retry():
+    dev = FakeDevice(drop_first_responses=1, infer_enabled=True)
+    c, _ = make(dev, retries=2)
+    vec = bytes(range(187))
+    d, ex = c.infer(vec)
+    assert ex.attempts == 2 and dev.executions == 1  # 1ª resposta perdida; retransmissão servida do cache
+    assert d["input_crc32"] == P.crc32(vec) and d["infer_seq"] == 1
+
+
+def test_infer_wrong_length_rejected_without_execution():
+    dev = FakeDevice(infer_enabled=True)
+    c, _ = make(dev)
+    for n in (0, 186, 188):
+        with pytest.raises(DeviceError) as e:
+            c.request(P.MsgType.INFER_INT8, bytes(n))
+        assert e.value.status == P.Status.ERR_BAD_PAYLOAD
+    assert dev.executions == 0
 
 
 def test_host_tolerates_read_stall_between_chunks():

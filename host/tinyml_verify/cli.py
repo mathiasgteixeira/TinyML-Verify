@@ -81,8 +81,9 @@ class Suite:
 
     def t_info(self):
         info = self.c.get_info()
+        # Fase 2: firmwares posteriores anunciam capacidades adicionais; exige-se que as da Fase 1 estejam presentes.
         ok = (info["status"] == 0 and info["protocol_version"] == 1 and info["max_payload"] == 512
-              and set(info["capabilities"]) == {"PING", "GET_INFO", "GET_STATUS"} and info["baud"] == self.args.baud)
+              and {"PING", "GET_INFO", "GET_STATUS"} <= set(info["capabilities"]) and info["baud"] == self.args.baud)
         self.info = info
         return self.record("T02", "GET_INFO", ok, info=info, detail=f"fw {info['firmware_version']} build {info['build_id']} "
                            f"chip rev {info['chip_revision']} mac {info['mac']}")
@@ -167,8 +168,13 @@ class Suite:
                     "error", "rx_bad_payload", P.Status.ERR_BAD_PAYLOAD)
         self._fault("T05g", "PING com 512 B (> 511) → ERR_BAD_PAYLOAD", raw_then_wait(P.encode(P.MsgType.PING, rid(), bytes(512)), "ping 512"),
                     "error", "rx_bad_payload", P.Status.ERR_BAD_PAYLOAD)
-        self._fault("T05h", "INFER_INT8 (reservado) → ERR_UNSUPPORTED, nada executado",
-                    raw_then_wait(P.encode(P.MsgType.INFER_INT8, rid(), bytes(187)), "infer reservado"),
+        # Tipo reservado (ainda não implementado) → ERR_UNSUPPORTED. Na Fase 1 era INFER_INT8; num firmware que já
+        # implementa INFER_INT8 (Fase 2), usa-se START_ACQUISITION, que continua reservado (Fase 3).
+        reserved = P.MsgType.START_ACQUISITION if "INFER_INT8" in getattr(self, "info", {}).get("capabilities", []) \
+            else P.MsgType.INFER_INT8
+        payload = b"" if reserved == P.MsgType.START_ACQUISITION else bytes(187)
+        self._fault("T05h", f"{reserved.name} (reservado) → ERR_UNSUPPORTED, nada executado",
+                    raw_then_wait(P.encode(reserved, rid(), payload), "tipo reservado"),
                     "error", None, P.Status.ERR_UNSUPPORTED)
         junk = b"\x00\xff\xa5\x11lixo\r\n\xa5"
         self._fault("T05i", "lixo antes de quadro válido → ressincroniza",
@@ -294,6 +300,10 @@ def main(argv=None) -> int:
     sp.add_argument("--window", type=int, default=4)
     sp.add_argument("--throughput-s", type=float, default=10.0)
     sp.add_argument("--stability-s", type=float, default=300.0)
+    g2 = sub.add_parser("gate2", help="suíte HIL do Gate 2 (equivalência bit a bit com BUILTIN_REF)")
+    g2.add_argument("--out", default="runs/gate2")
+    g2.add_argument("--data", default="tests/gate2", help="diretório com vetores/referência congelados + manifest.json")
+    sub.add_parser("model-info")
     args = ap.parse_args(argv)
     args.port = args.port or find_port()
 
@@ -306,6 +316,16 @@ def main(argv=None) -> int:
             with open(out / "frames.jsonl", "w", encoding="utf-8") as log:
                 c = Client(ser, timeout_s=args.timeout, retries=args.retries, log=log)
                 return 0 if Suite(c, ser, args, out).run() else 1
+        if args.cmd == "gate2":
+            from .gate2 import gzip_file, main_gate2
+
+            out = Path(args.out) / datetime.now().strftime("%Y%m%d-%H%M%S")
+            out.mkdir(parents=True, exist_ok=True)
+            with open(out / "frames.jsonl", "w", encoding="utf-8") as log:
+                c = Client(ser, timeout_s=args.timeout, retries=args.retries, log=log)
+                rc, _ = main_gate2(c, ser, args, out)
+            gzip_file(out / "frames.jsonl")
+            return rc
         c = Client(ser, timeout_s=args.timeout, retries=args.retries)
         if args.reset:
             hard_reset(ser)
@@ -317,6 +337,8 @@ def main(argv=None) -> int:
             print(json.dumps(c.get_info(), indent=1))
         elif args.cmd == "status":
             print(json.dumps(c.get_status(), indent=1))
+        elif args.cmd == "model-info":
+            print(json.dumps(c.get_model_info(), indent=1, ensure_ascii=False))
         else:
             for _ in range(args.count):
                 ex = c.ping(os.urandom(args.size))

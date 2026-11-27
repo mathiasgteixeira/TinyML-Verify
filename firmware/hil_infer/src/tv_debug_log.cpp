@@ -35,8 +35,7 @@ extern "C" void DebugLog(const char *format, va_list args) {
     int n = vsnprintf(line, sizeof line, format, args);
     if (n < 0) n = 0;
     size_t len = (size_t)n < sizeof line ? (size_t)n : sizeof line - 1;
-    ring_put(line, len);
-    ring_put("\n", 1);
+    ring_put(line, len); /* MicroPrintf já emite "\r\n" numa chamada separada */
     g_stats.calls++;
     g_stats.bytes += (uint32_t)len;
 }
