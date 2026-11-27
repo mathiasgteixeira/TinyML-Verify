@@ -27,6 +27,7 @@ class MsgType(IntEnum):
     GET_INFO = 0x02
     GET_STATUS = 0x03
     INFER_INT8 = 0x10
+    GET_MODEL_INFO = 0x11
     SET_MODE_ACQUISITION = 0x20
     START_ACQUISITION = 0x21
     STOP_ACQUISITION = 0x22
@@ -45,9 +46,17 @@ class Status(IntEnum):
     ERR_UNSUPPORTED = 0x04
     ERR_BUSY = 0x05
     ERR_INTERNAL = 0x06
+    ERR_MODEL = 0x07
 
 
-CAPABILITIES = {0: "PING", 1: "GET_INFO", 2: "GET_STATUS", 3: "INFER_INT8", 4: "ACQUISITION"}
+CAPABILITIES = {0: "PING", 1: "GET_INFO", 2: "GET_STATUS", 3: "INFER_INT8", 4: "ACQUISITION", 5: "GET_MODEL_INFO"}
+
+
+def crc32(data: bytes) -> int:
+    """CRC-32 IEEE (zlib) — mesmo algoritmo de tv_crc32 no firmware."""
+    import zlib
+
+    return zlib.crc32(data) & 0xFFFFFFFF
 
 
 def crc16_ccitt_false(data: bytes, crc: int = 0xFFFF) -> int:

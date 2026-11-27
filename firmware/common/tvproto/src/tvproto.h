@@ -30,7 +30,8 @@ enum {
     TV_T_PING = 0x01,
     TV_T_GET_INFO = 0x02,
     TV_T_GET_STATUS = 0x03,
-    TV_T_INFER_INT8 = 0x10,          /* reservado (Fase 2) */
+    TV_T_INFER_INT8 = 0x10,          /* Fase 2 (hil_infer); reservado no hil_node */
+    TV_T_GET_MODEL_INFO = 0x11,      /* Fase 2 (hil_infer); desconhecido no hil_node */
     TV_T_SET_MODE_ACQUISITION = 0x20, /* reservado (Fase 3) */
     TV_T_START_ACQUISITION = 0x21,   /* reservado (Fase 3) */
     TV_T_STOP_ACQUISITION = 0x22,    /* reservado (Fase 3) */
@@ -47,7 +48,8 @@ enum {
     TV_ERR_VERSION = 0x03,
     TV_ERR_UNSUPPORTED = 0x04,
     TV_ERR_BUSY = 0x05,
-    TV_ERR_INTERNAL = 0x06
+    TV_ERR_INTERNAL = 0x06,
+    TV_ERR_MODEL = 0x07 /* Fase 2: modelo não verificado/não alocado; inferência desabilitada */
 };
 
 /* Bits de capabilities em GET_INFO */
@@ -56,8 +58,17 @@ enum {
     TV_CAP_GET_INFO = 1u << 1,
     TV_CAP_GET_STATUS = 1u << 2,
     TV_CAP_INFER_INT8 = 1u << 3,
-    TV_CAP_ACQUISITION = 1u << 4
+    TV_CAP_ACQUISITION = 1u << 4,
+    TV_CAP_MODEL_INFO = 1u << 5 /* Fase 2 */
 };
+
+/* CRC-32 (IEEE 802.3 / zlib): poly refletido 0xEDB88320, init/xorout 0xFFFFFFFF.
+ * Encadeável: crc = tv_crc32(buf, n, crc) começando com crc = 0. Âncora: "123456789" -> 0xCBF43926.
+ * Adicionado na Fase 2 (eco de integridade da entrada de INFER_INT8). */
+uint32_t tv_crc32(const uint8_t *data, size_t len, uint32_t crc);
+static inline uint32_t tv_get_u32(const uint8_t *b) {
+    return (uint32_t)b[0] | ((uint32_t)b[1] << 8) | ((uint32_t)b[2] << 16) | ((uint32_t)b[3] << 24);
+}
 
 /* CRC-16/CCITT-FALSE: poly 0x1021, init 0xFFFF, sem reflexão, xorout 0. */
 #define TV_CRC_INIT 0xFFFFu

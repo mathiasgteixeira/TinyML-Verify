@@ -20,6 +20,16 @@ def test_crc_anchor():
     assert P.crc16_ccitt_false(b"123456789") == 0x29B1
 
 
+def test_crc32_anchor():
+    assert P.crc32(b"123456789") == 0xCBF43926
+    assert P.crc32(b"") == 0
+
+
+def test_phase1_status_layout_unchanged():
+    """Compatibilidade: GET_STATUS continua com 62 bytes exatos (não foi estendido na Fase 2)."""
+    assert P.STATUS_LEN == 62
+
+
 @pytest.mark.parametrize("vec", list(load_vectors()), ids=lambda v: v[0])
 def test_vectors_encode_and_parse(vec):
     name, ver, typ, rid, payload, frame = vec

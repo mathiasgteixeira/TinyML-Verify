@@ -99,6 +99,51 @@ Todos os contadores contam desde o boot e são u32.
 
 É enviado uma vez após a inicialização da serial e atende ao RF-01. Payload: `protocol_version` u8, firmware major/minor/patch (u8 ×3), `reset_reason` u8, `build_id` (u8 de comprimento + bytes).
 
+### 3.4 Extensões da Fase 2 (firmware `hil_infer` ≥ 0.2.0, protocolo continua na versão 1)
+
+As extensões são **aditivas**. Os quadros, os tipos e os layouts da Fase 1 **não mudam**. Em especial, a resposta de `GET_STATUS` **continua com 62 bytes**, porque o decodificador da Fase 1 exige esse tamanho exato. Os contadores de inferência ficam no `GET_MODEL_INFO`. Um dispositivo anuncia as extensões pelos bits de `capabilities` (bit3 `INFER_INT8`, bit5 `GET_MODEL_INFO`). O firmware `hil_node` da Fase 1 responde `ERR_UNSUPPORTED` a `0x10` e `ERR_UNKNOWN_TYPE` a `0x11`.
+
+Novo status: `0x07 ERR_MODEL`. O modelo não foi verificado (SHA-256) ou não foi alocado, e a inferência está desabilitada.
+
+**`INFER_INT8` (0x10).** A requisição tem payload de **exatamente 187 bytes** (int8 em complemento de 2, na ordem do tensor `[1,187,1]`). Com outro tamanho, a resposta é `ERROR / ERR_BAD_PAYLOAD` e **nenhuma inferência é executada**.
+
+Resposta `0x90`, 26 bytes:
+
+| Off | Tipo | Campo |
+|---|---|---|
+| 0 | u8 | status |
+| 1 | i8 | `output_int8`: valor bruto do tensor de saída, antes da desquantização |
+| 2 | u32 | `latency_us`: tempo de `Invoke()` (`esp_timer_get_time`) |
+| 6 | u32 | `latency_cycles`: tempo de `Invoke()` em ciclos de CPU |
+| 10 | u32 | `input_crc32`: CRC-32 (IEEE/zlib) dos 187 bytes recebidos |
+| 14 | u32 | `infer_seq`: número da inferência desde o boot (1, 2, …) |
+| 18 | u8 ×8 | os 8 primeiros bytes do SHA-256 do modelo em execução |
+
+Se a requisição for retransmitida idêntica, a resposta guardada é reenviada, com o mesmo `infer_seq` e **sem reinferência**.
+
+**`GET_MODEL_INFO` (0x11).** A requisição tem payload vazio. Resposta `0x91`, com todos os campos lidos em execução:
+
+| Campo | Tipo |
+|---|---|
+| status | u8 |
+| model_state (0 READY, 1 SHA_MISMATCH, 2 SCHEMA_ERROR, 3 ALLOC_ERROR, 4 TENSOR_MISMATCH, 5 NOT_INITIALIZED) | u8 |
+| SHA-256 do array do modelo, calculado no boot | u8 ×32 |
+| sha_match (1 se igual ao SHA-256 esperado, embutido no build) | u8 |
+| model_size (bytes) | u32 |
+| schema_version (`model->version()`) | u32 |
+| n_subgraphs | u8 |
+| n_operators (subgrafo 0) | u16 |
+| tensor de entrada: `type` (TfLiteType), `ndims`, `dims[ndims]`, `scale` (float32 LE), `zero_point` | u8, u8, i32×n, f32, i32 |
+| tensor de saída: mesmo formato | — |
+| arena_size_configured, arena_used | u32 ×2 |
+| heap livre: antes da inicialização do interpretador, depois dela, antes da 1ª inferência, depois da 1ª inferência, agora, mínimo desde o boot | u32 ×6 |
+| tamanho da pilha da `loopTask`, marca d'água mínima livre (bytes) | u32 ×2 |
+| 1ª inferência: µs, ciclos | u32 ×2 |
+| infer_count, infer_errors | u32 ×2 |
+| DebugLog: chamadas, bytes | u32 ×2 |
+| versão do TFLM | u8 + ASCII |
+| final do buffer de log do TFLM (até 128 bytes) | u8 + ASCII |
+
 ## 4. Recepção e pacotes incompletos
 
 O parser é uma máquina de estados, alimentada byte a byte:
@@ -133,7 +178,8 @@ Por que 100 ms? A 115 200 baud, um quadro de 522 bytes leva ~45 ms no total. As 
 | `0x03` | `ERR_VERSION` | versão de protocolo não suportada |
 | `0x04` | `ERR_UNSUPPORTED` | tipo definido, mas não implementado nesta versão do firmware |
 | `0x05` | `ERR_BUSY` | *reservado* |
-| `0x06` | `ERR_INTERNAL` | falha interna (ex.: resposta não coube no buffer) |
+| `0x06` | `ERR_INTERNAL` | falha interna (ex.: resposta não coube no buffer; `Invoke()` falhou) |
+| `0x07` | `ERR_MODEL` | (Fase 2) modelo não verificado ou não alocado; inferência desabilitada |
 
 ## 6. Correlação, timeout e retransmissão (RF-08)
 

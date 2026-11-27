@@ -71,6 +71,12 @@ static void test_vectors(const char *path) {
 
 static void test_crc_anchor(void) {
     CHECK(tv_crc16((const uint8_t *)"123456789", 9, TV_CRC_INIT) == 0x29B1, "crc check value");
+    /* CRC-32 (Fase 2): âncora padrão e encadeamento */
+    CHECK(tv_crc32((const uint8_t *)"123456789", 9, 0) == 0xCBF43926u, "crc32 check value");
+    uint32_t c = tv_crc32((const uint8_t *)"12345", 5, 0);
+    CHECK(tv_crc32((const uint8_t *)"6789", 4, c) == 0xCBF43926u, "crc32 encadeado");
+    CHECK(tv_crc32(NULL, 0, 0) == 0u, "crc32 vazio");
+    CHECK(tv_get_u32((const uint8_t *)"\x78\x56\x34\x12") == 0x12345678u, "get_u32 LE");
 }
 
 static void test_error_paths(void) {
