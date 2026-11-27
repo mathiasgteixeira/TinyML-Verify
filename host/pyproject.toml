@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinyml-verify"
+version = "0.1.0"
+description = "TinyML-Verify — ferramentas do host: protocolo serial e cliente HIL"
+requires-python = ">=3.11"
+dependencies = ["pyserial==3.5"]
+
+[project.optional-dependencies]
+test = ["pytest>=9"]
+
+[project.scripts]
+tv-hil = "tinyml_verify.cli:main"
+
+[tool.setuptools]
+packages = ["tinyml_verify"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

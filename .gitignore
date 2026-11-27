@@ -16,3 +16,6 @@ docs/audit/*.npz
 /.vscode/
 Thumbs.db
 .DS_Store
+
+# Pacote Python instalado em modo editável
+*.egg-info/

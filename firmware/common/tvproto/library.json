@@ -1,0 +1,11 @@
+{
+  "name": "tvproto",
+  "version": "1.0.0",
+  "description": "Protocolo serial TinyML-Verify v1 (framing, CRC-16/CCITT-FALSE, parser incremental)",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {
+    "srcDir": "src",
+    "includeDir": "src"
+  }
+}
