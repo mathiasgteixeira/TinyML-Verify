@@ -1,7 +1,8 @@
 # TinyML-Verify — Fase 2: plano técnico do Gate 2 (inferência INT8 no ESP32)
 
 **Data:** 2026-11-27
-**Status:** **plano, aguardando aprovação.** Nada deste documento foi implementado.
+**Status:** plano aprovado e executado (E1–E5). Este documento fica preservado como foi aprovado.
+**Nota pós-execução:** o critério de §10, "100% iguais à referência TFLite Python" em G03–G05, **não foi atendido** (24/2 608). Por decisão da equipe (alternativa A), os kernels não foram modificados. As mudanças em relação a este plano e a **proposta revisada de critérios** estão em `PHASE2_REPORT.md` §7–§8.
 **Decisões vigentes:** Arduino + PlatformIO com o `esp-tflite-micro 1.4.0` que vem no core (D-13, Fase 2). Oráculo: TFLite Python com `BUILTIN_REF`. Critério inicial: igualdade bit a bit da saída INT8 bruta.
 
 ## 1. Escopo

@@ -1,188 +1,242 @@
 # TinyML-Verify — Relatório da Fase 2 (Gate 2: inferência INT8 no ESP32)
 
-**Data:** 2026-11-27
-**Status:** **Gate 2 NÃO aprovado pelo critério de igualdade bit a bit.** Houve 24 divergências em 2 608 vetores. A origem foi investigada e identificada (§5): diferença no **modo de arredondamento da requantização** das camadas `FULLY_CONNECTED` entre o TFLite Python e o kernel ESP-NN do ESP32. Os demais critérios foram atendidos. **Uma decisão da equipe é necessária (§9).** Nenhuma tolerância foi aplicada.
+**Data:** 2026-11-27 (revisão 2, após a decisão da equipe sobre a divergência numérica)
 
-## 1. Resumo
+## Status
 
-| Critério (pedido da equipe) | Resultado |
+- **O critério original do Gate 2, igualdade bit a bit entre ESP32 e TFLite Python, NÃO foi atendido:** 24 de 2 608 saídas diferem.
+- **Decisão da equipe (alternativa A):** manter o TFLite Micro padrão no ESP32, sem modificar os kernels. O TFLite Python continua sendo a **referência de comparação**, e o TFLite Micro embarcado é a **implementação efetivamente avaliada**.
+- As 24 divergências estão **preservadas sem alteração** (§3.2). **Nenhuma tolerância** foi aplicada.
+- **O Gate 2 não está declarado aprovado.** Em §8 há uma **proposta revisada de critérios de aceitação**, que aguarda aprovação.
+
+## Papéis dos componentes da comparação
+
+| Componente | Papel |
 |---|---|
-| 1. ESP32 recebe exatamente os mesmos 187 int8 da referência | **Atendido**: CRC-32 calculado no ESP32 igual ao do host em **3 808/3 808** inferências |
-| 2. Modelo embarcado idêntico ao `.tflite`, com SHA-256 registrado | **Atendido**: array C byte a byte igual ao arquivo; SHA-256 recalculado no boot pelo ESP32 = `a09bca3725c998697cb5498973bde0f62f7f0980c2523db5952a87c6ab5027be`; inferência só habilitada se coincidir |
-| 3. Metadados reais de quantização | **Atendido**: tipo, dimensões, bits do `scale` (float32) e zero-point lidos do tensor em execução e **idênticos** aos do Interpreter Python |
-| 4. Comparação sobre o INT8 bruto | Feita antes de qualquer desquantização |
-| 5. Igualdade bit a bit | **NÃO atendido**: `xtest` 591/600, `edge` 8/8, `random` 1 985/2 000 |
-| 6. Investigar antes de propor tolerância | **Feito** (§5): mecanismo identificado e reproduzido por emulação em 2 608/2 608 vetores |
-| 7. Latência, memória e limitações à parte | §6, §7, §8 |
+| TFLite Micro 1.4.0 + ESP-NN 1.3.2 no ESP32 (firmware `hil_infer`, build `dfb7484e`) | **Implementação avaliada** |
+| TFLite Python 2.22.0rc0, `BUILTIN_REF` | **Referência de comparação** (oráculo do critério original) |
+| Emulador Python (`host/scripts/investigate_gate2.py`) e reprodução por código-fonte (`host/scripts/esp_nn_repro/`) | **Ferramentas auxiliares de investigação.** Não substituem a referência e **não** são prova formal de equivalência universal. Valem apenas para os 2 608 vetores testados e para as versões de código identificadas |
 
-## 2. Arquivos e commits
+## 1. Observado × inferido
 
-| Commit | Etapa | Conteúdo |
+Esta distinção vale para todo o relatório.
+
+| Afirmação | Natureza | Base |
 |---|---|---|
-| tag `fase1-gate1` → `88fce3a` | — | Estado final aprovado da Fase 1. A escolha do commit está justificada no histórico: o código não muda depois dele, e ele contém a execução 18/18 e o relatório aprovado |
-| `4c1d6b6` | E1 | `tvproto`: `TV_T_GET_MODEL_INFO`, `TV_ERR_MODEL`, `TV_CAP_MODEL_INFO`, `tv_crc32` (aditivos); `PROTOCOL.md` §3.4 |
-| `8a1f99f` | E2 | `host/scripts/embed_model.py`, `make_gate2_data.py`, `host/tinyml_verify/reference.py`; `firmware/hil_infer/src/model_data.{h,cc}`; `tests/gate2/` (vetores, referência e manifest congelados) |
-| `6140c5f` | E3 | `firmware/hil_infer/` (TFLM do core, SHA-256 no boot, `DebugLog` em RAM, `GET_MODEL_INFO`; inferência desligada); `host/scripts/check_linkmap.py` |
-| `dfb7484` | E4 | `INFER_INT8` habilitado; arena de 4 096 B; `host/tinyml_verify/gate2.py`; CLI `tv-hil gate2` e `model-info`; suíte da Fase 1 ciente de capacidades. **Firmware gravado e testado** (`build_id = dfb7484e`, sem `-dirty`) |
-| (commit deste relatório) | E5 | `runs/gate2/20261127-030240/` (evidências), `host/scripts/investigate_gate2.py`, `host/scripts/verify_gate2_evidence.py`, este relatório, `DECISIONS.md`, `PROTOCOL.md` |
+| Os 187 bytes recebidos pelo ESP32 são os enviados | **Observado no hardware** | CRC-32 calculado no ESP32 = host, 3 808/3 808 |
+| O modelo em execução é o `.tflite` original | **Observado no hardware** | SHA-256 calculado no ESP32 no boot = `a09bca37…` |
+| Metadados (tipo, dims, bits do scale, zp) iguais ao Python | **Observado no hardware** | `GET_MODEL_INFO` × Interpreter |
+| Saídas INT8 do ESP32 (as 24 divergências e a repetibilidade) | **Observado no hardware** | `comparison.csv`, 3 passadas |
+| Latência, arena, heap, pilha | **Observado no hardware** | `GET_MODEL_INFO`, `INFER_INT8` |
+| Tensores intermediários do TFLite Python | **Observado (Python)** | `experimental_preserve_all_tensors` |
+| O kernel FC ligado é `esp_nn_fully_connected_*_ansi` | **Observado no binário** | mapa de ligação (`linkmap_check.json`) |
+| Esse kernel usa requantização com arredondamento duplo | **Observado no código-fonte e no binário** | fonte do ESP-NN 1.3.2 (§4.2) + constantes no objeto ligado (§4.3) |
+| Valores intermediários (FC1, FC2, pré-sigmoide) **dentro do ESP32** | **Inferido** | reprodução por código-fonte e emulador; **não** foram lidos do dispositivo |
+| "A divergência ocorre por arredondamento na requantização FC" | **Conclusão inferida, fortemente sustentada** | código-fonte + binário + duas reproduções independentes, 2 608/2 608 |
 
-**Preservação:**
-- `firmware/hil_node/`: `git diff fase1-gate1 HEAD -- firmware/hil_node` está vazio.
-- `artefatos/`: 116/116 hashes conferem.
-- Nenhum `git push` foi feito; não há remoto configurado.
+## 2. Igualdade bit a bit ESP32 × TFLite Python (critério original)
 
-## 3. Mudança em relação ao plano aprovado
-
-**`GET_STATUS` não foi estendido.** O plano (§6) previa acrescentar `infer_count` e `infer_errors` ao fim do `GET_STATUS`. Na implementação, verifiquei que o decodificador do cliente da Fase 1 exige **exatamente 62 bytes**, então a extensão quebraria esse cliente. Atendendo à condição de compatibilidade, os contadores foram para o `GET_MODEL_INFO`, que é novo, e o `GET_STATUS` continua idêntico. Nenhuma outra mudança de projeto.
-
-## 4. Testes e resultados
-
-### 4.1 Offline e build
-
-| ID | Teste | Resultado |
-|---|---|---|
-| O1 | `tv_crc32` (C: âncora `0xCBF43926` e encadeamento; Python: `zlib`) | C **50/50**; Python incluído nos 35/35 |
-| O2 | `INFER_INT8` e `GET_MODEL_INFO` no dispositivo simulado (tamanhos inválidos sem execução; retransmissão sem reexecução) | **35/35** testes Python |
-| O3 | Array C × `.tflite` | 11 328 = 11 328 bytes; SHA-256 do array = do arquivo = da auditoria |
-| O4 | Determinismo dos dados congelados | duas gerações **byte a byte idênticas** (7 arquivos) |
-| O5 | Testes da Fase 1 | C e Python passam |
-| B1 | Build `hil_infer` | sem avisos |
-| B2 | `hil_node` recompilado após os acréscimos na `tvproto` | **tamanhos idênticos em todas as seções** (`tv_crc32` removido pelo linker) |
-| B3 | Mapa de ligação | `debug_log.cc.obj` **não ligado**; `.text.DebugLog`/`.text.DebugVsnprintf` vêm de `src/tv_debug_log.cpp.o`; `nm`: `DebugLog` em `0x400d22b8` → `tv_debug_log.cpp:33`. Do ESP-NN, só `esp_nn_fully_connected_ansi.c.obj` foi ligado (o `softmax_opt`, que usa `printf`, ficou de fora) |
-
-### 4.2 Hardware (ESP32 na COM5, execução `runs/gate2/20261127-030240/`)
-
-| ID | Teste | Resultado | Evidência |
-|---|---|---|---|
-| G01 | Boot, `GET_INFO`, identidade do modelo | **PASS** | fw 0.2.0, build `dfb7484e`; capacidades + `INFER_INT8`, `GET_MODEL_INFO`; `model_id` = SHA-256 do arquivo |
-| G02 | Metadados × Interpreter | **PASS** | entrada int8 `[1,187,1]`, scale `0x3cfcfcfd` (0,030882353), zp −128; saída int8 `[1,1]`, scale `0x3b800000` (1/256), zp −128 — todos idênticos; `model_state = READY`, esquema 3, 8 operadores |
-| G03 | Equivalência — `xtest` (600 janelas reais quantizadas) | **FAIL** | 591/600 iguais; 9 divergentes; CRC 600/600; erros 0 |
-| G04a | Equivalência — `edge` (8 sintéticos, não-ECG) | **PASS** | 8/8 |
-| G04b | Equivalência — `random` (2 000 sintéticos, não-ECG) | **FAIL** | 1 985/2 000; 15 divergentes; CRC 2 000/2 000 |
-| G05 | Determinismo | **PASS** | 2ª passada e passada após reset **idênticas** à 1ª (inclusive nas 9 divergências) |
-| G06 | `INFER` inválido e retransmissão | **PASS** | 0, 186 e 188 bytes → `ERR_BAD_PAYLOAD`, `infer_count` inalterado (2 608 → 2 608); quadro duplicado → 2 respostas idênticas, `infer_count` +1 só (2 608 → 2 609), `rx_duplicates` +1 |
-| G07 | UART limpa | **PASS** | **0 bytes** fora do protocolo após os boots (os únicos 608 bytes estranhos são 2 × 304 da ROM, nos 2 resets); `DebugLog` 4 chamadas no boot (autoteste) e 4 no fim; 0 resets inesperados |
-| G08 | Medições registradas | **PASS** | §6 e §7 |
-| G09 | Regressão: suíte da Fase 1 (host atual) no `hil_infer` | **PASS 18/18** | `g09_phase1_suite/20261127-030700/`, estabilidade de 300 s: 4 995 trocas, 0 falhas, 0 retransmissões |
-| G10 | Compatibilidade: cliente **da tag `fase1-gate1`, sem modificação** × firmware novo | **16/18, ver abaixo** | `g10_phase1_client_compat/20261127-031322/` |
-
-**G10.** As 16 verificações de protocolo passaram:
-- `decode_info` do cliente antigo decodificou integralmente o `GET_INFO` novo: bits de capacidade 47; o bit 5, desconhecido para ele, foi ignorado; `model_id` de 64 caracteres;
-- `decode_status` (exige 62 B) funciona;
-- tipo desconhecido 0x55 continua dando `ERR_UNKNOWN_TYPE`;
-- erros de CRC, tamanho, timeout e versão funcionam, bem como deduplicação, vazão e estabilidade.
-
-As 2 reprovações são **expectativas do teste antigo**, não incompatibilidade de formato:
-- **T02:** o teste antigo exigia que as capacidades fossem **exatamente** {PING, GET_INFO, GET_STATUS}.
-- **T05h:** o teste antigo usava `INFER_INT8` como exemplo de tipo "reservado". **Mudança semântica a registrar:** um cliente antigo que envie `0x10` com 187 bytes **agora recebe uma inferência** (resposta `0x90`). Isso está de acordo com o protocolo, que reservava o tipo justamente para a Fase 2, e está documentado em `PROTOCOL.md`.
-
-**Conclusão de compatibilidade:** a extensão é compatível no formato com o cliente da Fase 1. Não é preciso versionar o protocolo.
-
-## 5. Comparação numérica e investigação das divergências
-
-### 5.1 Divergências (1ª passada)
-
-| Grupo | n | Iguais | Divergentes | ESP32 − referência (LSB) |
+| Grupo | n | Iguais | Divergentes | Taxa de igualdade |
 |---|---|---|---|---|
-| `xtest` (reais) | 600 | 591 | 9 (1,5%) | −3 (2), −2 (2), +2 (2), +3 (3) |
-| `edge` (sintéticos) | 8 | 8 | 0 | — |
-| `random` (sintéticos) | 2 000 | 1 985 | 15 (0,75%) | entre −3 e +2 |
-| **Total** | 2 608 | 2 584 | 24 | distribuição: −3 (3), −2 (4), −1 (3), +1 (5), +2 (6), +3 (3) |
+| `xtest`: janelas MIT-BIH reais quantizadas | 600 | 591 | 9 | 98,50% |
+| `edge`: sintéticos, **não-ECG** | 8 | 8 | 0 | 100% |
+| `random`: sintéticos, **não-ECG** | 2 000 | 1 985 | 15 | 99,25% |
+| **Total** | **2 608** | **2 584** | **24** | 99,08% |
 
-As diferenças são de ±1 a ±3 LSB da saída (resolução 1/256). São maiores perto do centro da sigmoide e de 1 LSB nas caudas. O detalhe por vetor está em `comparison.csv` e `investigation.json`.
+**Resultado: critério original NÃO atendido.** As mesmas 9 divergências do `xtest` se repetem idênticas na 2ª passada e na passada após reset (observado).
 
-### 5.2 Mecanismo identificado
+## 3. Divergências numéricas
 
-`host/scripts/investigate_gate2.py` emula **bit a bit** as 3 camadas `FULLY_CONNECTED` int8 por canal, com duas variantes da `MultiplyByQuantizedMultiplier`:
-- **dupla:** `SaturatingRoundingDoublingHighMul` + `RoundingDivideByPOT` (gemmlowp, que é o que o ESP-NN usa);
-- **simples:** `(acc·M + 2^(n−1)) >> n`, a `TFLITE_SINGLE_ROUNDING`.
+### 3.1 Distribuição (ESP32 − TFLite Python, em LSB da saída, resolução 1/256)
 
-A emulação é comparada com:
-- os **tensores intermediários reais** da referência Python (`BUILTIN_REF`, `experimental_preserve_all_tensors`);
-- as **saídas do ESP32**, aplicando a LOGISTIC observada na própria referência. A LOGISTIC é uma função de um único int8, e a tabela dela, extraída da referência, é consistente e cobre os 2 608 casos.
+| Δ | −3 | −2 | −1 | +1 | +2 | +3 |
+|---|---|---|---|---|---|---|
+| `xtest` | 2 | 2 | 0 | 0 | 2 | 3 |
+| `random` | 1 | 2 | 3 | 5 | 4 | 0 |
+| **Total** | 3 | 4 | 3 | 5 | 6 | 3 |
 
-| Verificação (2 608 vetores) | Arredondamento simples | Arredondamento duplo |
-|---|---|---|
-| FC1 × referência Python | **0** vetores diferentes | 20 |
-| FC2 × referência Python | **0** | 101 |
-| FC3 (pré-sigmoide) × referência Python | **0** | 37 (sempre ±1 LSB) |
-| Saída do ESP32 × LOGISTIC_ref(FC3 emulado) | 24 diferentes | **0** (2 608/2 608 iguais) |
+O máximo é |Δ| = 3 LSB (≈ 0,0117 em probabilidade).
 
-**Conclusões:**
-1. O TFLite Python 2.22.0rc0 (`BUILTIN_REF`) requantiza as FC com **arredondamento simples**.
-2. O ESP32 (TFLM 1.4.0 + ESP-NN ANSI, que é o kernel de FC efetivamente ligado, §4.1 B3) se comporta como **arredondamento duplo**, seguido de uma LOGISTIC **idêntica** à da referência nos casos observados.
-3. A diferença nasce na requantização (no máximo 1 LSB por camada, propagando até o pré-sigmoide). A inclinação da sigmoide (≈ 2,7 LSB de saída por LSB do pré-sigmoide no centro) amplia isso para até ±3 LSB na saída.
-4. Não há indício de erro de transporte, de modelo, de metadados ou de não determinismo.
+### 3.2 As 24 divergências, preservadas integralmente
 
-**Limite desta conclusão:** o comportamento do ESP32 é **inferido**. A emulação de arredondamento duplo reproduz 2 608/2 608 saídas, mas os tensores intermediários **do ESP32** não foram observados diretamente. Isso exigiria um comando de diagnóstico, previsto no plano (§7) apenas mediante aprovação.
+| # | Grupo | Índice | Saída TFLite Python (obs.) | Saída ESP32 (obs.) | Δ (LSB) | Pré-sigmoide TFLite Python (obs.) | Pré-sigmoide reprodução ESP-NN (**inferido**) | Saída da reprodução |
+|---|---|---|---|---|---|---|---|---|
+| 1 | xtest | 78 | 19 | 16 | -3 | -26 | -27 | 16 |
+| 2 | xtest | 236 | 60 | 58 | -2 | -9 | -10 | 58 |
+| 3 | xtest | 275 | 3 | 0 | -3 | -32 | -33 | 0 |
+| 4 | xtest | 276 | 39 | 42 | +3 | -18 | -17 | 42 |
+| 5 | xtest | 284 | 37 | 39 | +2 | -19 | -18 | 39 |
+| 6 | xtest | 378 | -58 | -60 | -2 | -56 | -57 | -60 |
+| 7 | xtest | 399 | 3 | 5 | +2 | -32 | -31 | 5 |
+| 8 | xtest | 506 | 39 | 42 | +3 | -18 | -17 | 42 |
+| 9 | xtest | 517 | 24 | 27 | +3 | -24 | -23 | 27 |
+| 10 | random | 145 | -68 | -66 | +2 | -61 | -60 | -66 |
+| 11 | random | 227 | 121 | 122 | +1 | 53 | 54 | 122 |
+| 12 | random | 401 | 98 | 99 | +1 | 15 | 16 | 99 |
+| 13 | random | 722 | 0 | -3 | -3 | -33 | -34 | -3 |
+| 14 | random | 733 | -115 | -116 | -1 | -103 | -104 | -116 |
+| 15 | random | 845 | 89 | 91 | +2 | 8 | 9 | 91 |
+| 16 | random | 1089 | 72 | 73 | +1 | -3 | -2 | 73 |
+| 17 | random | 1109 | 82 | 83 | +1 | 3 | 4 | 83 |
+| 18 | random | 1413 | 83 | 85 | +2 | 4 | 5 | 85 |
+| 19 | random | 1459 | 86 | 88 | +2 | 6 | 7 | 88 |
+| 20 | random | 1552 | -104 | -105 | -1 | -87 | -88 | -105 |
+| 21 | random | 1646 | 105 | 104 | -1 | 22 | 21 | 104 |
+| 22 | random | 1789 | 122 | 123 | +1 | 57 | 58 | 123 |
+| 23 | random | 1862 | 13 | 11 | -2 | -28 | -29 | 11 |
+| 24 | random | 1936 | -73 | -75 | -2 | -64 | -65 | -75 |
 
-## 6. Desempenho (ESP32 a 240 MHz)
+Em todos os 24 casos, o pré-sigmoide inferido difere do observado no Python em exatamente 1 LSB. O efeito na saída é maior perto do centro da sigmoide (inclinação de ≈ 2,7 LSB de saída por LSB de pré-sigmoide) e menor nas caudas.
 
-**Latência de inferência:** só `Invoke()`, medida no dispositivo por `esp_timer` e pelo contador de ciclos. A série é *stop-and-wait*: nenhum byte chega pela UART durante o `Invoke()`, porque o host espera a resposta antes de enviar o próximo vetor.
+## 4. Investigação no código-fonte e no binário
 
-| Série | n | mín (µs) | mediana (µs) | p99 (µs) | máx (µs) | média (µs) | mediana (ciclos) |
-|---|---|---|---|---|---|---|---|
-| `xtest` (1ª passada) | 600 | 1 098 | 1 114 | 1 122 | 2 139* | 1 110,9 | 267 452 |
-| `edge` | 8 | 1 099 | 1 109 | 1 119 | 1 119 | 1 109,1 | 266 303 |
-| `random` | 2 000 | 1 098 | 1 110 | 1 121 | 1 122 | 1 108,9 | 266 482 |
-| `xtest` (2ª passada) | 600 | 1 101 | 1 110 | 1 117 | 1 309 | 1 109,4 | 266 487 |
-| `xtest` (após reset) | 600 | 1 086 | 1 106 | 1 113 | 2 019* | 1 100,7 | 265 544 |
+### 4.1 Versões e procedência
 
-\* **1ª inferência após o boot:** 2 139 µs (513 412 ciclos) e, após o reset, 2 019 µs (484 646 ciclos). É cerca de 2× o regime, o que é compatível com o cache da flash ainda frio. Essa explicação é uma hipótese, não foi medida.
+- O ESP-NN **1.3.2** (versão ligada, segundo o `versions.txt` do core) foi obtido do ESP Component Registry: `espressif__esp-nn-v1.3.2.zip`, sha256 `3aab3c1d…c442`. Os 4 headers do pacote são **byte a byte idênticos** aos instalados no core.
+- O esp-tflite-micro **v1.4.0** foi obtido da tag no GitHub. Os 5 headers comparados são **idênticos** aos instalados.
+- Os SHA-256 de todas as fontes usadas estão em `runs/gate2/20261127-030240/source_investigation/source_and_binary_evidence.txt`.
 
-- **Latência de ponta a ponta** (host, RTT de `INFER_INT8`, incluindo USB/CH340 e serial): mediana de ~34,8 ms, p99 de ~35,9 ms. **Isso não é tempo de inferência.** A inferência é ~3% do RTT.
-- **Correção de uma estimativa anterior:** a `PHASE2_MIGRATION_ANALYSIS.md` estimou "dezenas a poucas centenas de µs". O valor medido (~1,1 ms, ~266 mil ciclos para 6 512 MACs, ou seja, ~41 ciclos/MAC) é **maior**. Ele inclui a sobrecarga do interpretador para 8 operadores (3 deles de forma), a FC ANSI do ESP-NN sem otimização para o ESP32 clássico, e a execução a partir da flash. A estimativa estava errada. A conclusão daquela análise (latência dominada pela serial) continua válida.
+### 4.2 O que o código-fonte mostra
 
-## 7. Memória (distinções pedidas)
+1. `esp_nn_generic_opt.h:40–41`: no alvo ESP32 clássico, `esp_nn_fully_connected_s8` e `esp_nn_fully_connected_per_ch_s8` são mapeadas para as versões **`_ansi`**.
+2. `esp_nn_fully_connected_ansi.c:44` e `:77`: o kernel chama **diretamente** `esp_nn_multiply_by_quantized_mult`, sem passar pela macro `esp_nn_requantize`. Por isso, `SKIP_NUDGE` não altera esse caminho.
+3. `common_functions.h:140–146`: `esp_nn_multiply_by_quantized_mult` faz `esp_nn_sat_round_doubling_high_mul` (arredondamento 1, linhas 91–110) seguido de `esp_nn_div_by_power_of_two` (arredondamento 2, linhas 124–138). Isso é **arredondamento duplo** (gemmlowp). O próprio arquivo chama esse caminho de "bit-exact TFLite-reference path" (linha 231), ou seja, bit-exato em relação à referência TFLite **sem** `TFLITE_SINGLE_ROUNDING`.
+4. `sdkconfig` do core: `CONFIG_NN_OPTIMIZED=y`, `CONFIG_NN_SKIP_NUDGE` **não definido**.
+5. TFLM 1.4.0, `micro/kernels/esp_nn/fully_connected.cc:178` e `:225`: chama as funções do ESP-NN acima. Multiplicadores por canal calculados em `double` com `QuantizeMultiplier` (`fully_connected_common.cc:119–133`).
+6. `CMakeLists.txt` do esp-tflite-micro v1.4.0: **não define `TFLITE_SINGLE_ROUNDING`**. A LOGISTIC (`reference_integer_ops::Logistic`) usa portanto a `MultiplyByQuantizedMultiplier` de arredondamento duplo de `common.cc:67–76`.
 
-| Categoria | Valor | Como foi obtido |
-|---|---|---|
-| **Memória estática do firmware: RAM** | `.dram0.data` 16 897 B + `.dram0.bss` 12 592 B = **29 489 B** (PlatformIO: 29 492 B, 9,0% de 327 680) | `xtensa-esp32-elf-size -A` |
-| … diferença para o `hil_node` (Fase 1) | `.bss` +5 160 B (inclui arena 4 096 B, armazenamento do interpretador 212 B, resolver e buffers de log 512 B); `.iram0.text` +300 B | idem |
-| **Memória estática do firmware: flash** | 347 104 B (26,5% da partição de 1 310 720 B). Diferença para o `hil_node`: **+78 032 B** (`.flash.text` +52 728 B, código do TFLM/ESP-NN; `.flash.rodata` +25 004 B, que inclui o modelo) | idem |
-| Modelo em flash | `g_model` = 11 328 B, em `.flash.rodata` (endereço `0x3f40xxxx`); **não ocupa RAM** | `nm -S` |
-| **Arena de tensores configurada** | **4 096 B** (estática, `.bss`) | `TV_TENSOR_ARENA_BYTES` |
-| **Arena efetivamente utilizada** | **1 900 B** (`arena_used_bytes()`; o mesmo valor com 32 768 B configurados no E3) | `GET_MODEL_INFO` |
-| Heap livre antes / depois da inicialização do interpretador | 319 404 / 319 404 B (TFLM aloca só na arena estática) | `ESP.getFreeHeap()` |
-| **Heap livre antes / depois da 1ª inferência** | 319 404 / 319 404 B (a inferência não usa heap) | idem |
-| Heap livre agora / mínimo desde o boot | 319 404 / 291 776 B (o mínimo ocorre na inicialização do sistema, antes do primeiro comando) | `ESP.getMinFreeHeap()` |
-| **Pilha da tarefa de inferência** (`loopTask`, que também executa `setup()`) | tamanho 8 192 B; menor folga livre registrada **6 256 B**, ou seja, **pico de uso ≤ 1 936 B**. A folga mínima já era 6 256 B antes da 1ª inferência e não mudou depois de 3 808 inferências. O pico ocorre na inicialização, e a inferência não o ultrapassa | `uxTaskGetStackHighWaterMark` (bytes, ESP-IDF) |
+### 4.3 O que o binário efetivamente ligado mostra
 
-## 8. Limitações encontradas
+O objeto `esp_nn_fully_connected_ansi.c.obj`, extraído do `libespressif__esp-nn.a` do core (o mesmo que o mapa de ligação mostra no firmware), tem no pool de literais de **ambas** as funções:
+- `0x7fffffff` e `0x80000000`: saturação e detecção de overflow;
+- `0x40000000` = `1<<30` e `0xc0000001` = `1−(1<<30)`: o "nudge" dependente do sinal.
 
-1. **Igualdade bit a bit com o TFLite Python não é atingida** com o kernel FC do ESP-NN pré-compilado (§5). Na stack Arduino, não é possível recompilar o TFLM/ESP-NN para trocar o modo de arredondamento. Esse é o gatilho de migração 1 da `PHASE2_MIGRATION_ANALYSIS.md` §6. As alternativas estão em §9.
-2. O comportamento interno do ESP32 foi **inferido por emulação** (2 608/2 608), não observado nos tensores intermediários.
-3. Os caminhos de **pânico** (`abort`/`assert` no TFLM) imprimiriam na UART e reiniciariam a placa. Não ocorreram (G07: 0 resets inesperados). Não podem ser redirecionados sem recompilar o core.
-4. A latência da 1ª inferência (~2 ms) é cerca de 2× o regime; a causa provável (cache) não foi verificada.
-5. A latência de ponta a ponta (~35 ms) é dominada pelo USB/CH340 e pela serial.
-6. **Implicação para as Fases 4 e 5:** como `fINT8` "do dispositivo" e `fINT8` "do TFLite Python" diferem em até 3 LSB (24/2 608 vetores), a definição de P4 (D-02) e o harness formal precisam dizer **qual aritmética modelam**. Um harness fiel ao dispositivo teria de usar arredondamento duplo nas FC.
+Essas são as constantes de `esp_nn_sat_round_doubling_high_mul`. A variante "fast" não usa `0xc0000001` nem saturação.
 
-## 9. Decisão necessária (Gate 2)
+### 4.4 Reproduções auxiliares (não são prova formal)
 
-Investigação concluída. Apresento as alternativas **sem aplicar nenhuma**:
-
-| Opção | Descrição | Prós | Contras |
+| Ferramenta | O que usa | Saídas = ESP32 (observado) | Intermediários × TFLite Python (observado) |
 |---|---|---|---|
-| **A** | Manter o firmware como está. **Acrescentar** um oráculo bit a bit da aritmética do dispositivo: o emulador de §5.2 (FC com arredondamento duplo + LOGISTIC da referência), já em 2 608/2 608. Relatar a diferença em relação ao TFLite Python como **desvio explicado** (≤ 3 LSB, 24/2 608, mecanismo identificado) | O dispositivo continua rodando o runtime padrão, que é o objeto real do HIL; resultado explicado e reprodutível | Muda o critério aprovado (o oráculo principal deixa de ser só o TFLite Python); o emulador passa a ser um artefato a validar |
-| **B** | Registrar no firmware um kernel `FULLY_CONNECTED` próprio com arredondamento simples, no lugar do kernel ESP-NN (`MicroMutableOpResolver::AddFullyConnected(registration)`) | Busca a igualdade bit a bit com o TFLite Python sem migrar de stack | O dispositivo deixa de rodar o kernel padrão; é código novo de kernel a validar (latência e memória mudam) |
-| **C** | Migrar para ESP-IDF (`PHASE2_MIGRATION_ANALYSIS.md` §6) para recompilar o TFLM sem ESP-NN ou com arredondamento simples | Controle total da configuração | Maior custo; o kernel de referência do TFLM também precisaria ser verificado (não se sabe qual arredondamento usa) |
-| **D** | Tolerância numérica (ex.: ≤ 3 LSB na saída) | Simples | Não recomendada isoladamente: perde a informação de mecanismo que já foi obtida |
+| **Reprodução por código-fonte** (`host/scripts/esp_nn_repro/`, compilada com gcc 15.2 no WSL) | `esp_nn_fully_connected_ansi.c` **do pacote 1.3.2, sem alteração**; LOGISTIC do header **TFLM 1.4.0, sem alteração**; `common.cc` v1.4.0 compilado sem `TFLITE_SINGLE_ROUNDING`; multiplicadores e parâmetros transcritos das linhas citadas em §4.2 | **2 608/2 608** (xtest 600/600, edge 8/8, random 2 000/2 000) | FC1 20, FC2 101 e FC3 37 vetores diferentes, no máximo 1 LSB |
+| Emulador Python (`investigate_gate2.py`), variante "dupla" | NumPy; LOGISTIC = tabela observada no TFLite Python | 2 608/2 608 | os mesmos 20 / 101 / 37 |
+| Emulador Python, variante "simples" | idem | 2 584/2 608 | **0 / 0 / 0** (reproduz o TFLite Python) |
 
-**Recomendação: A.** Opcionalmente, combinar com um comando de diagnóstico, que exige aprovação, para confirmar os intermediários do ESP32 diretamente, sem depender só da inferência por emulação. Escolher B é preferível se a equipe exigir que o ESP32 reproduza o TFLite Python bit a bit.
+O conjunto de vetores em que a reprodução por código-fonte difere do TFLite Python é **idêntico** ao conjunto observado no ESP32 (`mismatch_set_..._equals_...: true`).
 
-## 10. Reprodução
+**Conclusão (inferida, com sustentação no código, no binário e em duas reproduções):** a divergência vem do **modo de arredondamento da requantização** das camadas `FULLY_CONNECTED`. O TFLite Python usa arredondamento simples e o ESP-NN/TFLM no ESP32 usa arredondamento duplo. As duas formas são implementações documentadas do TFLite, e nenhuma é um defeito.
 
-```powershell
-.venv\Scripts\python.exe -I host\scripts\embed_model.py --check
-```
+**Limites:**
+- os intermediários do ESP32 **não foram observados** no dispositivo;
+- as reproduções valem para os 2 608 vetores e as versões identificadas;
+- não há afirmação sobre outras entradas além dessas.
 
-```powershell
-.venv\Scripts\python.exe -I host\scripts\make_gate2_data.py --out <dir_temporario>
-```
+## 5. Latência e uso de memória (observados no hardware)
 
-```powershell
-& "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" run -d firmware\hil_infer -t upload --upload-port COM5
-```
+### 5.1 Latência de inferência
+
+Só `Invoke()`, a 240 MHz, em série *stop-and-wait*, sem tráfego na UART durante a inferência.
+
+| Série | n | mín (µs) | mediana (µs) | p99 (µs) | máx (µs) | mediana (ciclos) |
+|---|---|---|---|---|---|---|
+| `xtest` (1ª passada) | 600 | 1 098 | 1 114 | 1 122 | 2 139* | 267 452 |
+| `edge` | 8 | 1 099 | 1 109 | 1 119 | 1 119 | 266 303 |
+| `random` | 2 000 | 1 098 | 1 110 | 1 121 | 1 122 | 266 482 |
+| `xtest` (2ª passada) | 600 | 1 101 | 1 110 | 1 117 | 1 309 | 266 487 |
+| `xtest` (após reset) | 600 | 1 086 | 1 106 | 1 113 | 2 019* | 265 544 |
+
+\* 1ª inferência após o boot. A causa (cache da flash frio) é uma hipótese, não foi verificada.
+
+- RTT de ponta a ponta (USB/CH340 + serial + inferência): mediana de ~34,8 ms. **Não é tempo de inferência.**
+- A estimativa da análise de migração ("dezenas a poucas centenas de µs") estava **errada**: o valor medido é ~1,1 ms.
+
+### 5.2 Memória
+
+| Categoria | Valor |
+|---|---|
+| Memória estática do firmware: RAM | 29 489 B (`.dram0.data` 16 897 + `.dram0.bss` 12 592); +5 160 B de `.bss` em relação ao `hil_node` |
+| Memória estática do firmware: flash | 347 104 B (26,5% de 1 310 720); +78 032 B em relação ao `hil_node`. O modelo (`g_model`, 11 328 B) fica em `.flash.rodata`, **fora da RAM** |
+| **Arena configurada** | 4 096 B |
+| **Arena efetivamente usada** | 1 900 B (`arena_used_bytes()`) |
+| Heap antes / depois da inicialização | 319 404 / 319 404 B |
+| **Heap antes / depois da 1ª inferência** | 319 404 / 319 404 B (a inferência não usa heap) |
+| Heap mínimo desde o boot | 291 776 B (ocorre na inicialização do sistema) |
+| **Pilha da tarefa de inferência** (`loopTask`) | 8 192 B; folga mínima 6 256 B, ou seja, pico ≤ 1 936 B. O pico ocorre na inicialização; 3 808 inferências não o ultrapassaram |
+
+## 6. Testes de regressão e compatibilidade com a Fase 1
+
+| Teste | Resultado | Evidência |
+|---|---|---|
+| G09: suíte completa da Fase 1 (host atual) no firmware `hil_infer` | **18/18** (estabilidade de 300 s: 4 995 trocas, 0 falhas, 0 retransmissões) | `g09_phase1_suite/20261127-030700/` |
+| G10: cliente da tag `fase1-gate1`, **sem modificação**, × firmware novo | **16/18**. Todas as verificações de formato passam: `GET_INFO` decodificado integralmente (bit de capacidade novo ignorado), `GET_STATUS` de 62 B, `ERR_UNKNOWN_TYPE` para 0x55, CRC, timeout, versão, deduplicação, vazão, estabilidade. As 2 reprovações são **expectativas do teste antigo**: (T02) exigia um conjunto exato de capacidades; (T05h) tratava `0x10` como reservado, e agora `0x10` executa inferência, mudança semântica documentada em `PROTOCOL.md` | `g10_phase1_client_compat/20261127-031322/` |
+| `firmware/hil_node` (Fase 1) | inalterado (`git diff fase1-gate1 HEAD -- firmware/hil_node` vazio); recompilado com tamanhos idênticos por seção | — |
+| Offline | C 50/50; Python 35/35 | — |
+
+### Demais resultados do Gate 2 (sem alteração)
+
+| ID | Resultado |
+|---|---|
+| G01: boot, `GET_INFO`, identidade do modelo | PASS |
+| G02: metadados × Interpreter (bits do scale, zp, dims, tipo) | PASS |
+| G05: determinismo (2ª passada e após reset) | PASS |
+| G06: INFER inválido não executa; retransmissão não reexecuta | PASS |
+| G07: UART limpa (0 bytes fora do protocolo; `DebugLog` só com o autoteste) | PASS |
+| G08: medições registradas | PASS |
+| B1–B3: build, `hil_node` inalterado, mapa de ligação (`DebugLog` próprio; `debug_log.cc.obj` não ligado) | PASS |
+
+## 7. Mudanças em relação ao plano aprovado (`PHASE2_PLAN.md`)
+
+1. **`GET_STATUS` não foi estendido.** Isso preserva o cliente da Fase 1, que exige 62 bytes; os contadores foram para o `GET_MODEL_INFO`.
+2. **O critério de equivalência original não foi atendido.** Por decisão da equipe (alternativa A), os kernels não foram modificados, e é proposto o critério revisado de §8.
+3. **Ferramentas auxiliares acrescentadas:** emulador e reprodução por código-fonte, com o papel limitado descrito acima.
+
+## 8. Proposta revisada de critérios de aceitação do Gate 2 (aguarda aprovação)
+
+**Critério do plano aprovado (§10 do plano):** "G03–G05: 100% das saídas `output_int8` iguais à referência TFLite Python `BUILTIN_REF`". Resultado: **não atendido** (2 584/2 608).
+
+**Critérios revisados propostos.** O critério original **continua sendo reportado**, mas deixa de ser o único requisito de aprovação:
+
+| ID | Critério | Tipo | Situação na execução `20261127-030240` |
+|---|---|---|---|
+| R1 | Integridade: CRC-32 da entrada 100% igual; SHA-256 do modelo verificado no dispositivo; metadados bit a bit iguais ao Interpreter | aprovação | atendido |
+| R2 | **Comparação com a referência TFLite Python** (critério original), sempre reportada por grupo, com distribuição de Δ e lista completa das divergências, **sem tolerância** | reporte obrigatório | 2 584/2 608 iguais; 24 divergências listadas (§3.2) |
+| R3 | **Explicação integral das divergências:** cada divergência de R2 deve estar no conjunto previsto pela reprodução por código-fonte das versões ligadas (ESP-NN 1.3.2 + TFLM 1.4.0), e a reprodução deve coincidir com as saídas observadas no ESP32 em 100% dos vetores. **É um teste de consistência com ferramenta auxiliar, não uma prova de equivalência** | aprovação | 2 608/2 608; conjunto de divergências idêntico |
+| R4 | Determinismo: passadas repetidas e após reset idênticas | aprovação | atendido |
+| R5 | Robustez do protocolo e da UART (G06, G07) | aprovação | atendido |
+| R6 | Regressão da Fase 1 (18/18) e compatibilidade de formato com o cliente da Fase 1 (falhas só por expectativas documentadas) | aprovação | atendido |
+| R7 | Latência e memória medidas e registradas separadamente | registro | atendido |
+
+**O que muda em relação ao plano:**
+- **(a)** A igualdade bit a bit com o TFLite Python passa de critério de aprovação a **reporte obrigatório** (R2).
+- **(b)** Entra um critério de **explicação integral** das divergências (R3), baseado no código das versões efetivamente ligadas.
+- **(c)** O registro passa a separar o que é observado do que é inferido (§1).
+
+**O que não muda:**
+- o oráculo (TFLite Python `BUILTIN_REF`);
+- os vetores congelados;
+- o firmware e os kernels;
+- os demais testes.
+
+**Formulação proposta para o encerramento (se aprovada):** *"Gate 2 concluído sob os critérios revisados R1–R7. O critério original de igualdade bit a bit com o TFLite Python NÃO foi atendido (24/2 608 divergências de até 3 LSB), com origem identificada no arredondamento da requantização FULLY_CONNECTED do ESP-NN."*
+
+## 9. Implicações registradas para as próximas fases
+
+- **Fase 4 (P4 empírica):** `fINT8` deve ser definido como a saída do **dispositivo**. A diferença em relação ao TFLite Python (≤ 3 LSB nos vetores testados) deve aparecer separada de qualquer `Δ` float32 × INT8.
+- **Fase 5 (harness formal):** um harness que pretenda representar o dispositivo deve modelar a requantização com **arredondamento duplo** (`esp_nn_multiply_by_quantized_mult`) e a LOGISTIC do TFLM 1.4.0. Os harnesses da Parte I não foram alterados.
+- **Diagnóstico opcional, não executado:** um comando para ler os intermediários no próprio ESP32 transformaria a parte inferida de §1 em observada. Exige aprovação, porque altera o firmware, embora não os kernels.
+
+## 10. Arquivos, commits e reprodução
+
+| Commit | Conteúdo |
+|---|---|
+| tag `fase1-gate1` → `88fce3a` | estado final aprovado da Fase 1 |
+| `4c1d6b6` | E1: extensões aditivas do protocolo |
+| `8a1f99f` | E2: modelo embutido, vetores e referência congelados |
+| `6140c5f` | E3: `hil_infer` (SHA-256, `DebugLog` em RAM, `GET_MODEL_INFO`) |
+| `dfb7484` | E4: `INFER_INT8`, cliente e suíte `gate2`. **Firmware gravado e testado** |
+| `dd58505` | E5: execução do Gate 2, investigação inicial e relatório (revisão 1) |
+| (commits desta revisão) | investigação por código-fonte e binário, reprodução, documentação revisada |
+
+Comandos de reprodução:
 
 ```powershell
 .venv\Scripts\tv-hil.exe gate2
@@ -193,10 +247,23 @@ Investigação concluída. Apresento as alternativas **sem aplicar nenhuma**:
 ```
 
 ```powershell
+.venv\Scripts\python.exe -I host\scripts\esp_nn_repro\gen_inputs.py <dir_trabalho>
+```
+
+```powershell
+wsl -d Ubuntu -- bash host/scripts/esp_nn_repro/build_run.sh <esp-nn-1.3.2> <include-tflm-instalado> <dir_trabalho> <common.cc-v1.4.0>
+```
+
+```powershell
+.venv\Scripts\python.exe -I host\scripts\esp_nn_repro\compare.py <dir_trabalho>\out.bin runs\gate2\20261127-030240
+```
+
+```powershell
 .venv\Scripts\python.exe -I host\scripts\verify_gate2_evidence.py runs\gate2\20261127-030240
 ```
 
-O último comando dá **CONSISTENTE**: dados congelados íntegros; contagens do CSV = `results.json`; divergências = investigação; `build_id dfb7484e` limpo; firmware inalterado desde esse commit; SHA-256 de todos os arquivos da execução.
+As fontes externas (ESP-NN 1.3.2 e esp-tflite-micro v1.4.0) **não** são versionadas neste repositório. Suas origens e SHA-256 estão em `source_investigation/source_and_binary_evidence.txt`.
 
-- **Hashes principais:** `firmware.bin` (gravado) `0d8342f1bbccf33890221222391e8c333a4ec2b9537eeacea0c3ce8ae0ac7409`; `results.json` `954474e9…`; `comparison.csv` `716769bc…`; `investigation.json` `42504b40…` (a lista completa é impressa pelo script de verificação).
-- **Ambiente:** `docs/ENVIRONMENT.md` (Windows, `.venv` Python 3.13.18, TF 2.22.0rc0, pyserial 3.5, PlatformIO `espressif32@8.0.0`, CH340 na COM5).
+**Hashes principais:** `firmware.bin` gravado `0d8342f1bbccf33890221222391e8c333a4ec2b9537eeacea0c3ce8ae0ac7409`. Os demais aparecem na saída do script de verificação.
+
+**Ambiente:** `docs/ENVIRONMENT.md`.

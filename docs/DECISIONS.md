@@ -20,7 +20,8 @@ As decisões abaixo foram aprovadas pela equipe em 2026-11-27, na liberação da
 | F2-proto | Extensões aditivas do protocolo v1, condicionadas à compatibilidade | **`GET_STATUS` não foi estendido** (o cliente da Fase 1 exige 62 B); os contadores foram para o `GET_MODEL_INFO`. Compatibilidade demonstrada (G10) |
 | F2-log | `DebugLog` do TFLM redirecionado para RAM, com prova | mapa de ligação + `nm` + autoteste com mensagem interna do TFLM; 0 bytes na UART |
 | F2-arena | Arena fixada em 4 096 B após medir 1 900 B usados (margem de 2,15×) | medido no E3 com 32 768 B configurados |
-| F2-oráculo | TFLite Python `BUILTIN_REF`; critério inicial: igualdade bit a bit do INT8 bruto | **não atingido**: 24/2 608 divergências, explicadas pelo arredondamento da requantização FC (`PHASE2_REPORT.md` §5). **Decisão pendente** (§9 do relatório) |
+| F2-oráculo | TFLite Python `BUILTIN_REF`; critério inicial: igualdade bit a bit do INT8 bruto | **não atingido**: 24/2 608 divergências (preservadas em `PHASE2_REPORT.md` §3.2) |
+| **F2-A** (equipe, 2026-11-27) | **Alternativa A:** manter o TFLite Micro padrão no ESP32, **sem modificar kernels**. O TFLite Python continua sendo a referência de comparação; o TFLM embarcado é a implementação avaliada. Divergências preservadas, sem tolerância. Investigar o arredondamento no código-fonte do ESP-NN usado. Emulador e reproduções são ferramentas auxiliares, não prova formal. O Gate 2 **não** deve ser declarado aprovado pelo critério original | Feito: `PHASE2_REPORT.md` §4 (fonte ESP-NN 1.3.2 + binário + reprodução por código-fonte 2 608/2 608). **Critérios revisados R1–R7 propostos** (§8), aguardando aprovação |
 
 ## Divergência de identificação do hardware (pendência aberta)
 
