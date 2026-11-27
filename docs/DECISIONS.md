@@ -9,6 +9,19 @@ As decisões abaixo foram aprovadas pela equipe em 2026-11-27, na liberação da
 | D-13 | Na Fase 1, o firmware usa Arduino + PlatformIO. A migração para ESP-IDF será avaliada na Fase 2, com uma análise prévia de compatibilidade, vantagens, desvantagens e impacto. | `firmware/hil_node/` usa `framework = arduino`, com a plataforma fixada em `espressif32@8.0.0` (Arduino-ESP32 3.3.12). |
 | D-18 | Hardware: **modelo comercial do módulo = ESP32-WROOM-32D**, conferido fisicamente pela equipe (inscrição na blindagem metálica, 2026-11-27). Placa de 30 pinos, `board = esp32dev`. **Esta é a identificação oficial do hardware no projeto e não deve ser alterada sem nova confirmação.** | Ver "Divergência de identificação do hardware" abaixo. Conversor USB-serial **WCH CH340** (VID:PID `1A86:7523`) na **COM5**. |
 
+## Decisões da Fase 2 (aprovadas em 2026-11-27)
+
+| ID | Decisão | Execução |
+|---|---|---|
+| D-13 (F2) | Arduino + PlatformIO com o `esp-tflite-micro 1.4.0` do core; sem migração para ESP-IDF | `firmware/hil_infer/`, `espressif32@8.0.0` (sem dependência nova) |
+| F2-arq | Projeto novo `firmware/hil_infer/`; `firmware/hil_node/` preservado | `git diff fase1-gate1 HEAD -- firmware/hil_node` vazio |
+| F2-tag | Tag `fase1-gate1` no commit do estado final validado do Gate 1 | `88fce3a`, escolhido pela análise do histórico (`PHASE2_REPORT.md` §2) |
+| F2-vet | Vetores `xtest` (600), `edge` (8) e `random` (2 000) congelados, com hashes; grupos reportados separadamente; uso exclusivo em equivalência; `edge`/`random` não são ECG | `tests/gate2/manifest.json` |
+| F2-proto | Extensões aditivas do protocolo v1, condicionadas à compatibilidade | **`GET_STATUS` não foi estendido** (o cliente da Fase 1 exige 62 B); os contadores foram para o `GET_MODEL_INFO`. Compatibilidade demonstrada (G10) |
+| F2-log | `DebugLog` do TFLM redirecionado para RAM, com prova | mapa de ligação + `nm` + autoteste com mensagem interna do TFLM; 0 bytes na UART |
+| F2-arena | Arena fixada em 4 096 B após medir 1 900 B usados (margem de 2,15×) | medido no E3 com 32 768 B configurados |
+| F2-oráculo | TFLite Python `BUILTIN_REF`; critério inicial: igualdade bit a bit do INT8 bruto | **não atingido**: 24/2 608 divergências, explicadas pelo arredondamento da requantização FC (`PHASE2_REPORT.md` §5). **Decisão pendente** (§9 do relatório) |
+
 ## Divergência de identificação do hardware (pendência aberta)
 
 Os dois registros são mantidos **separados**. Nenhum substitui o outro.

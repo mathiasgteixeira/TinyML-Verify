@@ -1,0 +1,21 @@
+﻿== hil_node
+.iram0.vectors          1028   1074266112
+.iram0.text            62003   1074267140
+.dram0.data            16897   1073470304
+.dram0.bss              7432   1073487208
+.flash.appdesc           256   1061158944
+.flash.rodata          53016   1061159200
+.flash.text           136128   1074593824
+== hil_infer
+.iram0.vectors          1028   1074266112
+.iram0.text            62303   1074267140
+.dram0.data            16897   1073470304
+.dram0.bss             12592   1073487216
+.flash.appdesc           256   1061158944
+.flash.rodata          78020   1061159200
+.flash.text           188856   1074593824
+== simbolos hil_infer (tamanho decimal)
+1073490212 00000212 b _ZN12_GLOBAL__N_116g_interp_storageE
+1073490432 00004096 b _ZN12_GLOBAL__N_17g_arenaE
+1061196000 00011328 D g_model
+== sha256 firmware.bin hil_infer: 0d8342f1bbccf33890221222391e8c333a4ec2b9537eeacea0c3ce8ae0ac7409

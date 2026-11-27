@@ -1,0 +1,11 @@
+﻿[PASS] G01 boot, GET_INFO e identidade do modelo — fw 0.2.0 build dfb7484e model_id a09bca3725c99869…
+[PASS] G02 GET_MODEL_INFO × metadados do Interpreter (bits do scale, zp, dims, tipo) — arena usada 1900/4096 B; comparação {'input': {'type': True, 'dims': True, 'scale_bits': True, 'zero_point': True}, 'output': {'type': True, 'dims': True, 'scale_bits': True, 'zero_point': True}}
+[FAIL] G03 equivalência bit a bit — xtest (600 reais quantizados) — 591/600 iguais; CRC entrada divergentes 0; erros 0
+[PASS] G04a equivalência bit a bit — edge (8 sintéticos, não-ECG) — 8/8 iguais; CRC divergentes 0; erros 0
+[FAIL] G04b equivalência bit a bit — random (2000 sintéticos, não-ECG) — 1985/2000 iguais; CRC divergentes 0; erros 0
+[PASS] G06 INFER inválido não executa; retransmissão não reexecuta — tamanhos inválidos {186: 'ERR_BAD_PAYLOAD', 188: 'ERR_BAD_PAYLOAD', 0: 'ERR_BAD_PAYLOAD'}; infer_count 2608->2608->2609; respostas duplicadas idênticas True
+[PASS] G05 determinismo (2ª passada e passada após reset idênticas à 1ª) — 2ª passada idêntica: True; após reset idêntica: True
+[PASS] G07 UART do protocolo limpa (nenhum log/pânico do TFLM) — lixo pós-boot 0 B; DebugLog chamadas boot=4 fim=4 (só o autoteste); eventos de boot inesperados 0
+[PASS] G08 medições de latência e memória registradas — Invoke mediana 1114.0 µs; arena 1900/4096 B; pilha livre mín. 6256/8192 B
+
+7/9 aprovados — resultados em runs\gate2\20261127-030240

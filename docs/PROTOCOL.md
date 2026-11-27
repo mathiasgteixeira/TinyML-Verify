@@ -103,6 +103,8 @@ Todos os contadores contam desde o boot e são u32.
 
 As extensões são **aditivas**. Os quadros, os tipos e os layouts da Fase 1 **não mudam**. Em especial, a resposta de `GET_STATUS` **continua com 62 bytes**, porque o decodificador da Fase 1 exige esse tamanho exato. Os contadores de inferência ficam no `GET_MODEL_INFO`. Um dispositivo anuncia as extensões pelos bits de `capabilities` (bit3 `INFER_INT8`, bit5 `GET_MODEL_INFO`). O firmware `hil_node` da Fase 1 responde `ERR_UNSUPPORTED` a `0x10` e `ERR_UNKNOWN_TYPE` a `0x11`.
 
+**Mudança semântica para clientes antigos:** um cliente da Fase 1 que envie `0x10` com 187 bytes (antes "reservado") **dispara uma inferência** num firmware `hil_infer` e recebe `0x90`, não `ERR_UNSUPPORTED`. Isso foi verificado no Gate 2 (G10). O tipo estava reservado justamente para essa função; os formatos de todas as outras mensagens são compatíveis.
+
 Novo status: `0x07 ERR_MODEL`. O modelo não foi verificado (SHA-256) ou não foi alocado, e a inferência está desabilitada.
 
 **`INFER_INT8` (0x10).** A requisição tem payload de **exatamente 187 bytes** (int8 em complemento de 2, na ordem do tensor `[1,187,1]`). Com outro tamanho, a resposta é `ERROR / ERR_BAD_PAYLOAD` e **nenhuma inferência é executada**.

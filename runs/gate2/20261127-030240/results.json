@@ -1,0 +1,801 @@
+{
+ "meta": {
+  "run_id": "20261127-030240",
+  "port": "COM5",
+  "baud": 115200,
+  "started_utc": "2026-11-27T07:02:40.840018+00:00",
+  "data_manifest_sha256": "78718dd7421918d4724b97a435ce825598959573ba33193592038d2bba6312bb",
+  "model_sha256": "a09bca3725c998697cb5498973bde0f62f7f0980c2523db5952a87c6ab5027be",
+  "reference": {
+   "engine": "tf.lite.Interpreter",
+   "op_resolver": "BUILTIN_REF",
+   "tensorflow": "2.22.0-rc0",
+   "numpy": "2.5.5"
+  },
+  "finished_utc": "2026-11-27T07:05:00.503686+00:00",
+  "host_parser_stats": {
+   "frames_ok": 3824,
+   "crc_errors": 0,
+   "len_errors": 0,
+   "timeouts": 0,
+   "garbage_bytes": 608,
+   "bytes": 139743
+  },
+  "boots": [
+   {
+    "events": [
+     {
+      "protocol_version": 1,
+      "firmware_version": "0.2.0",
+      "reset_reason": 1,
+      "build_id": "dfb7484e"
+     }
+    ],
+    "rom_garbage_bytes": 304
+   },
+   {
+    "events": [
+     {
+      "protocol_version": 1,
+      "firmware_version": "0.2.0",
+      "reset_reason": 1,
+      "build_id": "dfb7484e"
+     }
+    ],
+    "rom_garbage_bytes": 304
+   }
+  ],
+  "summary": "7/9 aprovados"
+ },
+ "results": [
+  {
+   "id": "G01",
+   "name": "boot, GET_INFO e identidade do modelo",
+   "passed": true,
+   "boot": {
+    "events": [
+     {
+      "protocol_version": 1,
+      "firmware_version": "0.2.0",
+      "reset_reason": 1,
+      "build_id": "dfb7484e"
+     }
+    ],
+    "rom_garbage_bytes": 304
+   },
+   "info": {
+    "status": 0,
+    "protocol_version": 1,
+    "firmware_version": "0.2.0",
+    "capabilities": [
+     "PING",
+     "GET_INFO",
+     "GET_STATUS",
+     "INFER_INT8",
+     "GET_MODEL_INFO"
+    ],
+    "capabilities_raw": 47,
+    "max_payload": 512,
+    "baud": 115200,
+    "chip_model": 1,
+    "chip_revision": "v3.1",
+    "cores": 2,
+    "cpu_mhz": 240,
+    "flash_size": 4194304,
+    "mac": "a0:dd:6c:03:cd:00",
+    "build_id": "dfb7484e",
+    "model_id": "a09bca3725c998697cb5498973bde0f62f7f0980c2523db5952a87c6ab5027be"
+   },
+   "detail": "fw 0.2.0 build dfb7484e model_id a09bca3725c99869…"
+  },
+  {
+   "id": "G02",
+   "name": "GET_MODEL_INFO × metadados do Interpreter (bits do scale, zp, dims, tipo)",
+   "passed": true,
+   "model_info": {
+    "status": 0,
+    "model_state": "READY",
+    "sha256": "a09bca3725c998697cb5498973bde0f62f7f0980c2523db5952a87c6ab5027be",
+    "sha_match": true,
+    "model_size": 11328,
+    "schema_version": 3,
+    "n_subgraphs": 1,
+    "n_operators": 8,
+    "input": {
+     "type": "int8",
+     "type_code": 9,
+     "dims": [
+      1,
+      187,
+      1
+     ],
+     "scale": 0.030882352963089943,
+     "scale_f32_hex": "fdfcfc3c",
+     "zero_point": -128
+    },
+    "output": {
+     "type": "int8",
+     "type_code": 9,
+     "dims": [
+      1,
+      1
+     ],
+     "scale": 0.00390625,
+     "scale_f32_hex": "0000803b",
+     "zero_point": -128
+    },
+    "arena_size_configured": 4096,
+    "arena_used": 1900,
+    "heap_free_before_init": 319404,
+    "heap_free_after_init": 319404,
+    "heap_free_before_first_invoke": 0,
+    "heap_free_after_first_invoke": 0,
+    "heap_free_now": 319404,
+    "heap_min_free_ever": 291776,
+    "loop_stack_size": 8192,
+    "loop_stack_min_free": 6256,
+    "first_invoke_us": 0,
+    "first_invoke_cycles": 0,
+    "infer_count": 0,
+    "infer_errors": 0,
+    "debuglog_calls": 4,
+    "debuglog_bytes": 88,
+    "tflm_version": "esp-tflite-micro 1.4.0",
+    "debuglog_tail": "tv: autoteste DebugLog (mensagem explicita)\r\nInput index 99 out of range (length is 1)\r\n",
+    "payload_len": 262
+   },
+   "comparison": {
+    "input": {
+     "type": true,
+     "dims": true,
+     "scale_bits": true,
+     "zero_point": true
+    },
+    "output": {
+     "type": true,
+     "dims": true,
+     "scale_bits": true,
+     "zero_point": true
+    }
+   },
+   "detail": "arena usada 1900/4096 B; comparação {'input': {'type': True, 'dims': True, 'scale_bits': True, 'zero_point': True}, 'output': {'type': True, 'dims': True, 'scale_bits': True, 'zero_point': True}}"
+  },
+  {
+   "id": "G03",
+   "name": "equivalência bit a bit — xtest (600 reais quantizados)",
+   "passed": false,
+   "result": {
+    "set": "xtest",
+    "pass": "p1",
+    "n": 600,
+    "equal": 591,
+    "mismatches": [
+     {
+      "idx": 78,
+      "ref": 19,
+      "esp32": 16
+     },
+     {
+      "idx": 236,
+      "ref": 60,
+      "esp32": 58
+     },
+     {
+      "idx": 275,
+      "ref": 3,
+      "esp32": 0
+     },
+     {
+      "idx": 276,
+      "ref": 39,
+      "esp32": 42
+     },
+     {
+      "idx": 284,
+      "ref": 37,
+      "esp32": 39
+     },
+     {
+      "idx": 378,
+      "ref": -58,
+      "esp32": -60
+     },
+     {
+      "idx": 399,
+      "ref": 3,
+      "esp32": 5
+     },
+     {
+      "idx": 506,
+      "ref": 39,
+      "esp32": 42
+     },
+     {
+      "idx": 517,
+      "ref": 24,
+      "esp32": 27
+     }
+    ],
+    "n_mismatch": 9,
+    "errors": 0,
+    "crc_mismatch": 0,
+    "model_sha_mismatch": 0,
+    "seq_mismatch": 0,
+    "latency_us": {
+     "n": 600,
+     "min": 1098,
+     "median": 1114.0,
+     "mean": 1110.89,
+     "p99": 1122,
+     "max": 2139
+    },
+    "latency_cycles": {
+     "n": 600,
+     "min": 263584,
+     "median": 267451.5,
+     "mean": 266739.2083333333,
+     "p99": 269304,
+     "max": 513412
+    },
+    "rtt_us": {
+     "n": 600,
+     "min": 34154.599998146296,
+     "median": 34807.15001933277,
+     "mean": 34813.74999983624,
+     "p99": 35691.199998836964,
+     "max": 35847.20002254471
+    }
+   },
+   "detail": "591/600 iguais; CRC entrada divergentes 0; erros 0"
+  },
+  {
+   "id": "G04a",
+   "name": "equivalência bit a bit — edge (8 sintéticos, não-ECG)",
+   "passed": true,
+   "result": {
+    "set": "edge",
+    "pass": "p1",
+    "n": 8,
+    "equal": 8,
+    "mismatches": [],
+    "n_mismatch": 0,
+    "errors": 0,
+    "crc_mismatch": 0,
+    "model_sha_mismatch": 0,
+    "seq_mismatch": 0,
+    "latency_us": {
+     "n": 8,
+     "min": 1099,
+     "median": 1109.0,
+     "mean": 1109.125,
+     "p99": 1119,
+     "max": 1119
+    },
+    "latency_cycles": {
+     "n": 8,
+     "min": 263722,
+     "median": 266303.0,
+     "mean": 266288.625,
+     "p99": 268833,
+     "max": 268833
+    },
+    "rtt_us": {
+     "n": 8,
+     "min": 34473.59998244792,
+     "median": 35096.30000917241,
+     "mean": 35055.03749329364,
+     "p99": 35639.99995822087,
+     "max": 35639.99995822087
+    }
+   },
+   "detail": "8/8 iguais; CRC divergentes 0; erros 0"
+  },
+  {
+   "id": "G04b",
+   "name": "equivalência bit a bit — random (2000 sintéticos, não-ECG)",
+   "passed": false,
+   "result": {
+    "set": "random",
+    "pass": "p1",
+    "n": 2000,
+    "equal": 1985,
+    "mismatches": [
+     {
+      "idx": 145,
+      "ref": -68,
+      "esp32": -66
+     },
+     {
+      "idx": 227,
+      "ref": 121,
+      "esp32": 122
+     },
+     {
+      "idx": 401,
+      "ref": 98,
+      "esp32": 99
+     },
+     {
+      "idx": 722,
+      "ref": 0,
+      "esp32": -3
+     },
+     {
+      "idx": 733,
+      "ref": -115,
+      "esp32": -116
+     },
+     {
+      "idx": 845,
+      "ref": 89,
+      "esp32": 91
+     },
+     {
+      "idx": 1089,
+      "ref": 72,
+      "esp32": 73
+     },
+     {
+      "idx": 1109,
+      "ref": 82,
+      "esp32": 83
+     },
+     {
+      "idx": 1413,
+      "ref": 83,
+      "esp32": 85
+     },
+     {
+      "idx": 1459,
+      "ref": 86,
+      "esp32": 88
+     },
+     {
+      "idx": 1552,
+      "ref": -104,
+      "esp32": -105
+     },
+     {
+      "idx": 1646,
+      "ref": 105,
+      "esp32": 104
+     },
+     {
+      "idx": 1789,
+      "ref": 122,
+      "esp32": 123
+     },
+     {
+      "idx": 1862,
+      "ref": 13,
+      "esp32": 11
+     },
+     {
+      "idx": 1936,
+      "ref": -73,
+      "esp32": -75
+     }
+    ],
+    "n_mismatch": 15,
+    "errors": 0,
+    "crc_mismatch": 0,
+    "model_sha_mismatch": 0,
+    "seq_mismatch": 0,
+    "latency_us": {
+     "n": 2000,
+     "min": 1098,
+     "median": 1110.0,
+     "mean": 1108.9345,
+     "p99": 1121,
+     "max": 1122
+    },
+    "latency_cycles": {
+     "n": 2000,
+     "min": 263551,
+     "median": 266481.5,
+     "mean": 266269.4,
+     "p99": 269163,
+     "max": 269340
+    },
+    "rtt_us": {
+     "n": 2000,
+     "min": 34111.29995947704,
+     "median": 34919.35000056401,
+     "mean": 34928.1753996911,
+     "p99": 35862.699965946376,
+     "max": 36385.49998868257
+    }
+   },
+   "detail": "1985/2000 iguais; CRC divergentes 0; erros 0"
+  },
+  {
+   "id": "G06",
+   "name": "INFER inválido não executa; retransmissão não reexecuta",
+   "passed": true,
+   "invalid": {
+    "186": "ERR_BAD_PAYLOAD",
+    "188": "ERR_BAD_PAYLOAD",
+    "0": "ERR_BAD_PAYLOAD"
+   },
+   "infer_count": {
+    "antes": 2608,
+    "apos_invalidos": 2608,
+    "apos_duplicado": 2609
+   },
+   "duplicate_responses": [
+    {
+     "status": 0,
+     "output_int8": -46,
+     "latency_us": 1331,
+     "latency_cycles": 319549,
+     "input_crc32": 2627658457,
+     "infer_seq": 2609,
+     "model_sha8": "a09bca3725c99869"
+    },
+    {
+     "status": 0,
+     "output_int8": -46,
+     "latency_us": 1331,
+     "latency_cycles": 319549,
+     "input_crc32": 2627658457,
+     "infer_seq": 2609,
+     "model_sha8": "a09bca3725c99869"
+    }
+   ],
+   "detail": "tamanhos inválidos {186: 'ERR_BAD_PAYLOAD', 188: 'ERR_BAD_PAYLOAD', 0: 'ERR_BAD_PAYLOAD'}; infer_count 2608->2608->2609; respostas duplicadas idênticas True"
+  },
+  {
+   "id": "G05",
+   "name": "determinismo (2ª passada e passada após reset idênticas à 1ª)",
+   "passed": true,
+   "second_pass": {
+    "set": "xtest",
+    "pass": "p2",
+    "n": 600,
+    "equal": 591,
+    "mismatches": [
+     {
+      "idx": 78,
+      "ref": 19,
+      "esp32": 16
+     },
+     {
+      "idx": 236,
+      "ref": 60,
+      "esp32": 58
+     },
+     {
+      "idx": 275,
+      "ref": 3,
+      "esp32": 0
+     },
+     {
+      "idx": 276,
+      "ref": 39,
+      "esp32": 42
+     },
+     {
+      "idx": 284,
+      "ref": 37,
+      "esp32": 39
+     },
+     {
+      "idx": 378,
+      "ref": -58,
+      "esp32": -60
+     },
+     {
+      "idx": 399,
+      "ref": 3,
+      "esp32": 5
+     },
+     {
+      "idx": 506,
+      "ref": 39,
+      "esp32": 42
+     },
+     {
+      "idx": 517,
+      "ref": 24,
+      "esp32": 27
+     }
+    ],
+    "n_mismatch": 9,
+    "errors": 0,
+    "crc_mismatch": 0,
+    "model_sha_mismatch": 0,
+    "seq_mismatch": 0,
+    "latency_us": {
+     "n": 600,
+     "min": 1101,
+     "median": 1110.0,
+     "mean": 1109.4033333333334,
+     "p99": 1117,
+     "max": 1309
+    },
+    "latency_cycles": {
+     "n": 600,
+     "min": 264568,
+     "median": 266487.0,
+     "mean": 266376.25,
+     "p99": 268135,
+     "max": 314248
+    },
+    "rtt_us": {
+     "n": 600,
+     "min": 34118.999959900975,
+     "median": 34773.59999669716,
+     "mean": 34789.369164403375,
+     "p99": 35596.099973190576,
+     "max": 35770.80002287403
+    }
+   },
+   "after_reset_pass": {
+    "set": "xtest",
+    "pass": "p3_pos_reset",
+    "n": 600,
+    "equal": 591,
+    "mismatches": [
+     {
+      "idx": 78,
+      "ref": 19,
+      "esp32": 16
+     },
+     {
+      "idx": 236,
+      "ref": 60,
+      "esp32": 58
+     },
+     {
+      "idx": 275,
+      "ref": 3,
+      "esp32": 0
+     },
+     {
+      "idx": 276,
+      "ref": 39,
+      "esp32": 42
+     },
+     {
+      "idx": 284,
+      "ref": 37,
+      "esp32": 39
+     },
+     {
+      "idx": 378,
+      "ref": -58,
+      "esp32": -60
+     },
+     {
+      "idx": 399,
+      "ref": 3,
+      "esp32": 5
+     },
+     {
+      "idx": 506,
+      "ref": 39,
+      "esp32": 42
+     },
+     {
+      "idx": 517,
+      "ref": 24,
+      "esp32": 27
+     }
+    ],
+    "n_mismatch": 9,
+    "errors": 0,
+    "crc_mismatch": 0,
+    "model_sha_mismatch": 0,
+    "seq_mismatch": 0,
+    "latency_us": {
+     "n": 600,
+     "min": 1086,
+     "median": 1106.0,
+     "mean": 1100.7366666666667,
+     "p99": 1113,
+     "max": 2019
+    },
+    "latency_cycles": {
+     "n": 600,
+     "min": 260731,
+     "median": 265543.5,
+     "mean": 264303.92833333334,
+     "p99": 267132,
+     "max": 484646
+    },
+    "rtt_us": {
+     "n": 600,
+     "min": 34098.20003435016,
+     "median": 34946.49997446686,
+     "mean": 34943.32283250211,
+     "p99": 35892.29995850474,
+     "max": 36844.19998899102
+    }
+   },
+   "boot": {
+    "events": [
+     {
+      "protocol_version": 1,
+      "firmware_version": "0.2.0",
+      "reset_reason": 1,
+      "build_id": "dfb7484e"
+     }
+    ],
+    "rom_garbage_bytes": 304
+   },
+   "detail": "2ª passada idêntica: True; após reset idêntica: True"
+  },
+  {
+   "id": "G07",
+   "name": "UART do protocolo limpa (nenhum log/pânico do TFLM)",
+   "passed": true,
+   "garbage_bytes_after_last_boot": 0,
+   "debuglog_calls_boot": 4,
+   "debuglog_calls_end": 4,
+   "debuglog_tail": "tv: autoteste DebugLog (mensagem explicita)\r\nInput index 99 out of range (length is 1)\r\n",
+   "unexpected_boot_events": 0,
+   "detail": "lixo pós-boot 0 B; DebugLog chamadas boot=4 fim=4 (só o autoteste); eventos de boot inesperados 0"
+  },
+  {
+   "id": "G08",
+   "name": "medições de latência e memória registradas",
+   "passed": true,
+   "latency": {
+    "xtest_p1": {
+     "latency_us": {
+      "n": 600,
+      "min": 1098,
+      "median": 1114.0,
+      "mean": 1110.89,
+      "p99": 1122,
+      "max": 2139
+     },
+     "latency_cycles": {
+      "n": 600,
+      "min": 263584,
+      "median": 267451.5,
+      "mean": 266739.2083333333,
+      "p99": 269304,
+      "max": 513412
+     },
+     "rtt_us": {
+      "n": 600,
+      "min": 34154.599998146296,
+      "median": 34807.15001933277,
+      "mean": 34813.74999983624,
+      "p99": 35691.199998836964,
+      "max": 35847.20002254471
+     }
+    },
+    "edge_p1": {
+     "latency_us": {
+      "n": 8,
+      "min": 1099,
+      "median": 1109.0,
+      "mean": 1109.125,
+      "p99": 1119,
+      "max": 1119
+     },
+     "latency_cycles": {
+      "n": 8,
+      "min": 263722,
+      "median": 266303.0,
+      "mean": 266288.625,
+      "p99": 268833,
+      "max": 268833
+     },
+     "rtt_us": {
+      "n": 8,
+      "min": 34473.59998244792,
+      "median": 35096.30000917241,
+      "mean": 35055.03749329364,
+      "p99": 35639.99995822087,
+      "max": 35639.99995822087
+     }
+    },
+    "random_p1": {
+     "latency_us": {
+      "n": 2000,
+      "min": 1098,
+      "median": 1110.0,
+      "mean": 1108.9345,
+      "p99": 1121,
+      "max": 1122
+     },
+     "latency_cycles": {
+      "n": 2000,
+      "min": 263551,
+      "median": 266481.5,
+      "mean": 266269.4,
+      "p99": 269163,
+      "max": 269340
+     },
+     "rtt_us": {
+      "n": 2000,
+      "min": 34111.29995947704,
+      "median": 34919.35000056401,
+      "mean": 34928.1753996911,
+      "p99": 35862.699965946376,
+      "max": 36385.49998868257
+     }
+    },
+    "xtest_p2": {
+     "latency_us": {
+      "n": 600,
+      "min": 1101,
+      "median": 1110.0,
+      "mean": 1109.4033333333334,
+      "p99": 1117,
+      "max": 1309
+     },
+     "latency_cycles": {
+      "n": 600,
+      "min": 264568,
+      "median": 266487.0,
+      "mean": 266376.25,
+      "p99": 268135,
+      "max": 314248
+     },
+     "rtt_us": {
+      "n": 600,
+      "min": 34118.999959900975,
+      "median": 34773.59999669716,
+      "mean": 34789.369164403375,
+      "p99": 35596.099973190576,
+      "max": 35770.80002287403
+     }
+    },
+    "xtest_p3_pos_reset": {
+     "latency_us": {
+      "n": 600,
+      "min": 1086,
+      "median": 1106.0,
+      "mean": 1100.7366666666667,
+      "p99": 1113,
+      "max": 2019
+     },
+     "latency_cycles": {
+      "n": 600,
+      "min": 260731,
+      "median": 265543.5,
+      "mean": 264303.92833333334,
+      "p99": 267132,
+      "max": 484646
+     },
+     "rtt_us": {
+      "n": 600,
+      "min": 34098.20003435016,
+      "median": 34946.49997446686,
+      "mean": 34943.32283250211,
+      "p99": 35892.29995850474,
+      "max": 36844.19998899102
+     }
+    }
+   },
+   "memory": {
+    "arena_size_configured": 4096,
+    "arena_used": 1900,
+    "heap_free_before_init": 319404,
+    "heap_free_after_init": 319404,
+    "heap_free_before_first_invoke": 319404,
+    "heap_free_after_first_invoke": 319404,
+    "heap_free_now": 319404,
+    "heap_min_free_ever": 291776,
+    "loop_stack_size": 8192,
+    "loop_stack_min_free": 6256
+   },
+   "first_invoke": {
+    "boot1": {
+     "us": 2139,
+     "cycles": 513412
+    },
+    "apos_reset": {
+     "us": 2019,
+     "cycles": 484646
+    }
+   },
+   "cpu_mhz": 240,
+   "detail": "Invoke mediana 1114.0 µs; arena 1900/4096 B; pilha livre mín. 6256/8192 B"
+  }
+ ]
+}

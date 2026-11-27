@@ -1,0 +1,33 @@
+﻿[PASS] T01 EVT_BOOT após reset — {'protocol_version': 1, 'firmware_version': '0.2.0', 'reset_reason': 1, 'build_id': 'dfb7484e'}; bytes da ROM ignorados=304
+[FAIL] T02 GET_INFO — fw 0.2.0 build dfb7484e chip rev v3.1 mac a0:dd:6c:03:cd:00
+[PASS] T03 GET_STATUS — uptime 1851 ms, heap livre 319404
+  payload   0: RTT mediana   20.77 ms (teórico na linha   1.82 ms) p99   21.34 ms
+  payload   1: RTT mediana   20.79 ms (teórico na linha   2.00 ms) p99   21.43 ms
+  payload  16: RTT mediana   20.73 ms (teórico na linha   4.60 ms) p99   21.30 ms
+  payload  64: RTT mediana   23.75 ms (teórico na linha  12.93 ms) p99   24.28 ms
+  payload 128: RTT mediana   29.13 ms (teórico na linha  24.05 ms) p99   29.69 ms
+  payload 187: RTT mediana   55.42 ms (teórico na linha  34.29 ms) p99   56.37 ms
+  payload 256: RTT mediana   60.87 ms (teórico na linha  46.27 ms) p99   62.00 ms
+  payload 511: RTT mediana  103.61 ms (teórico na linha  90.54 ms) p99  104.80 ms
+[PASS] T04 PING eco, 50× por tamanho (0–511 B)
+[PASS] T05a CRC inválido → descartado sem resposta — 0 resposta(s); Δrx_crc_errors=1
+[PASS] T05b quadro truncado → descartado por timeout — 0 resposta(s); Δrx_timeouts=1
+[PASS] T05c payload_len > 512 → descartado — 0 resposta(s); Δrx_len_errors=1
+[PASS] T05d versão 2 → ERR_VERSION — 1 resposta(s); Δrx_version_errors=1
+[PASS] T05e tipo desconhecido 0x55 → ERR_UNKNOWN_TYPE — 1 resposta(s); Δrx_unknown_type=1
+[PASS] T05f GET_INFO com payload → ERR_BAD_PAYLOAD — 1 resposta(s); Δrx_bad_payload=1
+[PASS] T05g PING com 512 B (> 511) → ERR_BAD_PAYLOAD — 1 resposta(s); Δrx_bad_payload=1
+[FAIL] T05h INFER_INT8 (reservado) → ERR_UNSUPPORTED, nada executado — 1 resposta(s)
+[PASS] T05i lixo antes de quadro válido → ressincroniza — 1 resposta(s); Δrx_garbage_bytes=11
+[PASS] T05j retransmissão idêntica → resposta repetida sem reexecução — 2 resposta(s); Δrx_duplicates=1
+[PASS] T05k dois quadros colados numa escrita → duas respostas — 2 resposta(s)
+[PASS] T05z comunicação normal após injeções
+  payload 511, janela 4:    18.8 quadros/s, RX    9805 B/s (85.1% de 11520), perdas 0, eco divergente 0
+  payload 187, janela 4:    54.2 quadros/s, RX   10736 B/s (93.2% de 11520), perdas 0, eco divergente 0
+  payload  72, janela 4:   125.7 quadros/s, RX   10431 B/s (90.5% de 11520), perdas 0, eco divergente 0
+  payload  16, janela 4:   309.3 quadros/s, RX    8350 B/s (72.5% de 11520), perdas 0, eco divergente 0
+[PASS] T06 vazão com pipeline (janela 4, 10 s por tamanho)
+  … 507 trocas, 0 falhas, 0 retransmissões
+[PASS] T07 estabilidade: PING aleatório 0–511 B por 60 s — 1001 trocas, 0 falhas, 0 retransmissões, Δcontadores de erro {'rx_crc_errors': 0, 'rx_len_errors': 0, 'rx_timeouts': 0, 'rx_garbage_bytes': 0, 'rx_duplicates': 0}
+
+16/18 aprovados — resultados em runs\gate2\20261127-030240\g10_phase1_client_compat\20261127-031322
