@@ -1,0 +1,441 @@
+{
+ "meta": {
+  "run_id": "20261127-020827",
+  "port": "COM5",
+  "baud": 115200,
+  "seed": 20261127,
+  "started_utc": "2026-11-27T06:08:27.087597+00:00",
+  "host_python": "3.13.18",
+  "finished_utc": "2026-11-27T06:14:36.868445+00:00",
+  "final_status": {
+   "status": 0,
+   "uptime_ms": 369513,
+   "rx_frames_ok": 10524,
+   "rx_crc_errors": 1,
+   "rx_len_errors": 1,
+   "rx_timeouts": 1,
+   "rx_garbage_bytes": 11,
+   "rx_version_errors": 1,
+   "rx_unknown_type": 1,
+   "rx_bad_payload": 2,
+   "rx_duplicates": 1,
+   "tx_frames": 10524,
+   "tx_bytes": 1800132,
+   "rx_bytes": 1788771,
+   "free_heap": 324980,
+   "min_free_heap": 297244,
+   "reset_reason": 1
+  },
+  "host_parser_stats": {
+   "frames_ok": 10525,
+   "crc_errors": 0,
+   "len_errors": 0,
+   "timeouts": 0,
+   "garbage_bytes": 304,
+   "bytes": 1800508
+  },
+  "summary": "18/18 aprovados"
+ },
+ "results": [
+  {
+   "id": "T01",
+   "name": "EVT_BOOT ap\u00f3s reset",
+   "passed": true,
+   "boot": {
+    "protocol_version": 1,
+    "firmware_version": "0.1.0",
+    "reset_reason": 1,
+    "build_id": "b1a7f953"
+   },
+   "rom_garbage_bytes": 304,
+   "detail": "{'protocol_version': 1, 'firmware_version': '0.1.0', 'reset_reason': 1, 'build_id': 'b1a7f953'}; bytes da ROM ignorados=304"
+  },
+  {
+   "id": "T02",
+   "name": "GET_INFO",
+   "passed": true,
+   "info": {
+    "status": 0,
+    "protocol_version": 1,
+    "firmware_version": "0.1.0",
+    "capabilities": [
+     "PING",
+     "GET_INFO",
+     "GET_STATUS"
+    ],
+    "capabilities_raw": 7,
+    "max_payload": 512,
+    "baud": 115200,
+    "chip_model": 1,
+    "chip_revision": "v3.1",
+    "cores": 2,
+    "cpu_mhz": 240,
+    "flash_size": 4194304,
+    "mac": "a0:dd:6c:03:cd:00",
+    "build_id": "b1a7f953",
+    "model_id": ""
+   },
+   "detail": "fw 0.1.0 build b1a7f953 chip rev v3.1 mac a0:dd:6c:03:cd:00"
+  },
+  {
+   "id": "T03",
+   "name": "GET_STATUS",
+   "passed": true,
+   "status": {
+    "status": 0,
+    "uptime_ms": 1878,
+    "rx_frames_ok": 2,
+    "rx_crc_errors": 0,
+    "rx_len_errors": 0,
+    "rx_timeouts": 0,
+    "rx_garbage_bytes": 0,
+    "rx_version_errors": 0,
+    "rx_unknown_type": 0,
+    "rx_bad_payload": 0,
+    "rx_duplicates": 0,
+    "tx_frames": 2,
+    "tx_bytes": 75,
+    "rx_bytes": 20,
+    "free_heap": 324980,
+    "min_free_heap": 297244,
+    "reset_reason": 1
+   },
+   "detail": "uptime 1878 ms, heap livre 324980"
+  },
+  {
+   "id": "T04",
+   "name": "PING eco, 50\u00d7 por tamanho (0\u2013511 B)",
+   "passed": true,
+   "rows": [
+    {
+     "payload": 0,
+     "n": 50,
+     "rtt_ms_median": 20.86925000185147,
+     "rtt_ms_p99": 21.465900004841387,
+     "rtt_ms_min": 20.232099981512874,
+     "rtt_ms_max": 21.491599967703223,
+     "wire_time_ms_theoretical": 1.8229166666666667,
+     "goodput_Bps_each_way": 0.0
+    },
+    {
+     "payload": 1,
+     "n": 50,
+     "rtt_ms_median": 20.786399982171133,
+     "rtt_ms_p99": 21.297200000844896,
+     "rtt_ms_min": 20.17660002456978,
+     "rtt_ms_max": 21.347600035369396,
+     "wire_time_ms_theoretical": 1.9965277777777777,
+     "goodput_Bps_each_way": 48.10837859647259
+    },
+    {
+     "payload": 16,
+     "n": 50,
+     "rtt_ms_median": 20.676399988587946,
+     "rtt_ms_p99": 21.741800010204315,
+     "rtt_ms_min": 20.218599995132536,
+     "rtt_ms_max": 21.860199980437756,
+     "wire_time_ms_theoretical": 4.600694444444445,
+     "goodput_Bps_each_way": 773.829100270404
+    },
+    {
+     "payload": 64,
+     "n": 50,
+     "rtt_ms_median": 23.619000014150515,
+     "rtt_ms_p99": 24.232700001448393,
+     "rtt_ms_min": 23.070900002494454,
+     "rtt_ms_max": 24.293099995702505,
+     "wire_time_ms_theoretical": 12.934027777777777,
+     "goodput_Bps_each_way": 2709.6828808017526
+    },
+    {
+     "payload": 128,
+     "n": 50,
+     "rtt_ms_median": 29.42750000511296,
+     "rtt_ms_p99": 30.1758999703452,
+     "rtt_ms_min": 28.84099999209866,
+     "rtt_ms_max": 30.187099997419864,
+     "wire_time_ms_theoretical": 24.04513888888889,
+     "goodput_Bps_each_way": 4349.672924229387
+    },
+    {
+     "payload": 187,
+     "n": 50,
+     "rtt_ms_median": 55.769250000594184,
+     "rtt_ms_p99": 56.79850000888109,
+     "rtt_ms_min": 54.731199983507395,
+     "rtt_ms_max": 56.89649999840185,
+     "wire_time_ms_theoretical": 34.28819444444445,
+     "goodput_Bps_each_way": 3353.1022919979673
+    },
+    {
+     "payload": 256,
+     "n": 50,
+     "rtt_ms_median": 60.998400003882125,
+     "rtt_ms_p99": 62.272400013171136,
+     "rtt_ms_min": 60.18160004168749,
+     "rtt_ms_max": 62.717100023292005,
+     "wire_time_ms_theoretical": 46.267361111111114,
+     "goodput_Bps_each_way": 4196.831392031715
+    },
+    {
+     "payload": 511,
+     "n": 50,
+     "rtt_ms_median": 103.70469998451881,
+     "rtt_ms_p99": 104.74510001949966,
+     "rtt_ms_min": 102.55670000333339,
+     "rtt_ms_max": 105.16859998460859,
+     "wire_time_ms_theoretical": 90.53819444444444,
+     "goodput_Bps_each_way": 4927.452661993939
+    }
+   ]
+  },
+  {
+   "id": "T05a",
+   "name": "CRC inv\u00e1lido \u2192 descartado sem resposta",
+   "passed": true,
+   "responses": [],
+   "counter": "rx_crc_errors",
+   "counter_delta": 1,
+   "detail": "0 resposta(s); \u0394rx_crc_errors=1"
+  },
+  {
+   "id": "T05b",
+   "name": "quadro truncado \u2192 descartado por timeout",
+   "passed": true,
+   "responses": [],
+   "counter": "rx_timeouts",
+   "counter_delta": 1,
+   "detail": "0 resposta(s); \u0394rx_timeouts=1"
+  },
+  {
+   "id": "T05c",
+   "name": "payload_len > 512 \u2192 descartado",
+   "passed": true,
+   "responses": [],
+   "counter": "rx_len_errors",
+   "counter_delta": 1,
+   "detail": "0 resposta(s); \u0394rx_len_errors=1"
+  },
+  {
+   "id": "T05d",
+   "name": "vers\u00e3o 2 \u2192 ERR_VERSION",
+   "passed": true,
+   "responses": [
+    {
+     "type": "0xff",
+     "rid": 412,
+     "payload_hex": "0301"
+    }
+   ],
+   "counter": "rx_version_errors",
+   "counter_delta": 1,
+   "detail": "1 resposta(s); \u0394rx_version_errors=1"
+  },
+  {
+   "id": "T05e",
+   "name": "tipo desconhecido 0x55 \u2192 ERR_UNKNOWN_TYPE",
+   "passed": true,
+   "responses": [
+    {
+     "type": "0xff",
+     "rid": 415,
+     "payload_hex": "0155"
+    }
+   ],
+   "counter": "rx_unknown_type",
+   "counter_delta": 1,
+   "detail": "1 resposta(s); \u0394rx_unknown_type=1"
+  },
+  {
+   "id": "T05f",
+   "name": "GET_INFO com payload \u2192 ERR_BAD_PAYLOAD",
+   "passed": true,
+   "responses": [
+    {
+     "type": "0xff",
+     "rid": 418,
+     "payload_hex": "0202"
+    }
+   ],
+   "counter": "rx_bad_payload",
+   "counter_delta": 1,
+   "detail": "1 resposta(s); \u0394rx_bad_payload=1"
+  },
+  {
+   "id": "T05g",
+   "name": "PING com 512 B (> 511) \u2192 ERR_BAD_PAYLOAD",
+   "passed": true,
+   "responses": [
+    {
+     "type": "0xff",
+     "rid": 421,
+     "payload_hex": "0201"
+    }
+   ],
+   "counter": "rx_bad_payload",
+   "counter_delta": 1,
+   "detail": "1 resposta(s); \u0394rx_bad_payload=1"
+  },
+  {
+   "id": "T05h",
+   "name": "INFER_INT8 (reservado) \u2192 ERR_UNSUPPORTED, nada executado",
+   "passed": true,
+   "responses": [
+    {
+     "type": "0xff",
+     "rid": 424,
+     "payload_hex": "0410"
+    }
+   ],
+   "counter": null,
+   "counter_delta": null,
+   "detail": "1 resposta(s)"
+  },
+  {
+   "id": "T05i",
+   "name": "lixo antes de quadro v\u00e1lido \u2192 ressincroniza",
+   "passed": true,
+   "responses": [
+    {
+     "type": "0x81",
+     "rid": 427,
+     "payload_hex": "006f6b"
+    }
+   ],
+   "counter": "rx_garbage_bytes",
+   "counter_delta": 11,
+   "detail": "1 resposta(s); \u0394rx_garbage_bytes=11"
+  },
+  {
+   "id": "T05j",
+   "name": "retransmiss\u00e3o id\u00eantica \u2192 resposta repetida sem reexecu\u00e7\u00e3o",
+   "passed": true,
+   "responses": [
+    {
+     "type": "0x81",
+     "rid": 430,
+     "payload_hex": "00647570"
+    },
+    {
+     "type": "0x81",
+     "rid": 430,
+     "payload_hex": "00647570"
+    }
+   ],
+   "counter": "rx_duplicates",
+   "counter_delta": 1,
+   "detail": "2 resposta(s); \u0394rx_duplicates=1"
+  },
+  {
+   "id": "T05k",
+   "name": "dois quadros colados numa escrita \u2192 duas respostas",
+   "passed": true,
+   "responses": [
+    {
+     "type": "0x81",
+     "rid": 433,
+     "payload_hex": "0061"
+    },
+    {
+     "type": "0x81",
+     "rid": 434,
+     "payload_hex": "0062"
+    }
+   ],
+   "counter": null,
+   "counter_delta": null,
+   "detail": "2 resposta(s)"
+  },
+  {
+   "id": "T05z",
+   "name": "comunica\u00e7\u00e3o normal ap\u00f3s inje\u00e7\u00f5es",
+   "passed": true
+  },
+  {
+   "id": "T06",
+   "name": "vaz\u00e3o com pipeline (janela 4, 10 s por tamanho)",
+   "passed": true,
+   "rows": [
+    {
+     "payload": 511,
+     "window": 4,
+     "seconds": 10.165744900004938,
+     "frames_sent": 191,
+     "frames_ok": 191,
+     "lost": 0,
+     "echo_mismatch": 0,
+     "tx_Bps": 9788.854725240219,
+     "rx_Bps": 9807.643313964289,
+     "rx_util_pct": 85.13579265594001,
+     "tx_util_pct": 84.97269726771023,
+     "payload_goodput_Bps": 9600.968837999524,
+     "frames_per_s": 18.78858872406952
+    },
+    {
+     "payload": 187,
+     "window": 4,
+     "seconds": 10.03792929998599,
+     "frames_sent": 538,
+     "frames_ok": 538,
+     "lost": 0,
+     "echo_mismatch": 0,
+     "tx_Bps": 10558.552150805439,
+     "rx_Bps": 10612.148862230846,
+     "rx_util_pct": 92.11934776242055,
+     "tx_util_pct": 91.65409853129721,
+     "payload_goodput_Bps": 10022.585036551354,
+     "frames_per_s": 53.596711425408316
+    },
+    {
+     "payload": 72,
+     "window": 4,
+     "seconds": 10.020352499966975,
+     "frames_sent": 1263,
+     "frames_ok": 1263,
+     "lost": 0,
+     "echo_mismatch": 0,
+     "tx_Bps": 10335.564542299418,
+     "rx_Bps": 10461.60801232746,
+     "rx_util_pct": 90.81256955145365,
+     "tx_util_pct": 89.71844220746023,
+     "payload_goodput_Bps": 9075.129842019001,
+     "frames_per_s": 126.04347002804168
+    },
+    {
+     "payload": 16,
+     "window": 4,
+     "seconds": 10.009177400032058,
+     "frames_sent": 3098,
+     "frames_ok": 3098,
+     "lost": 0,
+     "echo_mismatch": 0,
+     "tx_Bps": 8047.414565730648,
+     "rx_Bps": 8356.930510566443,
+     "rx_util_pct": 72.54279957088926,
+     "tx_util_pct": 69.85602921641187,
+     "payload_goodput_Bps": 4952.255117372706,
+     "frames_per_s": 309.51594483579413
+    }
+   ]
+  },
+  {
+   "id": "T07",
+   "name": "estabilidade: PING aleat\u00f3rio 0\u2013511 B por 300 s",
+   "passed": true,
+   "exchanges": 4996,
+   "failures": 0,
+   "retries": 0,
+   "device_error_counter_deltas": {
+    "rx_crc_errors": 0,
+    "rx_len_errors": 0,
+    "rx_timeouts": 0,
+    "rx_garbage_bytes": 0,
+    "rx_duplicates": 0
+   },
+   "rtt_ms_median": 60.81210004049353,
+   "rtt_ms_max": 133.82200000341982,
+   "min_free_heap": 297244,
+   "detail": "4996 trocas, 0 falhas, 0 retransmiss\u00f5es, \u0394contadores de erro {'rx_crc_errors': 0, 'rx_len_errors': 0, 'rx_timeouts': 0, 'rx_garbage_bytes': 0, 'rx_duplicates': 0}"
+  }
+ ]
+}

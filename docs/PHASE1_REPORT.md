@@ -3,7 +3,7 @@
 **Data:** 2026-11-27
 **Escopo:** protocolo serial binário v1 com `PING`, `GET_INFO`, `GET_STATUS`, `EVT_BOOT` e `ERROR`, testado no ESP32 real.
 **Fora do escopo (não implementado):** aquisição AD8232, inferência TFLite Micro, OOD e CEGIS. Os tipos reservados para essas funções respondem `ERR_UNSUPPORTED` sem executar nada.
-**Status:** __STATUS__
+**Status:** **todos os testes passaram em hardware real (18/18).** Gate 1 aguardando aprovação.
 
 ## 1. Hardware verificado
 
@@ -34,10 +34,14 @@ Nenhum arquivo de `artefatos/` foi modificado: o hash de todos os 116 confere co
 | `host/tinyml_verify/{protocol,client,cli}.py` | Protocolo, cliente serial (correlação, timeout, retransmissão) e CLI `tv-hil` com a suíte HIL |
 | `host/tests/` | Testes unitários (pytest) |
 | `host/scripts/gen_vectors.py` | Geração dos vetores de referência |
-| `runs/phase1/<run_id>/` | Evidências da execução em hardware (`results.json`, `frames.jsonl`) |
+| `runs/phase1/<run_id>/` | Evidências das execuções em hardware (`results.json`, `frames.jsonl.gz`, `console.txt`) |
 | `.gitignore`, `.gitattributes` | `artefatos/` versionado byte a byte; `.sh` e vetores sempre com LF |
 
-Commits: `5e44d7f` (baseline), `b1a7f95` (implementação da Fase 1; é o código gravado no ESP32, `build_id = b1a7f953`) e o commit deste relatório.
+Commits:
+- `5e44d7f`: baseline;
+- `b1a7f95`: implementação da Fase 1. É o código gravado no ESP32 (`build_id = b1a7f953`);
+- correção do host (timeout entre bytes, §4.3), em commit separado e sem mudança no firmware;
+- este relatório, no commit final da fase.
 
 ## 3. Decisões técnicas
 
@@ -56,7 +60,7 @@ Commits: `5e44d7f` (baseline), `b1a7f95` (implementação da Fase 1; é o códig
 | Suíte | Comando | Resultado |
 |---|---|---|
 | C nativa (gcc 15.2, `-Wall -Wextra -Werror`, ASan + UBSan) | `bash firmware/common/tvproto/test/run_tests.sh` (WSL) | **46/46**: 9 vetores, caminhos de erro, wrap de `millis()`, fuzz com 20 000 iterações |
-| Python | `.venv\Scripts\python.exe -m pytest host` | **25/25**: vetores, troca de **cada bit** de um quadro (100% rejeitado), lixo, `len>max`, timeout, decodificadores, cliente com dispositivo simulado (retransmissão sem reexecução, timeout, respostas atrasadas, `EVT_BOOT`) |
+| Python | `.venv\Scripts\python.exe -m pytest host` | **26/26**: vetores, troca de **cada bit** de um quadro (100% rejeitado), lixo, `len>max`, timeout, decodificadores, cliente com dispositivo simulado (retransmissão sem reexecução, timeout, respostas atrasadas, `EVT_BOOT`) e regressão da pausa de leitura do host (§4.3) |
 
 Resultado do fuzz em C:
 - **0 aceitações indevidas** em todos os cenários.
@@ -66,9 +70,47 @@ Resultado do fuzz em C:
 ### 4.2 Hardware real (ESP32, COM5, 115 200 baud)
 
 Comando: `.venv\Scripts\tv-hil.exe --reset suite --stability-s 300`
-Evidências: `runs/phase1/__RUN_ID__/results.json` (resultados) e `frames.jsonl` (todos os quadros trocados).
+Execução aprovada: **`runs/phase1/20261127-020827/`**, de 06:08:27 a 06:14:36 UTC. Contém `results.json`, `console.txt` e `frames.jsonl.gz`, este com todos os 10 524 quadros trocados nos dois sentidos.
 
-__HIL_TABLE__
+| ID | Teste | Resultado | Evidência |
+|---|---|---|---|
+| T01 | Reset por RTS → `EVT_BOOT` | PASS | `{protocol 1, fw 0.1.0, reset_reason 1, build b1a7f953}`; 304 bytes da ROM ignorados |
+| T02 | `GET_INFO` | PASS | fw 0.1.0, protocolo 1, capacidades PING/GET_INFO/GET_STATUS, chip v3.1, 240 MHz, 4 MB, MAC `a0:dd:6c:03:cd:00` (igual ao esptool), `model_id` vazio |
+| T03 | `GET_STATUS` | PASS | 62 bytes decodificados; heap livre 324 980 B |
+| T04 | PING com eco, 50× em cada tamanho (0, 1, 16, 64, 128, 187, 256, 511 B) | PASS | 400/400 ecos idênticos, todos na 1ª tentativa |
+| T05a | CRC inválido | PASS | sem resposta; Δ`rx_crc_errors` = 1 |
+| T05b | Quadro truncado + 300 ms | PASS | sem resposta; Δ`rx_timeouts` = 1 |
+| T05c | `payload_len` = 513 | PASS | sem resposta; Δ`rx_len_errors` = 1 |
+| T05d | Versão 2 | PASS | `ERROR/ERR_VERSION`; Δ`rx_version_errors` = 1 |
+| T05e | Tipo 0x55 | PASS | `ERROR/ERR_UNKNOWN_TYPE`; Δ`rx_unknown_type` = 1 |
+| T05f | `GET_INFO` com payload | PASS | `ERROR/ERR_BAD_PAYLOAD` |
+| T05g | PING com 512 B | PASS | `ERROR/ERR_BAD_PAYLOAD` |
+| T05h | `INFER_INT8` (reservado) | PASS | `ERROR/ERR_UNSUPPORTED`; nenhuma ação |
+| T05i | 11 bytes de lixo + PING | PASS | ressincronizou; Δ`rx_garbage_bytes` = 11 |
+| T05j | Mesmo quadro enviado 2× | PASS | 2 respostas idênticas; Δ`rx_duplicates` = 1 (sem reexecução) |
+| T05k | 2 quadros numa única escrita | PASS | 2 respostas |
+| T05z | PING depois das injeções | PASS | 1ª tentativa |
+| T06 | Vazão com pipeline (§5.2) | PASS | 0 perdas, 0 ecos divergentes |
+| T07 | Estabilidade: PING com tamanho aleatório (0–511 B) por 300 s | PASS | **4 996 trocas, 0 falhas, 0 retransmissões**; Δ de todos os contadores de erro = 0; RTT mediano 60,8 ms, máximo 133,8 ms; menor heap livre 297 244 B |
+
+**Contadores finais do dispositivo** (`GET_STATUS` no fim da execução, uptime de 369,5 s):
+- erros: `rx_crc_errors = 1`, `rx_len_errors = 1`, `rx_timeouts = 1`, `rx_version_errors = 1`, `rx_unknown_type = 1`, `rx_bad_payload = 2`, `rx_duplicates = 1`, `rx_garbage_bytes = 11`. São **exatamente** as falhas injetadas em T05, sem nenhum erro espúrio;
+- tráfego: 10 524 quadros válidos recebidos e enviados, ~1,79 MB recebidos e ~1,80 MB enviados.
+
+Parser do host ao fim: 10 525 quadros, 0 erros de CRC, 0 timeouts, 304 bytes de lixo (a ROM no boot).
+
+### 4.3 Falha encontrada e corrigida durante a fase
+
+A primeira execução completa (`runs/phase1/20261127-020107/`, mantida como evidência) ficou em **17/18**: o T07 reprovou com **1 retransmissão em 4 985 trocas** (0 falhas).
+
+Diagnóstico pelo log de quadros e pelos contadores:
+- o dispositivo **não** registrou erro: 0 CRC, 0 timeout e 1 duplicata, ou seja, recebeu a retransmissão e reenviou a resposta guardada;
+- o **parser do host** registrou 1 timeout entre bytes;
+- o host aplicava o mesmo limite de 100 ms do firmware, mas mede o tempo de **leitura** do buffer do sistema operacional, não o de chegada do byte. Uma pausa de agendamento do Windows acima de 100 ms bastou para descartar uma resposta íntegra.
+
+Correção: o host passou a usar um timeout próprio de 500 ms (`HOST_INTERBYTE_TIMEOUT_S`), documentado em `PROTOCOL.md` §4 e coberto por teste de regressão. O firmware não mudou.
+
+A falha **demonstrou na prática** o caminho de recuperação projetado: timeout, retransmissão com o mesmo `request_id` e deduplicação no dispositivo, sem reexecução. A reexecução completa passou 18/18. Uma limitação: 300 s sem retransmissão não provam que o evento não volte a ocorrer. Um teste longo (por exemplo, 1 h) daria mais confiança.
 
 ## 5. Vazão a 115 200 baud
 
@@ -76,13 +118,29 @@ Capacidade teórica (8N1): 115 200 / 10 = **11 520 B/s por sentido**.
 
 ### 5.1 Ida e volta sem pipeline (uma requisição por vez)
 
-__RTT_TABLE__
+| Payload (B) | RTT mediana (ms) | RTT p99 (ms) | Tempo teórico na linha, ida + volta (ms) |
+|---|---|---|---|
+| 0 | 20,87 | 21,47 | 1,82 |
+| 1 | 20,79 | 21,30 | 2,00 |
+| 16 | 20,68 | 21,74 | 4,60 |
+| 64 | 23,62 | 24,23 | 12,93 |
+| 128 | 29,43 | 30,18 | 24,05 |
+| 187 | 55,77 | 56,80 | 34,29 |
+| 256 | 61,00 | 62,27 | 46,27 |
+| 511 | 103,70 | 104,75 | 90,54 |
 
 Há uma latência fixa de ~20 ms por troca mesmo com payload vazio, enquanto o tempo teórico na linha seria 1,8 ms. Essa latência vem do caminho USB/CH340/driver do Windows, não da UART. Também se observa um salto entre 128 e 187 B que não acompanha o tempo de linha. Ele é atribuído, por hipótese ainda não verificada, ao agrupamento de pacotes USB no driver do CH340. Esse ponto pode ser investigado se a latência de uma única troca virar requisito (por exemplo, na latência total de `INFER_INT8`).
 
 ### 5.2 Vazão sustentada (pipeline, 4 requisições em voo)
 
-__TP_TABLE__
+| Payload (B) | Quadros/s | Recebido no host (B/s) | Utilização do link (sentido D→H) | Perdas | Ecos divergentes |
+|---|---|---|---|---|---|
+| 511 | 18,8 | 9 808 | 85,1% | 0 | 0 |
+| 187 | 53,6 | 10 612 | 92,1% | 0 | 0 |
+| 72 | 126,0 | 10 462 | 90,8% | 0 | 0 |
+| 16 | 309,5 | 8 357 | 72,5% | 0 | 0 |
+
+Com quadros pequenos, a utilização cai porque o overhead de 10 bytes por quadro e o processamento por quadro passam a pesar. Com quadros a partir de ~72 B, o link chega a ~90% da capacidade teórica.
 
 ### 5.3 Leitura para as próximas fases
 
@@ -90,7 +148,7 @@ Sobre o ponto levantado pela equipe, a taxa de aquisição não determina sozinh
 
 - **Inferência (Fase 2):** uma requisição `INFER_INT8` tem 197 B e a resposta é pequena. A medida com 187 B em ida e volta (eco completo) ficou em ~55 ms. A transmissão não é gargalo para inferência por vetor.
 - **Aquisição a 360 Hz:** se cada amostra bruta ocupar 2 bytes (ADC de 12 bits em u16), são 720 B/s de dados. Em blocos de 36 amostras (100 ms), cada quadro teria 72 B de payload + 10 B de overhead (+ metadados do bloco), ou seja, ~0,9 kB/s, cerca de **8% da capacidade** em um sentido. A medição com payload de 72 B mostrou que o link sustenta essa taxa de quadros com folga.
-- **Conclusão para o Gate 1:** __BAUD_CONCLUSION__
+- **Conclusão para o Gate 1:** as medições **não justificam aumentar o baud rate** nesta fase. Os 115 200 baud sustentaram ~10,5 kB/s úteis por sentido, sem perdas e sem erros em 5 min de estabilidade. A reavaliação fica para a Fase 3, com o formato real dos blocos de aquisição e medição da taxa efetiva.
 
 ## 6. Requisitos atendidos nesta fase
 
@@ -113,6 +171,12 @@ Sobre o ponto levantado pela equipe, a taxa de aquisição não determina sozinh
 ## 8. Gate 1
 
 **Critério da especificação:** "testes de protocolo passam em hardware real".
-__GATE__
+
+**Situação:** atendido.
+- 18/18 testes no ESP32 real (`runs/phase1/20261127-020827/`);
+- 46/46 testes nativos em C;
+- 26/26 testes Python;
+- ida e volta validada com `request_id` e CRC: PING, INFO, STATUS, `EVT_BOOT` e todos os caminhos de erro;
+- `artefatos/` intacto, com os hashes conferidos.
 
 Aguardando aprovação para iniciar a Fase 2.
