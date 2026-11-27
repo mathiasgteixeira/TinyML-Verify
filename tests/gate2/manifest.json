@@ -1,0 +1,97 @@
+{
+ "uso": "EXCLUSIVO para equivalência numérica ESP32 × TFLite Python (Gate 2). NÃO usar em calibração/CEGIS.",
+ "model": {
+  "path": "artefatos/modelo_cardiaco_int8.tflite",
+  "sha256": "a09bca3725c998697cb5498973bde0f62f7f0980c2523db5952a87c6ab5027be"
+ },
+ "reference": {
+  "engine": "tf.lite.Interpreter",
+  "op_resolver": "BUILTIN_REF",
+  "tensorflow": "2.22.0-rc0",
+  "numpy": "2.5.5"
+ },
+ "tensor_meta": {
+  "input": {
+   "dtype": "int8",
+   "shape": [
+    1,
+    187,
+    1
+   ],
+   "scale": 0.030882352963089943,
+   "scale_f32_hex": "fdfcfc3c",
+   "zero_point": -128
+  },
+  "output": {
+   "dtype": "int8",
+   "shape": [
+    1,
+    1
+   ],
+   "scale": 0.00390625,
+   "scale_f32_hex": "0000803b",
+   "zero_point": -128
+  }
+ },
+ "sets": {
+  "xtest": {
+   "n": 600,
+   "vectors_file": "vectors_xtest.npy",
+   "vectors_file_sha256": "56e7cfe4055afc67e2f7501c9a68e8fd0388ffbecea86eccb2d5f642e1cb5244",
+   "vectors_data_sha256": "1adf5a0121a42238d9aca79fed1e2edbfc1721c19e5ff8c1133bb76cda61206b",
+   "ref_file": "ref_xtest.npy",
+   "ref_file_sha256": "2435d3c687edfe714d1f721de0829c6812640feb70c0cf9d00a579f12b109709",
+   "ref_data_sha256": "f97428865ae801bc3c511c57dc646619a52b35375530091ef8c4480f481eb97f",
+   "ref_output_range": [
+    -123,
+    127
+   ],
+   "ref_output_distinct": 132,
+   "origem": "artefatos/dataset/X_test.npy (sha256 199dae7575d1defb63f3c7a54bb3a2994c87a8ff079e4d9f028311199ef4030b)",
+   "quantizacao": "q = clamp(round_half_away_from_zero(x/scale) + zp, -128, 127); scale/zp do tensor de entrada",
+   "natureza": "janelas MIT-BIH reais do conjunto de teste, quantizadas",
+   "empates_de_arredondamento": 0
+  },
+  "edge": {
+   "n": 8,
+   "vectors_file": "vectors_edge.npy",
+   "vectors_file_sha256": "6cf5b8325f5a5231f682b8e0839b9e40bf57fc21536b910e9cdfd4926fe2136a",
+   "vectors_data_sha256": "9be5dd946fdddde83351dd222816aaa451f610faf5804f1009fe09b262e85868",
+   "ref_file": "ref_edge.npy",
+   "ref_file_sha256": "78c1b70bbe0f0146e74ec1d1166e93a38d1a1bd9262339e20f2f6d8133bab7e9",
+   "ref_data_sha256": "4afc42fff6fcd76ea77cb1b39c7759dbf5939467cc542a5fc9b7244a0cc0d92f",
+   "ref_output_range": [
+    -123,
+    127
+   ],
+   "ref_output_distinct": 8,
+   "natureza": "SINTÉTICO — padrões extremos; NÃO é ECG",
+   "nomes": [
+    "todos_-128",
+    "todos_127",
+    "todos_0",
+    "todos_-1",
+    "alternado_-128_127",
+    "rampa_-128_a_58",
+    "rampa_127_a_-59",
+    "impulso_127_em_93_base_-128"
+   ]
+  },
+  "random": {
+   "n": 2000,
+   "vectors_file": "vectors_random.npy",
+   "vectors_file_sha256": "58f7f46972c15f4e326e6b652db4230b0ce4ab33cf8e48815a9c5e8535c5f2c0",
+   "vectors_data_sha256": "2e8eab89eb2b4571bffafd91171590f88c1cae6aa539719b6653c486bf6212cc",
+   "ref_file": "ref_random.npy",
+   "ref_file_sha256": "d135014aebe023cf9fa7f653e372daf57fa7db600bda6f45d76a8966ca111413",
+   "ref_data_sha256": "2c15d862509a1dc3235ed685be0b3bcf6a9c5c5a9ccde823cb5c0dea57c0dd33",
+   "ref_output_range": [
+    -123,
+    127
+   ],
+   "ref_output_distinct": 150,
+   "natureza": "SINTÉTICO — int8 uniforme; NÃO é ECG",
+   "gerador": "numpy.random.default_rng(20261127).integers(-128, 128, (2000,187), int16) -> int8"
+  }
+ }
+}
