@@ -17,7 +17,7 @@ Identificação feita no ambiente, sem presumir nada:
 | Flash | 4 MB | idem |
 | MAC | `a0:dd:6c:03:cd:00` | esptool **e** `GET_INFO` (coincidem) |
 
-Observação: a equipe informou módulo **WROOM-32D**, e o chip lido é **D0WD-V3**, que é o típico do WROOM-32E. Fica registrado sem conclusão; vale conferir a marcação física do módulo. Não há impacto na Fase 1.
+**Modelo comercial do módulo:** ESP32-WROOM-32D, confirmado fisicamente pela equipe. O chip lido pelo esptool (D0WD-V3, v3.1) fica registrado à parte. A divergência entre os dois **não está esclarecida** e é tratada em `docs/DECISIONS.md` ("Divergência de identificação do hardware"). Não há impacto na Fase 1.
 
 ## 2. Arquivos criados e modificados
 
@@ -70,7 +70,7 @@ Resultado do fuzz em C:
 ### 4.2 Hardware real (ESP32, COM5, 115 200 baud)
 
 Comando: `.venv\Scripts\tv-hil.exe --reset suite --stability-s 300`
-Execução aprovada: **`runs/phase1/20261127-020827/`**, de 06:08:27 a 06:14:36 UTC. Contém `results.json`, `console.txt` e `frames.jsonl.gz`, este com todos os 10 524 quadros trocados nos dois sentidos.
+Execução aprovada: **`runs/phase1/20261127-020827/`**, de 06:08:27 a 06:14:36 UTC. Contém `results.json`, `console.txt` e `frames.jsonl.gz`, este com todos os quadros trocados: 5 435 escritas do host e 10 525 quadros recebidos.
 
 | ID | Teste | Resultado | Evidência |
 |---|---|---|---|
@@ -97,7 +97,7 @@ Execução aprovada: **`runs/phase1/20261127-020827/`**, de 06:08:27 a 06:14:36 
 - erros: `rx_crc_errors = 1`, `rx_len_errors = 1`, `rx_timeouts = 1`, `rx_version_errors = 1`, `rx_unknown_type = 1`, `rx_bad_payload = 2`, `rx_duplicates = 1`, `rx_garbage_bytes = 11`. São **exatamente** as falhas injetadas em T05, sem nenhum erro espúrio;
 - tráfego: 10 524 quadros válidos recebidos e enviados, ~1,79 MB recebidos e ~1,80 MB enviados.
 
-Parser do host ao fim: 10 525 quadros, 0 erros de CRC, 0 timeouts, 304 bytes de lixo (a ROM no boot).
+Parser do host ao fim: 10 525 quadros, 0 erros de CRC, 0 timeouts, 304 bytes de lixo (a ROM no boot). Há 1 quadro a mais no host do que o `tx_frames = 10 524` do dispositivo. Ele é a própria resposta do `GET_STATUS` final: o dispositivo monta o instantâneo dos contadores antes de enviá-la.
 
 ### 4.3 Falha encontrada e corrigida durante a fase
 
@@ -179,4 +179,29 @@ Sobre o ponto levantado pela equipe, a taxa de aquisição não determina sozinh
 - ida e volta validada com `request_id` e CRC: PING, INFO, STATUS, `EVT_BOOT` e todos os caminhos de erro;
 - `artefatos/` intacto, com os hashes conferidos.
 
-Aguardando aprovação para iniciar a Fase 2.
+**Gate 1 aprovado pela equipe em 2026-11-27.**
+
+## 9. Verificações pós-aprovação (2026-11-27)
+
+**Integridade dos artefatos originais.**
+- Os 116 arquivos de `artefatos/` conferem com os hashes de `docs/audit/audit_data.json`: 0 divergentes, 0 faltando, 0 extras.
+- `git diff 5e44d7f HEAD -- artefatos` tem 0 linhas.
+
+**Correspondência das evidências com a execução aprovada.** O script `docs/audit/verify_phase1_evidence.py` (somente leitura) deu **CONSISTENTE**:
+- `results.json`: 18/18. O `build_id` do `EVT_BOOT` é igual ao do `GET_INFO`: `b1a7f953`, que corresponde ao commit `b1a7f953490f2bc7821686d06290bad4c6414d0f`.
+- O diretório `firmware/` não mudou entre `b1a7f95` e `HEAD` (diff vazio). O binário testado é, portanto, o do código commitado.
+- `frames.jsonl.gz` tem 10 525 quadros recebidos, igual a `host_parser_stats.frames_ok`.
+- Os IDs de teste e o resumo em `console.txt` (18/18) coincidem com `results.json`.
+- Todos os números citados neste relatório (RTT de 8 tamanhos, utilização de 4 tamanhos, trocas do T07, id da execução) aparecem idênticos em `results.json`.
+
+SHA-256 das evidências da execução aprovada (`runs/phase1/20261127-020827/`):
+
+| Arquivo | SHA-256 |
+|---|---|
+| `results.json` | `c3c75052c7cd581920a7d7f535830a0475e782c147fe3b2c99a891d57027f1ec` |
+| `frames.jsonl.gz` | `38c17e6c89364b24a2902c731a6ee7e92d6f704f7f842ced6dcb6205f2ef040c` |
+| `console.txt` | `3a9496036eaab5680074e1a70a017b1961ab93714f7891c04486d67958a14dff` |
+
+A execução com falha (`runs/phase1/20261127-020107/`, 17/18) é mantida apenas como evidência do defeito do host descrito em §4.3. Ela **não** é a execução aprovada.
+
+**Ambiente da CLI:** Windows nativo, com o venv do projeto (Python 3.13.18, pyserial 3.5) e o driver CH340 `wch.cn` 3.9.2024.9 na COM5. Detalhes em `docs/ENVIRONMENT.md`, seção "Execução HIL".

@@ -7,7 +7,26 @@ As decisões abaixo foram aprovadas pela equipe em 2026-11-27, na liberação da
 | D-11 | Os documentos de referência originais ficam em `artefatos/docs/` e são preservados. Relatórios novos ficam em `docs/`. | Caminhos confirmados: `artefatos/docs/ESPECIFICACAO_TECNICA_TinyML_Verify.md` e `artefatos/docs/PROMPT_CLAUDE_CODE_TinyML_Verify.md`. Relatórios novos: `docs/AUDIT_REPORT.md`, `docs/ENVIRONMENT.md`, `docs/PROTOCOL.md`, `docs/PHASE1_REPORT.md`, este arquivo. Não existem `docs/ESPECIFICACAO_TECNICA.md` nem `docs/PROMPT_CLAUDE_CODE.md`. |
 | D-12 | As limitações do dataset são documentadas sem modificá-lo. | Ver a seção "Limitações do dataset" abaixo. |
 | D-13 | Na Fase 1, o firmware usa Arduino + PlatformIO. A migração para ESP-IDF será avaliada na Fase 2, com uma análise prévia de compatibilidade, vantagens, desvantagens e impacto. | `firmware/hil_node/` usa `framework = arduino`, com a plataforma fixada em `espressif32@8.0.0` (Arduino-ESP32 3.3.12). |
-| D-18 | Hardware: módulo ESP32-WROOM-32D (informado pela equipe), placa de 30 pinos, `board = esp32dev`. | Verificado com o esptool: chip **ESP32-D0WD-V3, revisão v3.1**, flash de 4 MB, MAC `a0:dd:6c:03:cd:00`, cristal de 40 MHz. Conversor USB-serial **WCH CH340** (VID:PID `1A86:7523`) na **COM5**. *Observação, sem conclusão:* o D0WD-V3 é o chip típico do WROOM-32E. Vale conferir a marcação física do módulo. Isso não afeta a Fase 1. |
+| D-18 | Hardware: **modelo comercial do módulo = ESP32-WROOM-32D**, conferido fisicamente pela equipe (inscrição na blindagem metálica, 2026-11-27). Placa de 30 pinos, `board = esp32dev`. **Esta é a identificação oficial do hardware no projeto e não deve ser alterada sem nova confirmação.** | Ver "Divergência de identificação do hardware" abaixo. Conversor USB-serial **WCH CH340** (VID:PID `1A86:7523`) na **COM5**. |
+
+## Divergência de identificação do hardware (pendência aberta)
+
+Os dois registros são mantidos **separados**. Nenhum substitui o outro.
+
+| Fonte | Resultado |
+|---|---|
+| Inscrição física na blindagem do módulo (equipe, 2026-11-27) | **ESP32-WROOM-32D** (modelo comercial do módulo) |
+| `esptool v5.4.0 flash-id` na COM5 (2026-11-27) | Chip **ESP32-D0WD-V3, revisão v3.1**, 2 núcleos, 240 MHz, cristal de 40 MHz, flash de 4 MB, MAC `a0:dd:6c:03:cd:00` |
+| Firmware `hil_node` (`GET_INFO`) | `chip_model = 1` (ESP32), `chip_revision = v3.1`; o MAC coincide com o esptool |
+
+**Por que há divergência:** pelo que se costuma associar a esses módulos, o WROOM-32D integra o ESP32-D0WD (revisões v1.x), e o D0WD-V3 (v3.x) é o chip do WROOM-32E. Verificação na documentação oficial da Espressif, feita em 2026-11-27:
+- O diagrama de blocos do datasheet do **ESP32-WROOM-32E/32UE** indica o chip **ESP32-D0WD-V3**. Verificado nos rótulos do diagrama.
+- No datasheet do **ESP32-WROOM-32D/32U**, o nome do chip **não pôde ser extraído**. O PDF usa fontes codificadas, e a extração exigiria uma ferramenta de PDF que não foi instalada.
+- A Espressif publicou o PCN **PCN20220901, "Upgrade Chip Revision of ESP32 Series Products"** (liberado em 2022-10-25). Ele **pode** explicar módulos com rótulo antigo e chip v3, mas **seu conteúdo não foi lido**, então não se sabe se abrange o WROOM-32D.
+
+**Status:** divergência **não esclarecida**. Hipóteses não verificadas: (a) lote do WROOM-32D fabricado após a atualização de revisão do chip; (b) módulo com marcação que não corresponde ao conteúdo. Nenhuma das duas é assumida.
+
+**Impacto técnico conhecido:** nenhum na Fase 1. Para as próximas fases, o que vale para toolchain, kernels e desempenho é o **chip** reportado pelo esptool (ESP32 clássico, Xtensa LX6, revisão v3.1). As análises técnicas usam esse dado, sem alterar o modelo comercial registrado.
 | D-20 | Os scripts originais e o `.h5` ficam congelados. O CEGIS não retreina o modelo. | — |
 | D-24 | Protocolo binário `SYNC | versão | tipo | request_id | payload_len | payload | CRC-16/CCITT`. | Especificado em `docs/PROTOCOL.md`. |
 | Baud | A Fase 1 começa em 115 200. Aumentar a velocidade só com base em medição de vazão e estabilidade. | Medições em `docs/PHASE1_REPORT.md`. |

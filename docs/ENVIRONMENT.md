@@ -39,6 +39,37 @@ uv pip install --python .venv\Scripts\python.exe -r docs\audit\python-freeze.txt
 
 **Teste de sanidade do ESBMC:** `esbmc harness_output.c --overflow-check`, rodado sobre uma cópia temporária, deu `0 of 24 properties failed, 24 passed — VERIFICATION SUCCESSFUL` com Bitwuzla 0.9.0. Isso reproduz `artefatos/verificacao/log_output_int8.txt`.
 
+## Execução HIL: CLI Python e acesso à COM5 (Fase 1)
+
+Toda a comunicação com o ESP32 rodou **nativamente no Windows**. O WSL **não** acessa a porta serial neste projeto: não há `usbipd`, e nenhum dispositivo USB foi repassado ao WSL.
+
+| Item | Valor |
+|---|---|
+| Sistema | Windows 11 Home (NT 10.0.26300) |
+| Shell | Windows PowerShell 5.1 |
+| Interpretador | `.venv\Scripts\python.exe`, CPython 3.13.18 (venv do projeto, criado com `uv`) |
+| Pacote do host | `tinyml-verify 0.1.0` instalado em modo editável (`uv pip install -e host`), CLI `.venv\Scripts\tv-hil.exe` |
+| Biblioteca serial | pyserial 3.5 |
+| Driver USB-serial | WCH CH340, provedor `wch.cn`, versão **3.9.2024.9** (data 2024-09-15, `oem117.inf`) |
+| Porta | **COM5** (detectada automaticamente pela CLI por VID:PID `1A86:7523`) |
+| Build e gravação do firmware | PlatformIO Core 6.2.0 no Windows (`~/.platformio/penv`), `pio run -t upload --upload-port COM5` |
+
+O WSL (Ubuntu 26.04.1) foi usado só para processamento local, sem acesso ao hardware: testes nativos em C da biblioteca `tvproto` (gcc 15.2) e ESBMC.
+
+Comandos usados na Fase 1, a partir da raiz do projeto:
+
+```powershell
+.venv\Scripts\tv-hil.exe --reset suite --stability-s 300
+```
+
+```powershell
+.venv\Scripts\python.exe -m pytest host
+```
+
+```powershell
+wsl -d Ubuntu -- bash firmware/common/tvproto/test/run_tests.sh
+```
+
 ## Confirmação do Gate 0 via `tf.lite.Interpreter`
 
 Script `docs/audit/confirm_interpreter.py`; saída em `docs/audit/interpreter_confirm.json`.
