@@ -234,6 +234,53 @@ def decode_boot(payload: bytes) -> dict:
     return {"protocol_version": proto, "firmware_version": f"{fmaj}.{fmin}.{fpat}", "reset_reason": rr, "build_id": build}
 
 
+MODEL_STATES = {0: "READY", 1: "SHA_MISMATCH", 2: "SCHEMA_ERROR", 3: "ALLOC_ERROR", 4: "TENSOR_MISMATCH",
+                5: "NOT_INITIALIZED"}
+TFLITE_TYPES = {0: "notype", 1: "float32", 2: "int32", 3: "uint8", 4: "int64", 9: "int8"}  # TfLiteType
+
+
+def _tensor_desc(p: bytes, off: int) -> tuple[dict, int]:
+    typ, nd = p[off], p[off + 1]
+    off += 2
+    dims = list(struct.unpack_from(f"<{nd}i", p, off))
+    off += 4 * nd
+    scale_bits = p[off : off + 4]
+    (scale,) = struct.unpack_from("<f", p, off)
+    (zp,) = struct.unpack_from("<i", p, off + 4)
+    return {"type": TFLITE_TYPES.get(typ, typ), "type_code": typ, "dims": dims, "scale": scale,
+            "scale_f32_hex": scale_bits.hex(), "zero_point": zp}, off + 8
+
+
+def decode_model_info(payload: bytes) -> dict:
+    p = payload
+    d = {"status": p[0], "model_state": MODEL_STATES.get(p[1], p[1]), "sha256": p[2:34].hex(), "sha_match": bool(p[34])}
+    d["model_size"], d["schema_version"], d["n_subgraphs"], d["n_operators"] = struct.unpack_from("<IIBH", p, 35)
+    off = 35 + 11
+    d["input"], off = _tensor_desc(p, off)
+    d["output"], off = _tensor_desc(p, off)
+    names = ("arena_size_configured arena_used heap_free_before_init heap_free_after_init heap_free_before_first_invoke "
+             "heap_free_after_first_invoke heap_free_now heap_min_free_ever loop_stack_size loop_stack_min_free "
+             "first_invoke_us first_invoke_cycles infer_count infer_errors debuglog_calls debuglog_bytes").split()
+    vals = struct.unpack_from(f"<{len(names)}I", p, off)
+    d.update(zip(names, vals))
+    off += 4 * len(names)
+    d["tflm_version"], off = _lstr(p, off)
+    d["debuglog_tail"], off = _lstr(p, off)
+    d["payload_len"] = off
+    return d
+
+
+INFER_RESP_LEN = 26
+
+
+def decode_infer(payload: bytes) -> dict:
+    if len(payload) != INFER_RESP_LEN:
+        raise ValueError(f"INFER_INT8: esperado {INFER_RESP_LEN} bytes, recebido {len(payload)}")
+    status, out, us, cyc, crc, seq = struct.unpack_from("<BbIIII", payload)
+    return {"status": status, "output_int8": out, "latency_us": us, "latency_cycles": cyc, "input_crc32": crc,
+            "infer_seq": seq, "model_sha8": payload[18:26].hex()}
+
+
 def decode_error(payload: bytes) -> dict:
     return {"status": Status(payload[0]).name if payload[0] in Status._value2member_map_ else payload[0],
             "req_type": payload[1] if len(payload) > 1 else None}

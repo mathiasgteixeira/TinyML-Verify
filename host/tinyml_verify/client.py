@@ -150,6 +150,13 @@ class Client:
     def get_status(self) -> dict:
         return P.decode_status(self.request(P.MsgType.GET_STATUS).response.payload)
 
+    def get_model_info(self) -> dict:
+        return P.decode_model_info(self.request(P.MsgType.GET_MODEL_INFO).response.payload)
+
+    def infer(self, vector: bytes) -> tuple[dict, Exchange]:
+        ex = self.request(P.MsgType.INFER_INT8, vector)
+        return P.decode_infer(ex.response.payload), ex
+
 
 # ---------------------------------------------------------------- serial real
 

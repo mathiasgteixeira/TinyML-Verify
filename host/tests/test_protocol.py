@@ -104,6 +104,31 @@ def test_decode_status_roundtrip():
         P.decode_status(payload[:-1])
 
 
+def _tdesc(typ, dims, scale, zp):
+    return struct.pack("<BB", typ, len(dims)) + struct.pack(f"<{len(dims)}i", *dims) + struct.pack("<fi", scale, zp)
+
+
+def test_decode_model_info_roundtrip():
+    sha = bytes(range(32))
+    p = bytes([0, 0]) + sha + b"\x01" + struct.pack("<IIBH", 11328, 3, 1, 8)
+    p += _tdesc(9, [1, 187, 1], 0.030882352963, -128) + _tdesc(9, [1, 1], 0.00390625, -128)
+    p += struct.pack("<16I", *range(100, 116)) + b"\x05TFLM!" + b"\x03a\nb"
+    d = P.decode_model_info(p)
+    assert d["model_state"] == "READY" and d["sha256"] == sha.hex() and d["sha_match"]
+    assert d["n_operators"] == 8 and d["input"]["dims"] == [1, 187, 1] and d["input"]["zero_point"] == -128
+    assert d["output"]["scale_f32_hex"] == struct.pack("<f", 0.00390625).hex()
+    assert d["arena_size_configured"] == 100 and d["debuglog_bytes"] == 115
+    assert d["tflm_version"] == "TFLM!" and d["debuglog_tail"] == "a\nb" and d["payload_len"] == len(p)
+
+
+def test_decode_infer():
+    p = struct.pack("<BbIIII", 0, -123, 150, 36000, 0xCBF43926, 7) + bytes.fromhex("a09bca3725c99869")
+    d = P.decode_infer(p)
+    assert d["output_int8"] == -123 and d["input_crc32"] == 0xCBF43926 and d["model_sha8"] == "a09bca3725c99869"
+    with pytest.raises(ValueError):
+        P.decode_infer(p[:-1])
+
+
 def test_decode_info():
     payload = struct.pack("<BBBBBIHIBHBHI", 0, 1, 0, 1, 0, 0b111, 512, 115200, 1, 301, 2, 240, 4 << 20)
     payload += bytes.fromhex("a0dd6c03cd00") + b"\x07abc1234" + b"\x00"
