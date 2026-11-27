@@ -45,6 +45,12 @@ if inv.exists():
                                                          and I["variants"]["single"]["fc2_vectors_diff"] == 0
                                                          and I["variants"]["single"]["fc3_vs_ref_vectors_diff"] == 0)
 
+src = run / "source_investigation" / "source_repro_comparison.json"
+if src.exists():
+    S = json.loads(src.read_text(encoding="utf-8"))
+    out["source_repro_equals_esp32_all"] = S["repro_output_vs_esp32_observed_mismatch"] == 0
+    out["source_repro_mismatch_set_equals_esp32"] = S["mismatch_set_repro_vs_tflite_equals_esp32_vs_tflite"]
+
 build = res["G01"]["info"]["build_id"]
 git = r"C:\Program Files\Git\cmd\git.exe"
 full = subprocess.run([git, "rev-parse", build.split("-")[0]], cwd=ROOT, capture_output=True, text=True).stdout.strip()

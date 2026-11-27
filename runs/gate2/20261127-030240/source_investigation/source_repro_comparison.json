@@ -1,0 +1,33 @@
+{
+ "n_vectors": 2608,
+ "repro_output_vs_esp32_observed_mismatch": 0,
+ "repro_output_vs_tflite_python_mismatch": 24,
+ "esp32_vs_tflite_python_mismatch": 24,
+ "repro_vs_tflite_python_intermediates": {
+  "fc1_vectors_diff": 20,
+  "fc2_vectors_diff": 101,
+  "fc3_vectors_diff": 37,
+  "fc3_max_abs_diff": 1
+ },
+ "mismatch_set_repro_vs_tflite_equals_esp32_vs_tflite": true,
+ "per_set": {
+  "xtest": {
+   "n": 600,
+   "repro_eq_esp32": 600,
+   "repro_eq_tflite_python": 591,
+   "esp32_eq_tflite_python": 591
+  },
+  "edge": {
+   "n": 8,
+   "repro_eq_esp32": 8,
+   "repro_eq_tflite_python": 8,
+   "esp32_eq_tflite_python": 8
+  },
+  "random": {
+   "n": 2000,
+   "repro_eq_esp32": 2000,
+   "repro_eq_tflite_python": 1985,
+   "esp32_eq_tflite_python": 1985
+  }
+ }
+}
