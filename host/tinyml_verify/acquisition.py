@@ -302,9 +302,15 @@ def timing_stats(ks: list[int], t_rel: list[int], rate_hz: int = RATE_HZ) -> dic
     jit = sorted(abs(x - med) for x in lat)
     lat_s = sorted(lat)
     intervals = sorted(t_rel[i + 1] - t_rel[i] for i in range(len(t_rel) - 1) if ks[i + 1] == ks[i] + 1)
-    span_k = ks[-1] - ks[0]
+    # taxa pelo relógio do ESP32: regressão linear de t_rel (µs) sobre k com TODAS as amostras
+    # (menos sensível ao atraso isolado da 1ª/última amostra do que a razão entre extremos)
+    n = len(ks)
+    mk, mt = sum(ks) / n, sum(t_rel) / n
+    skk = sum((k - mk) ** 2 for k in ks)
+    slope_us = sum((k - mk) * (t - mt) for k, t in zip(ks, t_rel)) / skk if skk else float("nan")
+    rate_dev = 1e6 / slope_us if slope_us and slope_us == slope_us else float("nan")
     span_t = t_rel[-1] - t_rel[0]
-    rate_dev = span_k / (span_t / 1e6) if span_t > 0 else float("nan")
+    rate_endpoints = (ks[-1] - ks[0]) / (span_t / 1e6) if span_t > 0 else float("nan")
     return {
         "n": len(lat), "latency_us_min": lat_s[0], "latency_us_median": med, "latency_us_p99": percentile(lat_s, 0.99),
         "latency_us_max": lat_s[-1],
@@ -313,6 +319,8 @@ def timing_stats(ks: list[int], t_rel: list[int], rate_hz: int = RATE_HZ) -> dic
         "interval_us_min": intervals[0] if intervals else None, "interval_us_max": intervals[-1] if intervals else None,
         "interval_us_median": statistics.median(intervals) if intervals else None,
         "rate_hz_esp32_clock": rate_dev, "rate_ppm_esp32_clock": (rate_dev / rate_hz - 1) * 1e6,
+        "rate_method": "regressão t_rel × k, todas as amostras (relógio do próprio ESP32)",
+        "rate_ppm_esp32_clock_endpoints": (rate_endpoints / rate_hz - 1) * 1e6,
     }
 
 

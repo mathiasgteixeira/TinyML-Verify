@@ -1,0 +1,23 @@
+﻿EVT_BOOT {"protocol_version": 1, "firmware_version": "0.3.0", "reset_reason": 1, "build_id": "74623b44"}
+{
+ "status": 0,
+ "protocol_version": 1,
+ "firmware_version": "0.3.0",
+ "capabilities": [
+  "PING",
+  "GET_INFO",
+  "GET_STATUS",
+  "ACQUISITION"
+ ],
+ "capabilities_raw": 23,
+ "max_payload": 512,
+ "baud": 115200,
+ "chip_model": 1,
+ "chip_revision": "v3.1",
+ "cores": 2,
+ "cpu_mhz": 240,
+ "flash_size": 4194304,
+ "mac": "a0:dd:6c:03:cd:00",
+ "build_id": "74623b44",
+ "model_id": ""
+}

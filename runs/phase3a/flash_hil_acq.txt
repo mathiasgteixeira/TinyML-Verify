@@ -1,0 +1,35 @@
+﻿# write-flash -z 0x10000 hil_acq firmware.bin (exit 0)
+esptool v5.4.0
+Serial port COM5:
+Connecting......
+Connected to ESP32 on COM5:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                a0:dd:6c:03:cd:00
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+Flash will be erased from 0x00010000 to 0x00056fff...
+Compressed 289536 bytes to 168361...
+Writing at 0x0001bf8a ==>                              9.7% 16.00kB/164.42kB [0s] 
+Writing at 0x00023a2a =====>                          19.5% 32.00kB/164.42kB [0s] 
+Writing at 0x0002903a ========>                       29.2% 48.00kB/164.42kB [1s] 
+Writing at 0x0002e3a5 ===========>                    38.9% 64.00kB/164.42kB [1s] 
+Writing at 0x000338cd ==============>                 48.7% 80.00kB/164.42kB [1s] 
+Writing at 0x00039521 =================>              58.4% 96.00kB/164.42kB [2s] 
+Writing at 0x00041e25 ====================            68.1% 112.00kB/164.42kB [2s] 
+Writing at 0x00049b12 =======================         77.9% 128.00kB/164.42kB [3s] 
+Writing at 0x0004f252 ==========================      87.6% 144.00kB/164.42kB [3s] 
+Writing at 0x00054f5b =============================   97.3% 160.00kB/164.42kB [3s] 
+Writing at 0x00056b00 ============================== 100.0% 164.42kB/164.42kB [3s] 
+Wrote 289536 bytes (168361 compressed) at 0x00010000 in 3.9 seconds (589.2 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...
