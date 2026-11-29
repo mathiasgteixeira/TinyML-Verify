@@ -1,0 +1,19 @@
+﻿{
+    "firmware":  "hil_infer",
+    "version":  "0.2.0",
+    "build_id":  "dfb7484e",
+    "commit":  "dfb7484e28b994577d19a559764ad1fbcc929fbd",
+    "validated_in":  "Gate 2 (runs/gate2/20261127-030240), PHASE2_REPORT.md",
+    "model_id":  "a09bca3725c998697cb5498973bde0f62f7f0980c2523db5952a87c6ab5027be",
+    "firmware_bin_sha256_recorded_in_PHASE2_REPORT":  "0d8342f1bbccf33890221222391e8c333a4ec2b9537eeacea0c3ce8ae0ac7409",
+    "firmware_elf_sha256":  "ec3d777afde50443027e9654169ea9de2ead6e8221cece5bc9a652ea4cf5e870",
+    "firmware_unchanged_since_build_commit":  true,
+    "flash_layout":  {
+                         "0x1000":  "bootloader.bin (23520 B)",
+                         "0x8000":  "partitions.bin (3072 B)",
+                         "0xe000":  "boot_app0.bin / otadata (8192 B)",
+                         "0x10000":  "firmware.bin (351248 B)"
+                     },
+    "device_readback":  "read-flash das 4 regioes em 2026-11-29 (esptool v5.4.0, somente leitura): SHA-256 identicos aos binarios do build",
+    "source_build_dir":  "firmware/hil_infer/.pio/build/esp32dev (nao versionado)"
+}

@@ -5,6 +5,8 @@ artefatos/** -text
 # Scripts de shell e vetores de teste usados no WSL: sempre LF
 *.sh text eol=lf
 firmware/common/tvproto/test/vectors.txt text eol=lf
+firmware/hil_acq/lib/tvacq/test/vectors.txt text eol=lf
+*.bin binary
 
 # Binários
 *.npy binary

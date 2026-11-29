@@ -1,0 +1,175 @@
+﻿# esptool.exe --chip esp32 --port COM5 --baud 460800 read-flash 0x1000 23520 bootloader_0x1000.bin (exit 0)
+esptool v5.4.0
+Serial port COM5:
+Connecting.....
+Connected to ESP32 on COM5:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                a0:dd:6c:03:cd:00
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+Reading from 0x00002000 =====                           17.4% 4.00kB/22.97kB [0s] 
+Reading from 0x00003000 ==========                      34.8% 8.00kB/22.97kB [0s] 
+Reading from 0x00004000 ===============>                52.2% 12.00kB/22.97kB [0s] 
+Reading from 0x00005000 ====================>           69.7% 16.00kB/22.97kB [0s] 
+Reading from 0x00006000 ==========================      87.1% 20.00kB/22.97kB [0s] 
+Reading from 0x00006be0 ============================== 100.0% 22.97kB/22.97kB [0s] 
+Read 23520 bytes from 0x00001000 in 0.6 seconds (334.9 kbit/s) to 'runs\phase3\backup_hil_infer_dfb7484e\device_readback\bootloader_0x1000.bin'.
+
+Hard resetting via RTS pin...
+# esptool.exe --chip esp32 --port COM5 --baud 460800 read-flash 0x8000 3072 partitions_0x8000.bin (exit 0)
+esptool v5.4.0
+Serial port COM5:
+Connecting....
+Connected to ESP32 on COM5:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                a0:dd:6c:03:cd:00
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+Reading from 0x00008c00 ============================== 100.0% 3.00kB/3.00kB [0s] 
+Read 3072 bytes from 0x00008000 in 0.1 seconds (330.6 kbit/s) to 'runs\phase3\backup_hil_infer_dfb7484e\device_readback\partitions_0x8000.bin'.
+
+Hard resetting via RTS pin...
+# esptool.exe --chip esp32 --port COM5 --baud 460800 read-flash 0xe000 8192 otadata_0xe000.bin (exit 0)
+esptool v5.4.0
+Serial port COM5:
+Connecting.....
+Connected to ESP32 on COM5:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                a0:dd:6c:03:cd:00
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+Reading from 0x0000f000 ===============                 50.0% 4.00kB/8.00kB [0s] 
+Reading from 0x00010000 ============================== 100.0% 8.00kB/8.00kB [0s] 
+Read 8192 bytes from 0x0000e000 in 0.2 seconds (342.3 kbit/s) to 'runs\phase3\backup_hil_infer_dfb7484e\device_readback\otadata_0xe000.bin'.
+
+Hard resetting via RTS pin...
+# esptool.exe --chip esp32 --port COM5 --baud 460800 read-flash 0x10000 351248 app_0x10000.bin (exit 0)
+esptool v5.4.0
+Serial port COM5:
+Connecting....
+Connected to ESP32 on COM5:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                a0:dd:6c:03:cd:00
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+Reading from 0x00011000                                  1.2% 4.00kB/343.02kB [0s] 
+Reading from 0x00012000 >                                2.3% 8.00kB/343.02kB [0s] 
+Reading from 0x00013000 =                                3.5% 12.00kB/343.02kB [0s] 
+Reading from 0x00014000 =                                4.7% 16.00kB/343.02kB [0s] 
+Reading from 0x00015000 =>                               5.8% 20.00kB/343.02kB [0s] 
+Reading from 0x00016000 ==                               7.0% 24.00kB/343.02kB [0s] 
+Reading from 0x00017000 ==                               8.2% 28.00kB/343.02kB [0s] 
+Reading from 0x00018000 ==>                              9.3% 32.00kB/343.02kB [0s] 
+Reading from 0x00019000 ===                             10.5% 36.00kB/343.02kB [0s] 
+Reading from 0x0001a000 ===                             11.7% 40.00kB/343.02kB [0s] 
+Reading from 0x0001b000 ===>                            12.8% 44.00kB/343.02kB [1s] 
+Reading from 0x0001c000 ====                            14.0% 48.00kB/343.02kB [1s] 
+Reading from 0x0001d000 ====>                           15.2% 52.00kB/343.02kB [1s] 
+Reading from 0x0001e000 ====>                           16.3% 56.00kB/343.02kB [1s] 
+Reading from 0x0001f000 =====                           17.5% 60.00kB/343.02kB [1s] 
+Reading from 0x00020000 =====>                          18.7% 64.00kB/343.02kB [1s] 
+Reading from 0x00021000 =====>                          19.8% 68.00kB/343.02kB [1s] 
+Reading from 0x00022000 ======                          21.0% 72.00kB/343.02kB [1s] 
+Reading from 0x00023000 ======>                         22.2% 76.00kB/343.02kB [1s] 
+Reading from 0x00024000 ======>                         23.3% 80.00kB/343.02kB [1s] 
+Reading from 0x00025000 =======                         24.5% 84.00kB/343.02kB [1s] 
+Reading from 0x00026000 =======>                        25.7% 88.00kB/343.02kB [2s] 
+Reading from 0x00027000 ========                        26.8% 92.00kB/343.02kB [2s] 
+Reading from 0x00028000 ========                        28.0% 96.00kB/343.02kB [2s] 
+Reading from 0x00029000 ========>                       29.2% 100.00kB/343.02kB [2s] 
+Reading from 0x0002a000 =========                       30.3% 104.00kB/343.02kB [2s] 
+Reading from 0x0002b000 =========                       31.5% 108.00kB/343.02kB [2s] 
+Reading from 0x0002c000 =========>                      32.7% 112.00kB/343.02kB [2s] 
+Reading from 0x0002d000 ==========                      33.8% 116.00kB/343.02kB [2s] 
+Reading from 0x0002e000 ==========                      35.0% 120.00kB/343.02kB [2s] 
+Reading from 0x0002f000 ==========>                     36.1% 124.00kB/343.02kB [2s] 
+Reading from 0x00030000 ===========                     37.3% 128.00kB/343.02kB [3s] 
+Reading from 0x00031000 ===========>                    38.5% 132.00kB/343.02kB [3s] 
+Reading from 0x00032000 ===========>                    39.6% 136.00kB/343.02kB [3s] 
+Reading from 0x00033000 ============                    40.8% 140.00kB/343.02kB [3s] 
+Reading from 0x00034000 ============>                   42.0% 144.00kB/343.02kB [3s] 
+Reading from 0x00035000 ============>                   43.1% 148.00kB/343.02kB [3s] 
+Reading from 0x00036000 =============                   44.3% 152.00kB/343.02kB [3s] 
+Reading from 0x00037000 =============>                  45.5% 156.00kB/343.02kB [3s] 
+Reading from 0x00038000 =============>                  46.6% 160.00kB/343.02kB [3s] 
+Reading from 0x00039000 ==============                  47.8% 164.00kB/343.02kB [3s] 
+Reading from 0x0003a000 ==============>                 49.0% 168.00kB/343.02kB [3s] 
+Reading from 0x0003b000 ===============                 50.1% 172.00kB/343.02kB [4s] 
+Reading from 0x0003c000 ===============                 51.3% 176.00kB/343.02kB [4s] 
+Reading from 0x0003d000 ===============>                52.5% 180.00kB/343.02kB [4s] 
+Reading from 0x0003e000 ================                53.6% 184.00kB/343.02kB [4s] 
+Reading from 0x0003f000 ================                54.8% 188.00kB/343.02kB [4s] 
+Reading from 0x00040000 ================>               56.0% 192.00kB/343.02kB [4s] 
+Reading from 0x00041000 =================               57.1% 196.00kB/343.02kB [4s] 
+Reading from 0x00042000 =================               58.3% 200.00kB/343.02kB [4s] 
+Reading from 0x00043000 =================>              59.5% 204.00kB/343.02kB [4s] 
+Reading from 0x00044000 ==================              60.6% 208.00kB/343.02kB [4s] 
+Reading from 0x00045000 ==================>             61.8% 212.00kB/343.02kB [5s] 
+Reading from 0x00046000 ==================>             63.0% 216.00kB/343.02kB [5s] 
+Reading from 0x00047000 ===================             64.1% 220.00kB/343.02kB [5s] 
+Reading from 0x00048000 ===================>            65.3% 224.00kB/343.02kB [5s] 
+Reading from 0x00049000 ===================>            66.5% 228.00kB/343.02kB [5s] 
+Reading from 0x0004a000 ====================            67.6% 232.00kB/343.02kB [5s] 
+Reading from 0x0004b000 ====================>           68.8% 236.00kB/343.02kB [5s] 
+Reading from 0x0004c000 ====================>           70.0% 240.00kB/343.02kB [5s] 
+Reading from 0x0004d000 =====================           71.1% 244.00kB/343.02kB [5s] 
+Reading from 0x0004e000 =====================>          72.3% 248.00kB/343.02kB [5s] 
+Reading from 0x0004f000 ======================          73.5% 252.00kB/343.02kB [6s] 
+Reading from 0x00050000 ======================          74.6% 256.00kB/343.02kB [6s] 
+Reading from 0x00051000 ======================>         75.8% 260.00kB/343.02kB [6s] 
+Reading from 0x00052000 =======================         77.0% 264.00kB/343.02kB [6s] 
+Reading from 0x00053000 =======================         78.1% 268.00kB/343.02kB [6s] 
+Reading from 0x00054000 =======================>        79.3% 272.00kB/343.02kB [6s] 
+Reading from 0x00055000 ========================        80.5% 276.00kB/343.02kB [6s] 
+Reading from 0x00056000 ========================        81.6% 280.00kB/343.02kB [6s] 
+Reading from 0x00057000 ========================>       82.8% 284.00kB/343.02kB [6s] 
+Reading from 0x00058000 =========================       84.0% 288.00kB/343.02kB [6s] 
+Reading from 0x00059000 =========================>      85.1% 292.00kB/343.02kB [6s] 
+Reading from 0x0005a000 =========================>      86.3% 296.00kB/343.02kB [7s] 
+Reading from 0x0005b000 ==========================      87.5% 300.00kB/343.02kB [7s] 
+Reading from 0x0005c000 ==========================>     88.6% 304.00kB/343.02kB [7s] 
+Reading from 0x0005d000 ==========================>     89.8% 308.00kB/343.02kB [7s] 
+Reading from 0x0005e000 ===========================     91.0% 312.00kB/343.02kB [7s] 
+Reading from 0x0005f000 ===========================>    92.1% 316.00kB/343.02kB [7s] 
+Reading from 0x00060000 ===========================>    93.3% 320.00kB/343.02kB [7s] 
+Reading from 0x00061000 ============================    94.5% 324.00kB/343.02kB [7s] 
+Reading from 0x00062000 ============================>   95.6% 328.00kB/343.02kB [7s] 
+Reading from 0x00063000 =============================   96.8% 332.00kB/343.02kB [7s] 
+Reading from 0x00064000 =============================   98.0% 336.00kB/343.02kB [8s] 
+Reading from 0x00065000 =============================>  99.1% 340.00kB/343.02kB [8s] 
+Reading from 0x00065c10 ============================== 100.0% 343.02kB/343.02kB [8s] 
+Read 351248 bytes from 0x00010000 in 8.2 seconds (342.0 kbit/s) to 'runs\phase3\backup_hil_infer_dfb7484e\device_readback\app_0x10000.bin'.
+
+Hard resetting via RTS pin...
