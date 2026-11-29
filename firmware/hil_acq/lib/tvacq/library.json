@@ -1,0 +1,11 @@
+{
+  "name": "tvacq",
+  "version": "1.0.0",
+  "description": "TinyML-Verify Fase 3A: padroes de teste, grade de amostragem, anel SPSC e blocos de aquisicao",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {
+    "srcDir": "src",
+    "includeDir": "src"
+  }
+}

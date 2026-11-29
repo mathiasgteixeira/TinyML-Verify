@@ -31,7 +31,9 @@ class MsgType(IntEnum):
     SET_MODE_ACQUISITION = 0x20
     START_ACQUISITION = 0x21
     STOP_ACQUISITION = 0x22
+    GET_ACQ_STATUS = 0x23  # Fase 3A (hil_acq)
     EVT_BOOT = 0xC0
+    EVT_ACQ_BLOCK = 0xC1  # Fase 3A (hil_acq), request_id = 0
     ERROR = 0xFF
 
 

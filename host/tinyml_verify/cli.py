@@ -304,6 +304,19 @@ def main(argv=None) -> int:
     g2.add_argument("--out", default="runs/gate2")
     g2.add_argument("--data", default="tests/gate2", help="diretório com vetores/referência congelados + manifest.json")
     sub.add_parser("model-info")
+    g3 = sub.add_parser("gate3a", help="suíte remota da Fase 3A (hil_acq): protocolo, integridade, temporização, S0")
+    g3.add_argument("--out", default="runs/phase3a")
+    g3.add_argument("--minutes", type=float, default=10.0, help="duração de cada execução principal")
+    g3.add_argument("--reps", type=int, default=3)
+    aq = sub.add_parser("acquire", help="uma sessão de aquisição (hil_acq)")
+    aq.add_argument("--out", default="runs/phase3a/acquire")
+    aq.add_argument("--source", choices=["adc", "pattern"], default="adc")
+    aq.add_argument("--pattern", choices=["counter", "hash", "extremes"], default="hash")
+    aq.add_argument("--seed", type=int, default=1)
+    aq.add_argument("--seconds", type=float, default=10.0)
+    aq.add_argument("--per-block", type=int, default=36)
+    aq.add_argument("--diag", action="store_true")
+    sub.add_parser("acq-status")
     args = ap.parse_args(argv)
     args.port = args.port or find_port()
 
@@ -326,6 +339,27 @@ def main(argv=None) -> int:
                 rc, _ = main_gate2(c, ser, args, out)
             gzip_file(out / "frames.jsonl")
             return rc
+        if args.cmd in ("gate3a", "acquire"):
+            from . import acquisition as A
+            from .acq_run import Gate3A, run_session
+
+            out = Path(args.out) / datetime.now().strftime("%Y%m%d-%H%M%S")
+            out.mkdir(parents=True, exist_ok=True)
+            c = Client(ser, timeout_s=args.timeout, retries=args.retries)
+            if args.reset:
+                hard_reset(ser)
+                time.sleep(1.5)
+            c.drain(0.5)
+            if args.cmd == "gate3a":
+                return 0 if Gate3A(c, ser, args, out).run() else 1
+            pat = {"counter": A.PAT_COUNTER, "hash": A.PAT_HASH, "extremes": A.PAT_EXTREMES}[args.pattern]
+            mode = A.Mode(source=A.SRC_PATTERN if args.source == "pattern" else A.SRC_ADC, pattern=pat, seed=args.seed,
+                          per_block=args.per_block, diag=int(args.diag))
+            r = run_session(c, mode, 1, int(round(args.seconds * A.RATE_HZ)), out, f"acquire {args.source}")
+            print(json.dumps({"passed": r["passed"], "checks": r["checks"], "stop": r["stop"],
+                              "timing": r["timing_esp32_clock"], "host_rate": r["rate_host_clock"],
+                              "adc": r["adc_values"], "lo": r["lo"]}, indent=1, ensure_ascii=False, default=str))
+            return 0 if r["passed"] else 1
         c = Client(ser, timeout_s=args.timeout, retries=args.retries)
         if args.reset:
             hard_reset(ser)
@@ -339,6 +373,8 @@ def main(argv=None) -> int:
             print(json.dumps(c.get_status(), indent=1))
         elif args.cmd == "model-info":
             print(json.dumps(c.get_model_info(), indent=1, ensure_ascii=False))
+        elif args.cmd == "acq-status":
+            print(json.dumps(c.acq_status(), indent=1))
         else:
             for _ in range(args.count):
                 ex = c.ping(os.urandom(args.size))

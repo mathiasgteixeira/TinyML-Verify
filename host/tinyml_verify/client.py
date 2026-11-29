@@ -58,6 +58,10 @@ class Client:
         self.events: list[P.Frame] = []
         self.stale: list[P.Frame] = []
         self._rxq: list[P.Frame] = []
+        # Fase 3A: blocos de aquisição (EVT_ACQ_BLOCK) vão para on_block(frame, t_host) se definido,
+        # senão para acq_blocks; nunca são tratados como respostas nem como "stale".
+        self.on_block: Callable[[P.Frame, float], None] | None = None
+        self.acq_blocks: list[tuple[P.Frame, float]] = []
 
     # ------------------------------------------------------------------ util
     def next_request_id(self) -> int:
@@ -87,7 +91,14 @@ class Client:
             n = self.t.in_waiting
             data = self.t.read(n) if n else b""
             if data:
-                for fr in self.parser.feed(data, self.clock()):
+                now = self.clock()
+                for fr in self.parser.feed(data, now):
+                    if fr.type == P.MsgType.EVT_ACQ_BLOCK:
+                        if self.on_block is not None:
+                            self.on_block(fr, now)
+                        else:
+                            self.acq_blocks.append((fr, now))
+                        continue
                     self._log("rx", frame=fr)
                     if fr.type == P.MsgType.EVT_BOOT:
                         self.events.append(fr)
@@ -156,6 +167,30 @@ class Client:
     def infer(self, vector: bytes) -> tuple[dict, Exchange]:
         ex = self.request(P.MsgType.INFER_INT8, vector)
         return P.decode_infer(ex.response.payload), ex
+
+    # Fase 3A (hil_acq)
+    def acq_set_mode(self, mode) -> bytes:
+        return self.request(P.MsgType.SET_MODE_ACQUISITION, mode.encode()).response.payload
+
+    def acq_start(self, session: int, max_samples: int) -> dict:
+        from . import acquisition as A
+
+        return A.decode_start(self.request(P.MsgType.START_ACQUISITION, A.encode_start(session, max_samples)).response.payload)
+
+    def acq_stop(self) -> dict:
+        from . import acquisition as A
+
+        # o dispositivo descarrega o anel (blocos pendentes) ANTES de responder: timeout maior
+        saved, self.timeout_s = self.timeout_s, max(self.timeout_s, 5.0)
+        try:
+            return A.decode_stop(self.request(P.MsgType.STOP_ACQUISITION).response.payload)
+        finally:
+            self.timeout_s = saved
+
+    def acq_status(self) -> dict:
+        from . import acquisition as A
+
+        return A.decode_acq_status(self.request(P.MsgType.GET_ACQ_STATUS).response.payload)
 
 
 # ---------------------------------------------------------------- serial real

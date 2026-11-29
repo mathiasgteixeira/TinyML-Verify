@@ -54,10 +54,12 @@ Todo payload de resposta começa com `status` (u8, §5).
 | `0x02` | `GET_INFO` | H→D | vazio | `0x82`: §3.1 | 1 |
 | `0x03` | `GET_STATUS` | H→D | vazio | `0x83`: §3.2 | 1 |
 | `0x10` | `INFER_INT8` | H→D | *reservado* (187 × int8) | Fase 1: `ERROR / ERR_UNSUPPORTED` | 2 |
-| `0x20` | `SET_MODE_ACQUISITION` | H→D | *reservado* | idem | 3 |
-| `0x21` | `START_ACQUISITION` | H→D | *reservado* | idem | 3 |
-| `0x22` | `STOP_ACQUISITION` | H→D | *reservado* | idem | 3 |
+| `0x20` | `SET_MODE_ACQUISITION` | H→D | reservado até a Fase 2; §3.5 no `hil_acq` | idem | 3 |
+| `0x21` | `START_ACQUISITION` | H→D | reservado até a Fase 2; §3.5 no `hil_acq` | idem | 3 |
+| `0x22` | `STOP_ACQUISITION` | H→D | reservado até a Fase 2; §3.5 no `hil_acq` | idem | 3 |
+| `0x23` | `GET_ACQ_STATUS` | H→D | vazio (§3.5, só `hil_acq`) | `0xA3` | 3A |
 | `0xC0` | `EVT_BOOT` | D→H | — | §3.3, `request_id = 0` | 1 |
+| `0xC1` | `EVT_ACQ_BLOCK` | D→H | — | §3.5, `request_id = 0` | 3A |
 | `0xFF` | `ERROR` | D→H | — | `status` (u8), `req_type` (u8) | 1 |
 
 ### 3.1 `GET_INFO` (resposta `0x82`)
@@ -145,6 +147,32 @@ Se a requisição for retransmitida idêntica, a resposta guardada é reenviada,
 | DebugLog: chamadas, bytes | u32 ×2 |
 | versão do TFLM | u8 + ASCII |
 | final do buffer de log do TFLM (até 128 bytes) | u8 + ASCII |
+
+### 3.5 Extensões da Fase 3A (firmware `hil_acq` ≥ 0.3.0, protocolo continua na versão 1)
+
+Aditivas, como na Fase 2: quadros, tipos e layouts anteriores **não mudam** (`GET_STATUS` continua com 62 bytes). O `hil_acq` anuncia o bit4 de `capabilities` (aquisição), responde `ERR_UNSUPPORTED` a `0x10` (sem inferência) e `ERR_UNKNOWN_TYPE` a `0x11`. Os firmwares `hil_node` e `hil_infer` **não** foram alterados: continuam respondendo `ERR_UNSUPPORTED` a `0x20–0x22`. Os tipos `0x23` e `0xC1` são definidos em `firmware/hil_acq/lib/tvacq/src/tvacq.h` (fora de `firmware/common`, para não alterar o código dos firmwares validados).
+
+| Tipo | Nome | Requisição | Resposta |
+|---|---|---|---|
+| `0x20` | `SET_MODE_ACQUISITION` | 12 B (abaixo) | `0xA0`: status + eco dos 12 B. `ERR_BUSY` durante a aquisição; `ERR_BAD_PAYLOAD` se inválido |
+| `0x21` | `START_ACQUISITION` | `session` u16, `max_samples` u32 (0 = até o STOP) | `0xA1`: abaixo. `ERR_BUSY` se já em aquisição |
+| `0x22` | `STOP_ACQUISITION` | vazio | `0xA2`: abaixo. O dispositivo **envia todos os blocos pendentes antes de responder**. Idempotente |
+| `0x23` | `GET_ACQ_STATUS` | vazio | `0xA3`: abaixo |
+| `0xC1` | `EVT_ACQ_BLOCK` | — (evento, `request_id = 0`) | abaixo |
+
+**Modo (12 B):** `source` u8 (0 = ADC GPIO36, 1 = PADRÃO), `pattern` u8 (0 contador, 1 hash, 2 extremos), `seed` u32, `rate_hz` u16 (**só 360**), `per_block` u8 (1–64), `diag` u8 (0/1: marca de tempo por amostra), `atten` u8 (**só 3** = 12 dB), `reserved` u8 (0).
+
+**Padrões** (função pura do índice k, 12 bits; `tvacq_pattern`): contador `(seed+k) & 0xFFF`; hash = finalizador murmur3 de `k·0x9E3779B1 + seed`, `& 0xFFF`; extremos = `{0, 4095, 1, 4094, 2048, 2047, 0x555, 0xAAA}[(seed+k) & 7]`. **São sequências numéricas de teste, não sinais.**
+
+**Grade de amostragem:** o período k é disparado em `LEAD + floor(k·10⁶/360)` µs (LEAD = 2000) desde o início do temporizador; os períodos alternam 2 777/2 778 µs com média exata de 2 777,78 µs.
+
+**Resposta do START (`0xA1`, 161 B):** status u8, session u16, modo (12 B), lead_us u32, rate_hz u16, adc_unit u8 (1), adc_channel u8 (0), gpio_output u8 (36), gpio_lo_plus u8 (32), gpio_lo_minus u8 (33), cali_scheme u8 (0 nenhum, 1 line fitting), cali_efuse u8 (0 Vref de eFuse, 1 Two-Point, 2 Vref padrão), n_pontos u8 (65), passo u16 (64), mV u16 × 65 (saída de `adc_cali_raw_to_voltage` para raw = 0, 64, …, 4032, 4095). O host converte código → mV por interpolação nessa tabela: **"mV estimado, exatidão não verificada"**.
+
+**Resposta do STOP (`0xA2`, 66 B):** status u8, state u8, session u16, samples u32 (amostras produzidas), blocks u32, overruns u32 (descartadas por anel cheio), missed u32 (períodos sem atendimento), crc32 u32 (CRC-32 encadeado dos valores u16 LE de **todas** as amostras produzidas), t0_us u64 (`esp_timer` no início), t_last_rel_us u32, max_late_us i32, sum_late_us i64 (atraso = instante da leitura − grade ideal), late_over_period u32, max_conv_us u32 (leitura do ADC + GPIOs), adc_errors u32, ring_max_fill u16, dropped_on_stop u32.
+
+**`GET_ACQ_STATUS` (`0xA3`, 29 B):** status u8, state u8 (0 IDLE, 1 RUNNING, 2 FINISHED), session u16, samples u32, blocks u32, overruns u32, missed u32, ring_fill u16, lo_now u8, raw_now u16, t_rel_now u32.
+
+**`EVT_ACQ_BLOCK` (`0xC1`):** cabeçalho de 24 B — session u16, block_seq u32, first_k u32, n u8, flags u8 (bit0 PADRÃO, bit1 diag), t_first_rel u32, overruns u32, missed u32 (acumulados) — seguido de `v` u16 × n, `lo` u8 × n (bit0 = nível de LO+ em GPIO32, bit1 = nível de LO− em GPIO33) e, com diag, `t_rel` u32 × n (µs desde t0, lido imediatamente antes da conversão). Tamanho: 24 + 3n (ou 24 + 7n com diag) ≤ 472 B. Blocos **não são confirmados nem retransmitidos** (D3-09): perdas aparecem como descontinuidade de `first_k`/`block_seq` e nos contadores.
 
 ## 4. Recepção e pacotes incompletos
 
