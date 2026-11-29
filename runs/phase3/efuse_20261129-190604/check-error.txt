@@ -1,0 +1,7 @@
+﻿# comando: espefuse.exe --chip esp32 --port COM5 check-error
+# exit: 0
+espefuse v5.4.0
+Connecting.........
+
+=== Run "check-error" command ===
+No errors detected.

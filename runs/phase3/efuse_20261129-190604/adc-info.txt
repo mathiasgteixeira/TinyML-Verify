@@ -1,0 +1,7 @@
+﻿# comando: espefuse.exe --chip esp32 --port COM5 adc-info
+# exit: 0
+espefuse v5.4.0
+Connecting......
+
+=== Run "adc-info" command ===
+ADC VRef calibration: 1093mV

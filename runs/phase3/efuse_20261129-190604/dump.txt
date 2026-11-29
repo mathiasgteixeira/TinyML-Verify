@@ -1,0 +1,10 @@
+﻿# comando: espefuse.exe --chip esp32 --port COM5 dump
+# exit: 0
+espefuse v5.4.0
+Connecting....
+
+=== Run "dump" command ===
+BLOCK0          (                ) [0 ] dump: 00000000 6c03cd00 00b5a0dd 0000a200 0000113a 01100000 00000004
+BLOCK1          (flash_encryption) [1 ] dump: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+BLOCK2          (secure_boot_v1 s) [2 ] dump: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+BLOCK3          (                ) [3 ] dump: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
