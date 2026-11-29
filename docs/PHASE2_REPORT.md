@@ -1,13 +1,28 @@
 # TinyML-Verify — Relatório da Fase 2 (Gate 2: inferência INT8 no ESP32)
 
-**Data:** 2026-11-27 (revisão 2, após a decisão da equipe sobre a divergência numérica)
+**Data:** 2026-11-27, revisão 2. **Revisão 3 em 2026-11-29**, após a aprovação da alternativa A e dos critérios revisados R1–R7 pela equipe.
 
 ## Status
 
-- **O critério original do Gate 2, igualdade bit a bit entre ESP32 e TFLite Python, NÃO foi atendido:** 24 de 2 608 saídas diferem.
-- **Decisão da equipe (alternativa A):** manter o TFLite Micro padrão no ESP32, sem modificar os kernels. O TFLite Python continua sendo a **referência de comparação**, e o TFLite Micro embarcado é a **implementação efetivamente avaliada**.
+- **O critério original do Gate 2, igualdade bit a bit entre ESP32 e TFLite Python, NÃO foi atendido:** 24 de 2 608 saídas diferem. Isso continua valendo e não é reclassificado.
+- **Decisão da equipe (alternativa A, aprovada):** manter o TFLite Micro padrão no ESP32, sem modificar os kernels. O TFLite Python continua sendo a **referência de comparação**, e o TFLite Micro embarcado é a **implementação efetivamente avaliada**.
 - As 24 divergências estão **preservadas sem alteração** (§3.2). **Nenhuma tolerância** foi aplicada.
-- **O Gate 2 não está declarado aprovado.** Em §8 há uma **proposta revisada de critérios de aceitação**, que aguarda aprovação.
+- **Critérios revisados R1–R7: aprovados pela equipe em 2026-11-29.** A avaliação critério a critério, com as limitações que permanecem, está em §8. **A aprovação formal do encerramento do Gate 2 cabe à equipe**, e a Fase 3 não foi iniciada.
+
+### Mapa das evidências (apresentação separada pedida pela equipe)
+
+| Tema | Seção |
+|---|---|
+| Equivalência do modelo incorporado | §1 e §8 (R1): SHA-256 no dispositivo e metadados |
+| Integridade dos vetores transmitidos | §1 e §8 (R1): CRC-32 e manifest congelado |
+| Comparação numérica Python × ESP32 | §2 e §3 |
+| Reprodução aritmética pelos códigos-fonte | §4 |
+| Latência e uso de memória | §5 |
+| Testes de regressão e compatibilidade | §6 |
+
+### Escopo físico (registro da equipe, 2026-11-29)
+
+O cabo de eletrodos **não está conectado** ao jack do AD8232, e não há voluntário para aquisição. **Não houve aquisição de ECG humano** nesta fase, e ela **não é requisito** do Gate 2. Toda a inferência usa os vetores congelados enviados pelo computador; os grupos `edge` e `random` não são ECG. A aquisição pelo AD8232 fica como atividade posterior, a planejar e validar separadamente.
 
 ## Papéis dos componentes da comparação
 
@@ -189,21 +204,26 @@ Só `Invoke()`, a 240 MHz, em série *stop-and-wait*, sem tráfego na UART duran
 2. **O critério de equivalência original não foi atendido.** Por decisão da equipe (alternativa A), os kernels não foram modificados, e é proposto o critério revisado de §8.
 3. **Ferramentas auxiliares acrescentadas:** emulador e reprodução por código-fonte, com o papel limitado descrito acima.
 
-## 8. Proposta revisada de critérios de aceitação do Gate 2 (aguarda aprovação)
+## 8. Critérios revisados de aceitação do Gate 2 (R1–R7, aprovados pela equipe em 2026-11-29)
 
-**Critério do plano aprovado (§10 do plano):** "G03–G05: 100% das saídas `output_int8` iguais à referência TFLite Python `BUILTIN_REF`". Resultado: **não atendido** (2 584/2 608).
+**Critério do plano aprovado (§10 do plano):** "G03–G05: 100% das saídas `output_int8` iguais à referência TFLite Python `BUILTIN_REF`". Resultado: **NÃO atendido** (2 584/2 608). Este resultado permanece registrado como está.
 
-**Critérios revisados propostos.** O critério original **continua sendo reportado**, mas deixa de ser o único requisito de aprovação:
+**Critérios revisados.** O critério original **continua sendo reportado** (R2), mas deixa de ser o único requisito de aprovação:
 
-| ID | Critério | Tipo | Situação na execução `20261127-030240` |
-|---|---|---|---|
-| R1 | Integridade: CRC-32 da entrada 100% igual; SHA-256 do modelo verificado no dispositivo; metadados bit a bit iguais ao Interpreter | aprovação | atendido |
-| R2 | **Comparação com a referência TFLite Python** (critério original), sempre reportada por grupo, com distribuição de Δ e lista completa das divergências, **sem tolerância** | reporte obrigatório | 2 584/2 608 iguais; 24 divergências listadas (§3.2) |
-| R3 | **Explicação integral das divergências:** cada divergência de R2 deve estar no conjunto previsto pela reprodução por código-fonte das versões ligadas (ESP-NN 1.3.2 + TFLM 1.4.0), e a reprodução deve coincidir com as saídas observadas no ESP32 em 100% dos vetores. **É um teste de consistência com ferramenta auxiliar, não uma prova de equivalência** | aprovação | 2 608/2 608; conjunto de divergências idêntico |
-| R4 | Determinismo: passadas repetidas e após reset idênticas | aprovação | atendido |
-| R5 | Robustez do protocolo e da UART (G06, G07) | aprovação | atendido |
-| R6 | Regressão da Fase 1 (18/18) e compatibilidade de formato com o cliente da Fase 1 (falhas só por expectativas documentadas) | aprovação | atendido |
-| R7 | Latência e memória medidas e registradas separadamente | registro | atendido |
+| ID | Critério | Tipo | Situação na execução `20261127-030240` | Natureza da evidência | Limitação que permanece |
+|---|---|---|---|---|---|
+| R1 | Integridade: CRC-32 da entrada 100% igual; SHA-256 do modelo verificado no dispositivo; metadados bit a bit iguais ao Interpreter | aprovação | **atendido** (CRC 3 808/3 808; SHA-256 `a09bca37…` no boot; metadados iguais) | observado no hardware | o CRC-32 detecta erro de transmissão, não adulteração intencional |
+| R2 | **Comparação com a referência TFLite Python** (critério original), por grupo, com distribuição de Δ e lista completa das divergências, **sem tolerância** | reporte obrigatório | **reportado**: 2 584/2 608 iguais; 24 divergências (§3.2), \|Δ\| ≤ 3 LSB | observado no hardware | **igualdade bit a bit não atendida**; o resultado vale só para os 2 608 vetores |
+| R3 | **Explicação integral das divergências:** cada divergência de R2 deve estar no conjunto previsto pela reprodução por código-fonte das versões ligadas (ESP-NN 1.3.2 + TFLM 1.4.0), e a reprodução deve coincidir com as saídas observadas no ESP32 em 100% dos vetores | aprovação | **atendido**: 2 608/2 608; conjunto de divergências idêntico | reprodução por código-fonte (ferramenta auxiliar) + inspeção do fonte e do binário | **não é prova formal nem equivalência universal**; os intermediários do ESP32 são inferidos, não observados; vale só para os vetores e as versões testados |
+| R4 | Determinismo: passadas repetidas e após reset idênticas | aprovação | **atendido** | observado no hardware | 3 passadas em uma única placa |
+| R5 | Robustez do protocolo e da UART (G06, G07) | aprovação | **atendido** | observado no hardware | cabeçalho sem autenticação (limitação documentada na Fase 1) |
+| R6 | Regressão da Fase 1 (18/18) e compatibilidade de formato com o cliente da Fase 1 (falhas só por expectativas documentadas) | aprovação | **atendido**: 18/18; cliente antigo 16/18, com as 2 falhas explicadas em §6 | observado no hardware | a mudança semântica do `0x10` afeta clientes antigos que o tratavam como reservado |
+| R7 | Latência e memória medidas e registradas separadamente | registro | **atendido** (§5) | observado no hardware | a causa da 1ª inferência mais lenta (~2,1 ms) é hipótese não verificada |
+
+**Limitações gerais que permanecem:**
+- placa única (módulo registrado como WROOM-32D, chip D0WD-V3 v3.1; divergência de identificação ainda aberta em `DECISIONS.md`);
+- nenhuma aquisição fisiológica; somente vetores enviados pelo computador;
+- os resultados valem para o firmware `dfb7484e` e as versões ESP-NN 1.3.2 e TFLM 1.4.0. Qualquer atualização do core exige repetir o Gate 2.
 
 **O que muda em relação ao plano:**
 - **(a)** A igualdade bit a bit com o TFLite Python passa de critério de aprovação a **reporte obrigatório** (R2).
@@ -216,7 +236,7 @@ Só `Invoke()`, a 240 MHz, em série *stop-and-wait*, sem tráfego na UART duran
 - o firmware e os kernels;
 - os demais testes.
 
-**Formulação proposta para o encerramento (se aprovada):** *"Gate 2 concluído sob os critérios revisados R1–R7. O critério original de igualdade bit a bit com o TFLite Python NÃO foi atendido (24/2 608 divergências de até 3 LSB), com origem identificada no arredondamento da requantização FULLY_CONNECTED do ESP-NN."*
+**Formulação de encerramento** (aplicável quando a equipe aprovar formalmente o encerramento): *"Gate 2 concluído sob os critérios revisados R1–R7. O critério original de igualdade bit a bit com o TFLite Python NÃO foi atendido (24/2 608 divergências de até 3 LSB), com origem identificada no arredondamento da requantização FULLY_CONNECTED do ESP-NN."*
 
 ## 9. Implicações registradas para as próximas fases
 
@@ -234,7 +254,9 @@ Só `Invoke()`, a 240 MHz, em série *stop-and-wait*, sem tráfego na UART duran
 | `6140c5f` | E3: `hil_infer` (SHA-256, `DebugLog` em RAM, `GET_MODEL_INFO`) |
 | `dfb7484` | E4: `INFER_INT8`, cliente e suíte `gate2`. **Firmware gravado e testado** |
 | `dd58505` | E5: execução do Gate 2, investigação inicial e relatório (revisão 1) |
-| (commits desta revisão) | investigação por código-fonte e binário, reprodução, documentação revisada |
+| `ad9b0b4` | investigação por código-fonte e binário, reprodução por código-fonte |
+| `a9bc4a8` | revisão 2 do relatório (decisão A, observado × inferido, proposta R1–R7) |
+| (commit desta revisão 3) | R1–R7 aprovados e avaliados; registro do escopo físico (AD8232 sem eletrodos) |
 
 Comandos de reprodução:
 
