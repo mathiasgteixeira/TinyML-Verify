@@ -1,0 +1,1 @@
+﻿sha256 do frames.jsonl original (= conteudo descomprimido do .gz): 2b74e40be70900fe3d33ab41db8faaa9772998cb115aa7a6f4e26b3a13ea4b30

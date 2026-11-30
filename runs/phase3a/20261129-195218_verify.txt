@@ -1,0 +1,172 @@
+﻿{
+ "run": "20261129-195218",
+ "summary": "7/7 aprovados",
+ "runs": {
+  "H-06_SP_1": {
+   "ok": true,
+   "checks": {
+    "crc32_files_equals_device": true,
+    "count_equals_device_samples": true,
+    "k_contiguous_from_0": true,
+    "lo_len_ok": true,
+    "pattern_exact_from_files": true,
+    "blocks_seq_0_to_n_in_order": true,
+    "blocks_no_duplicates": true,
+    "blocks_first_k_contiguous": true,
+    "blocks_count_equals_device": true,
+    "blocks_overruns_missed_zero_in_every_header": true,
+    "blocks_arrival_monotonic": true,
+    "timing_recomputed_equals_result": true
+   },
+   "n": 216000,
+   "source_label": "PADR�O NUM�RICO DE TESTE (hash, semente 20261129) � n�o � sinal",
+   "sha256": {
+    "blocks.jsonl.gz": "011fc0e529e2c60da6b0a69184510da9eebe9fb983aaa0269ca4f45687e21e36",
+    "k_u32le.bin": "38daf5b3dd034bf97e581bf04d45439f1270e652d21b1fd19cafffc9eafed543",
+    "lo_u8.bin": "ed33fecabbedea26d70e8bffa87c269c53cf9ef8b6e5d0aa8052d078f465e066",
+    "result.json": "4bb36439ffe6264a631b090ad5bb9aaa53947cdb190e50111d1708f2016450ad",
+    "samples_u16le.bin": "cb02f3f6d2846d906aa5e2f71e1f3260e3aafe3a131f5d157ff9836c0c928c49",
+    "t_rel_us_u32le.bin": "dcd319945132cc307203d0e84df309665886e96d18801fa9385f5a09a9f30822"
+   }
+  },
+  "H-06_SP_2": {
+   "ok": true,
+   "checks": {
+    "crc32_files_equals_device": true,
+    "count_equals_device_samples": true,
+    "k_contiguous_from_0": true,
+    "lo_len_ok": true,
+    "pattern_exact_from_files": true,
+    "blocks_seq_0_to_n_in_order": true,
+    "blocks_no_duplicates": true,
+    "blocks_first_k_contiguous": true,
+    "blocks_count_equals_device": true,
+    "blocks_overruns_missed_zero_in_every_header": true,
+    "blocks_arrival_monotonic": true,
+    "timing_recomputed_equals_result": true
+   },
+   "n": 216000,
+   "source_label": "PADR�O NUM�RICO DE TESTE (hash, semente 20261130) � n�o � sinal",
+   "sha256": {
+    "blocks.jsonl.gz": "94bb3adffffbc1e6d2b98fa166df2279752080e20542069b50ec0f57e42c8e7a",
+    "k_u32le.bin": "38daf5b3dd034bf97e581bf04d45439f1270e652d21b1fd19cafffc9eafed543",
+    "lo_u8.bin": "ed33fecabbedea26d70e8bffa87c269c53cf9ef8b6e5d0aa8052d078f465e066",
+    "result.json": "766f3e23c07e80f33c7f579a61f09458a69feeb85d6690e498fb9b244cc11f2d",
+    "samples_u16le.bin": "cb2f0b785c90a90d742b18d04a247177e68c443e6e009eb203049aa78359f96d",
+    "t_rel_us_u32le.bin": "04684beaaa1c93f8c84a21a3da4fd062da8f3054ab673b87b5092dd13e1d1882"
+   }
+  },
+  "H-06_SP_3": {
+   "ok": true,
+   "checks": {
+    "crc32_files_equals_device": true,
+    "count_equals_device_samples": true,
+    "k_contiguous_from_0": true,
+    "lo_len_ok": true,
+    "pattern_exact_from_files": true,
+    "blocks_seq_0_to_n_in_order": true,
+    "blocks_no_duplicates": true,
+    "blocks_first_k_contiguous": true,
+    "blocks_count_equals_device": true,
+    "blocks_overruns_missed_zero_in_every_header": true,
+    "blocks_arrival_monotonic": true,
+    "timing_recomputed_equals_result": true
+   },
+   "n": 216000,
+   "source_label": "PADR�O NUM�RICO DE TESTE (hash, semente 20261131) � n�o � sinal",
+   "sha256": {
+    "blocks.jsonl.gz": "738900dbf7bc92168ebeb702e3645b282108b18abe7c4a5b242b5b618ca457e4",
+    "k_u32le.bin": "38daf5b3dd034bf97e581bf04d45439f1270e652d21b1fd19cafffc9eafed543",
+    "lo_u8.bin": "ed33fecabbedea26d70e8bffa87c269c53cf9ef8b6e5d0aa8052d078f465e066",
+    "result.json": "c2366d20889983f2601cc97204a84bfb86ef4f10e6c3b6864822e3522798b12c",
+    "samples_u16le.bin": "79adef6c0f79383eced9926cb05091e447eea8480f7349d732c8469a5816a2d5",
+    "t_rel_us_u32le.bin": "912ed705604d2657fc34fccddc79d86b4807a320dee9067c217494686f0bd652"
+   }
+  },
+  "H-07_S0_1": {
+   "ok": true,
+   "checks": {
+    "crc32_files_equals_device": true,
+    "count_equals_device_samples": true,
+    "k_contiguous_from_0": true,
+    "lo_len_ok": true,
+    "pattern_exact_from_files": null,
+    "blocks_seq_0_to_n_in_order": true,
+    "blocks_no_duplicates": true,
+    "blocks_first_k_contiguous": true,
+    "blocks_count_equals_device": true,
+    "blocks_overruns_missed_zero_in_every_header": true,
+    "blocks_arrival_monotonic": true,
+    "timing_recomputed_equals_result": true
+   },
+   "n": 216000,
+   "source_label": "ADC GPIO36 no estado atual do circuito (AD8232 sem eletrodos) � n�o � ECG",
+   "sha256": {
+    "blocks.jsonl.gz": "3aeb041493b52876ad68454d3eb8e40628efa7ba425dbdf2be22deb065dcd2cc",
+    "k_u32le.bin": "38daf5b3dd034bf97e581bf04d45439f1270e652d21b1fd19cafffc9eafed543",
+    "lo_u8.bin": "ed33fecabbedea26d70e8bffa87c269c53cf9ef8b6e5d0aa8052d078f465e066",
+    "result.json": "1fba4d697dc890a45efa6fd55c33398a3d5c8b0d99bcd74a8d23741527059b6b",
+    "samples_u16le.bin": "bf8b3e624ea3473c7723197d73edf23477bd29c1b254a38564070c83d6ed1f53",
+    "t_rel_us_u32le.bin": "d413561b9f0f24b8346989cc9a56d54966b1af26bc739642f4d633aa4475d293"
+   }
+  },
+  "H-07_S0_2": {
+   "ok": true,
+   "checks": {
+    "crc32_files_equals_device": true,
+    "count_equals_device_samples": true,
+    "k_contiguous_from_0": true,
+    "lo_len_ok": true,
+    "pattern_exact_from_files": null,
+    "blocks_seq_0_to_n_in_order": true,
+    "blocks_no_duplicates": true,
+    "blocks_first_k_contiguous": true,
+    "blocks_count_equals_device": true,
+    "blocks_overruns_missed_zero_in_every_header": true,
+    "blocks_arrival_monotonic": true,
+    "timing_recomputed_equals_result": true
+   },
+   "n": 216000,
+   "source_label": "ADC GPIO36 no estado atual do circuito (AD8232 sem eletrodos) � n�o � ECG",
+   "sha256": {
+    "blocks.jsonl.gz": "76eed5037ff154dc69be97298bcc3e074d9f6c8d381f49856b7242727869ad7b",
+    "k_u32le.bin": "38daf5b3dd034bf97e581bf04d45439f1270e652d21b1fd19cafffc9eafed543",
+    "lo_u8.bin": "ed33fecabbedea26d70e8bffa87c269c53cf9ef8b6e5d0aa8052d078f465e066",
+    "result.json": "8e103a509323ad4f2c050fd0ba2a378ef7da29877e6a59862f98c4820a87cfd9",
+    "samples_u16le.bin": "75aff6d6e6e05ed5c1f6484a550151d643b939c7495c03d9ac1821411c1fae9b",
+    "t_rel_us_u32le.bin": "0a6d0a6fd2574844a6e48a3cd375146a1d06316941b2f4b26c15912d520a31aa"
+   }
+  },
+  "H-07_S0_3": {
+   "ok": true,
+   "checks": {
+    "crc32_files_equals_device": true,
+    "count_equals_device_samples": true,
+    "k_contiguous_from_0": true,
+    "lo_len_ok": true,
+    "pattern_exact_from_files": null,
+    "blocks_seq_0_to_n_in_order": true,
+    "blocks_no_duplicates": true,
+    "blocks_first_k_contiguous": true,
+    "blocks_count_equals_device": true,
+    "blocks_overruns_missed_zero_in_every_header": true,
+    "blocks_arrival_monotonic": true,
+    "timing_recomputed_equals_result": true
+   },
+   "n": 216000,
+   "source_label": "ADC GPIO36 no estado atual do circuito (AD8232 sem eletrodos) � n�o � ECG",
+   "sha256": {
+    "blocks.jsonl.gz": "fa06c33e6d2763caab8d23e976fe82d7eec4755c6c1bd5fdc3e2836848c9b090",
+    "k_u32le.bin": "38daf5b3dd034bf97e581bf04d45439f1270e652d21b1fd19cafffc9eafed543",
+    "lo_u8.bin": "ed33fecabbedea26d70e8bffa87c269c53cf9ef8b6e5d0aa8052d078f465e066",
+    "result.json": "9512359e4201627cecbf88fc189fa91d61377e5bbf73881c8b77c405581cbe50",
+    "samples_u16le.bin": "5fed2458a6f97e36d528361fb5d25f2f6326e3164180865fc2795ec77a3fa097",
+    "t_rel_us_u32le.bin": "506fce43066b89c957c8568f14860bb885992f16bbd0e813f016eddd8b3aca35"
+   }
+  }
+ },
+ "top_level_sha256": {
+  "results.json": "6d7ec4526c7054e5639cd894a01ef34ec52dd251057e0b7ff1a927a2b8b6ff6e"
+ }
+}
+CONSISTENTE

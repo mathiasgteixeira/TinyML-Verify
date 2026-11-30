@@ -1,0 +1,56 @@
+﻿{
+ "reference": "runs/gate2/20261127-030240",
+ "new": "runs/gate2/20261129-212135",
+ "output_column": [
+  "esp32_q",
+  "esp32_q"
+ ],
+ "same_keys": true,
+ "esp32_outputs_identical": true,
+ "n_compared": 3808,
+ "differences": [],
+ "mismatch_vs_tflite_ref": 42,
+ "mismatch_vs_tflite_new": 42,
+ "mismatch_sets_identical": true,
+ "summary_ref": "7/9 aprovados",
+ "summary_new": "7/9 aprovados",
+ "per_test": {
+  "G01": [
+   true,
+   true
+  ],
+  "G02": [
+   true,
+   true
+  ],
+  "G03": [
+   false,
+   false
+  ],
+  "G04a": [
+   true,
+   true
+  ],
+  "G04b": [
+   false,
+   false
+  ],
+  "G06": [
+   true,
+   true
+  ],
+  "G05": [
+   true,
+   true
+  ],
+  "G07": [
+   true,
+   true
+  ],
+  "G08": [
+   true,
+   true
+  ]
+ },
+ "regression_ok": true
+}

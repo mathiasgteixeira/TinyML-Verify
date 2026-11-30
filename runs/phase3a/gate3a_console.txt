@@ -1,0 +1,129 @@
+﻿[PASS] H-01 [HW-REMOTO] GET_INFO do hil_acq (capacidade ACQUISITION, build limpo, sem modelo) — fw 0.3.0 build 74623b44 caps ['PING', 'GET_INFO', 'GET_STATUS', 'ACQUISITION']
+[PASS] H-02 [HW-REMOTO] erros de protocolo da aquisição (nada é iniciado) — 14/14 com o erro esperado; estado IDLE
+[PASS] H-03 [HW-REMOTO] START retransmitido não reinicia; START/SET_MODE durante a aquisição → ERR_BUSY; parada automática em max_samples — 2 respostas idênticas; 1800 amostras; stop 0
+[PASS] H-04 [SIM no hardware real] padrões curtos (3 padrões × com/sem diag, 20 s cada): integridade amostra a amostra — 6/6
+[PASS] H-05 [HW-REMOTO] sobrecarga proposital do link → overruns contados no dispositivo = lacunas vistas no host — overruns 1239, lacunas no host 1239, recebidas 9561/10800
+  … SP execução 1 10800/216000 amostras, 300 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 21600/216000 amostras, 600 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 32400/216000 amostras, 900 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 43200/216000 amostras, 1200 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 54036/216000 amostras, 1501 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 64836/216000 amostras, 1801 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 75636/216000 amostras, 2101 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 86436/216000 amostras, 2401 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 97272/216000 amostras, 2702 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 108072/216000 amostras, 3002 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 118908/216000 amostras, 3303 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 129708/216000 amostras, 3603 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 140508/216000 amostras, 3903 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 151308/216000 amostras, 4203 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 162108/216000 amostras, 4503 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 172908/216000 amostras, 4803 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 183744/216000 amostras, 5104 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 194544/216000 amostras, 5404 blocos, lacunas 0, padrão≠ 0
+  … SP execução 1 205344/216000 amostras, 5704 blocos, lacunas 0, padrão≠ 0
+  SP execução 1: OK; jitter p99 1.0 µs; taxa ESP32 -0.000 ppm; host -7.5 ppm
+  … SP execução 2 10800/216000 amostras, 300 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 21636/216000 amostras, 601 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 32436/216000 amostras, 901 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 43236/216000 amostras, 1201 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 54072/216000 amostras, 1502 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 64872/216000 amostras, 1802 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 75672/216000 amostras, 2102 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 86472/216000 amostras, 2402 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 97308/216000 amostras, 2703 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 108108/216000 amostras, 3003 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 118908/216000 amostras, 3303 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 129708/216000 amostras, 3603 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 140544/216000 amostras, 3904 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 151344/216000 amostras, 4204 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 162144/216000 amostras, 4504 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 172980/216000 amostras, 4805 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 183780/216000 amostras, 5105 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 194580/216000 amostras, 5405 blocos, lacunas 0, padrão≠ 0
+  … SP execução 2 205416/216000 amostras, 5706 blocos, lacunas 0, padrão≠ 0
+  SP execução 2: OK; jitter p99 1.0 µs; taxa ESP32 0.000 ppm; host -7.4 ppm
+  … SP execução 3 10800/216000 amostras, 300 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 21600/216000 amostras, 600 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 32436/216000 amostras, 901 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 43236/216000 amostras, 1201 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 54072/216000 amostras, 1502 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 64872/216000 amostras, 1802 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 75672/216000 amostras, 2102 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 86472/216000 amostras, 2402 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 97308/216000 amostras, 2703 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 108108/216000 amostras, 3003 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 118908/216000 amostras, 3303 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 129708/216000 amostras, 3603 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 140544/216000 amostras, 3904 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 151344/216000 amostras, 4204 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 162144/216000 amostras, 4504 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 172944/216000 amostras, 4804 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 183780/216000 amostras, 5105 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 194580/216000 amostras, 5405 blocos, lacunas 0, padrão≠ 0
+  … SP execução 3 205380/216000 amostras, 5705 blocos, lacunas 0, padrão≠ 0
+  SP execução 3: OK; jitter p99 2.0 µs; taxa ESP32 -0.000 ppm; host -7.6 ppm
+[PASS] H-06 [SIM no hardware real] SP: padrão determinístico no hardware real, 3 × 10 min
+  … S0 execução 1 10800/216000 amostras, 300 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 21600/216000 amostras, 600 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 32436/216000 amostras, 901 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 43236/216000 amostras, 1201 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 54036/216000 amostras, 1501 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 64836/216000 amostras, 1801 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 75672/216000 amostras, 2102 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 86472/216000 amostras, 2402 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 97272/216000 amostras, 2702 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 108072/216000 amostras, 3002 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 118908/216000 amostras, 3303 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 129708/216000 amostras, 3603 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 140508/216000 amostras, 3903 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 151344/216000 amostras, 4204 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 162144/216000 amostras, 4504 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 172944/216000 amostras, 4804 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 183744/216000 amostras, 5104 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 194544/216000 amostras, 5404 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 1 205380/216000 amostras, 5705 blocos, lacunas 0, padrão≠ 0
+  S0 execução 1: OK; jitter p99 2.0 µs; taxa ESP32 -0.000 ppm; host -7.4 ppm
+  … S0 execução 2 10800/216000 amostras, 300 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 21600/216000 amostras, 600 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 32436/216000 amostras, 901 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 43236/216000 amostras, 1201 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 54072/216000 amostras, 1502 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 64872/216000 amostras, 1802 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 75672/216000 amostras, 2102 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 86472/216000 amostras, 2402 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 97272/216000 amostras, 2702 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 108072/216000 amostras, 3002 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 118908/216000 amostras, 3303 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 129708/216000 amostras, 3603 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 140508/216000 amostras, 3903 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 151308/216000 amostras, 4203 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 162144/216000 amostras, 4504 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 172944/216000 amostras, 4804 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 183744/216000 amostras, 5104 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 194544/216000 amostras, 5404 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 2 205380/216000 amostras, 5705 blocos, lacunas 0, padrão≠ 0
+  S0 execução 2: OK; jitter p99 2.0 µs; taxa ESP32 -0.000 ppm; host -7.3 ppm
+  … S0 execução 3 10800/216000 amostras, 300 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 21600/216000 amostras, 600 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 32400/216000 amostras, 900 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 43236/216000 amostras, 1201 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 54036/216000 amostras, 1501 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 64836/216000 amostras, 1801 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 75636/216000 amostras, 2101 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 86436/216000 amostras, 2401 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 97272/216000 amostras, 2702 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 108072/216000 amostras, 3002 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 118872/216000 amostras, 3302 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 129672/216000 amostras, 3602 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 140508/216000 amostras, 3903 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 151308/216000 amostras, 4203 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 162144/216000 amostras, 4504 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 172944/216000 amostras, 4804 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 183744/216000 amostras, 5104 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 194544/216000 amostras, 5404 blocos, lacunas 0, padrão≠ 0
+  … S0 execução 3 205380/216000 amostras, 5705 blocos, lacunas 0, padrão≠ 0
+  S0 execução 3: OK; jitter p99 6.0 µs; taxa ESP32 0.000 ppm; host -7.2 ppm
+[PASS] H-07 [HW-REMOTO] S0: ADC no estado atual (AD8232 sem eletrodos), 3 × 10 min
+
+7/7 aprovados — resultados em runs\phase3a\20261129-195218

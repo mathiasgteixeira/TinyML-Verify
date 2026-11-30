@@ -1,0 +1,60 @@
+﻿# esptool.exe --chip esp32 --port COM5 --baud 460800 --before default-reset --after hard-reset write-flash -z 0x10000 runs\phase3\backup_hil_infer_dfb7484e\device_readback\app_0x10000.bin (exit 0)
+esptool v5.4.0
+Serial port COM5:
+Connecting....
+Connected to ESP32 on COM5:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                a0:dd:6c:03:cd:00
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+Flash will be erased from 0x00010000 to 0x00065fff...
+Compressed 351248 bytes to 213611...
+Writing at 0x0001a06a ==                               7.7% 16.00kB/208.60kB [0s] 
+Writing at 0x00022ff9 ====>                           15.3% 32.00kB/208.60kB [0s] 
+Writing at 0x0002c570 ======>                         23.0% 48.00kB/208.60kB [1s] 
+Writing at 0x00031e5c =========                       30.7% 64.00kB/208.60kB [1s] 
+Writing at 0x000373e3 ===========>                    38.4% 80.00kB/208.60kB [1s] 
+Writing at 0x0003c58f =============>                  46.0% 96.00kB/208.60kB [2s] 
+Writing at 0x00041c7f ================                53.7% 112.00kB/208.60kB [2s] 
+Writing at 0x00046d92 ==================              61.4% 128.00kB/208.60kB [2s] 
+Writing at 0x0004bdc1 ====================>           69.0% 144.00kB/208.60kB [3s] 
+Writing at 0x000512db =======================         76.7% 160.00kB/208.60kB [3s] 
+Writing at 0x000591cf =========================       84.4% 176.00kB/208.60kB [4s] 
+Writing at 0x0005f812 ===========================>    92.0% 192.00kB/208.60kB [4s] 
+Writing at 0x000658ff =============================>  99.7% 208.00kB/208.60kB [4s] 
+Writing at 0x00065c10 ============================== 100.0% 208.60kB/208.60kB [4s] 
+Wrote 351248 bytes (213611 compressed) at 0x00010000 in 5.0 seconds (565.8 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...
+
+# verify-flash 0x10000 runs\phase3\backup_hil_infer_dfb7484e\device_readback\app_0x10000.bin (exit 0)
+esptool v5.4.0
+Serial port COM5:
+Connecting....
+Connected to ESP32 on COM5:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  40MHz
+MAC:                a0:dd:6c:03:cd:00
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+
+Configuring flash size...
+Verifying 0x55c10 (351248) bytes at 0x00010000 in flash against 'runs\phase3\backup_hil_infer_dfb7484e\device_readback\app_0x10000.bin'...
+Verification successful (digest matched).
+
+Hard resetting via RTS pin...
+
+# read-flash 0x10000 351248 (exit 0): sha256 0d8342f1bbccf33890221222391e8c333a4ec2b9537eeacea0c3ce8ae0ac7409

@@ -1,0 +1,1069 @@
+{
+ "meta": {
+  "run_id": "20261129-195218",
+  "port": "COM5",
+  "started_utc": "2026-11-29T23:52:18.569887+00:00",
+  "physical_condition": "AD8232 alimentado pela placa; cabo/jack de eletrodos DESCONECTADO; nenhuma fonte externa; nenhuma pessoa; pinagem informada pela equipe (D3-02): OUTPUT GPIO36, LO+ GPIO32, LO- GPIO33",
+  "minutes": 10.0,
+  "reps": 3,
+  "finished_utc": "2026-11-30T00:55:10.193150+00:00",
+  "final_status": {
+   "status": 0,
+   "uptime_ms": 3835151,
+   "rx_frames_ok": 128,
+   "rx_crc_errors": 0,
+   "rx_len_errors": 0,
+   "rx_timeouts": 0,
+   "rx_garbage_bytes": 0,
+   "rx_version_errors": 0,
+   "rx_unknown_type": 1,
+   "rx_bad_payload": 12,
+   "rx_duplicates": 1,
+   "tx_frames": 46878,
+   "tx_bytes": 11007409,
+   "rx_bytes": 1893,
+   "free_heap": 300360,
+   "min_free_heap": 282580,
+   "reset_reason": 1
+  },
+  "host_parser_stats": {
+   "frames_ok": 46671,
+   "crc_errors": 0,
+   "len_errors": 0,
+   "timeouts": 0,
+   "garbage_bytes": 0,
+   "bytes": 10949666
+  },
+  "stale_frames": 0,
+  "summary": "7/7 aprovados"
+ },
+ "results": [
+  {
+   "id": "H-01",
+   "name": "GET_INFO do hil_acq (capacidade ACQUISITION, build limpo, sem modelo)",
+   "passed": true,
+   "kind": "HW-REMOTO",
+   "info": {
+    "status": 0,
+    "protocol_version": 1,
+    "firmware_version": "0.3.0",
+    "capabilities": [
+     "PING",
+     "GET_INFO",
+     "GET_STATUS",
+     "ACQUISITION"
+    ],
+    "capabilities_raw": 23,
+    "max_payload": 512,
+    "baud": 115200,
+    "chip_model": 1,
+    "chip_revision": "v3.1",
+    "cores": 2,
+    "cpu_mhz": 240,
+    "flash_size": 4194304,
+    "mac": "a0:dd:6c:03:cd:00",
+    "build_id": "74623b44",
+    "model_id": ""
+   },
+   "status": {
+    "status": 0,
+    "uptime_ms": 64075,
+    "rx_frames_ok": 9,
+    "rx_crc_errors": 0,
+    "rx_len_errors": 0,
+    "rx_timeouts": 0,
+    "rx_garbage_bytes": 0,
+    "rx_version_errors": 0,
+    "rx_unknown_type": 0,
+    "rx_bad_payload": 0,
+    "rx_duplicates": 0,
+    "tx_frames": 209,
+    "tx_bytes": 57866,
+    "rx_bytes": 126,
+    "free_heap": 300360,
+    "min_free_heap": 282580,
+    "reset_reason": 1
+   },
+   "detail": "fw 0.3.0 build 74623b44 caps ['PING', 'GET_INFO', 'GET_STATUS', 'ACQUISITION']"
+  },
+  {
+   "id": "H-02",
+   "name": "erros de protocolo da aquisição (nada é iniciado)",
+   "passed": true,
+   "kind": "HW-REMOTO",
+   "cases": {
+    "mode len 11": true,
+    "mode rate 250": true,
+    "mode atten 0": true,
+    "mode per_block 0": true,
+    "mode per_block 65": true,
+    "mode source 2": true,
+    "mode pattern 3": true,
+    "mode diag 2": true,
+    "mode reserved 1": true,
+    "start len 5": true,
+    "stop com payload": true,
+    "acq_status com payload": true,
+    "INFER_INT8 (não suportado)": true,
+    "GET_MODEL_INFO (desconhecido)": true
+   },
+   "acq_status": {
+    "status": 0,
+    "state": 0,
+    "session": 1,
+    "samples": 3600,
+    "blocks": 100,
+    "overruns": 0,
+    "missed": 0,
+    "ring_fill": 0,
+    "lo_now": 3,
+    "raw_now": 1327,
+    "t_rel_now": 9999241,
+    "state_name": "IDLE"
+   },
+   "detail": "14/14 com o erro esperado; estado IDLE"
+  },
+  {
+   "id": "H-03",
+   "name": "START retransmitido não reinicia; START/SET_MODE durante a aquisição → ERR_BUSY; parada automática em max_samples",
+   "passed": true,
+   "kind": "HW-REMOTO",
+   "responses": 2,
+   "busy_start": true,
+   "busy_mode": true,
+   "mid_status": {
+    "status": 0,
+    "state": 1,
+    "session": 101,
+    "samples": 194,
+    "blocks": 5,
+    "overruns": 0,
+    "missed": 0,
+    "ring_fill": 14,
+    "lo_now": 3,
+    "raw_now": 1884,
+    "t_rel_now": 539317,
+    "state_name": "RUNNING"
+   },
+   "stop": {
+    "status": 0,
+    "state": 0,
+    "session": 101,
+    "samples": 1800,
+    "blocks": 50,
+    "overruns": 0,
+    "missed": 0,
+    "crc32": 2880046223,
+    "t0_us": 64444063,
+    "t_last_rel_us": 4999242,
+    "max_late_us": 22,
+    "sum_late_us": 35416,
+    "late_over_period": 0,
+    "max_conv_us": 42,
+    "adc_errors": 0,
+    "ring_max_fill": 36,
+    "dropped_on_stop": 0
+   },
+   "samples_received": 1800,
+   "detail": "2 respostas idênticas; 1800 amostras; stop 0"
+  },
+  {
+   "id": "H-04",
+   "name": "padrões curtos (3 padrões × com/sem diag, 20 s cada): integridade amostra a amostra",
+   "passed": true,
+   "kind": "SIM no hardware real",
+   "rows": [
+    {
+     "pattern": "counter",
+     "diag": 0,
+     "per_block": 64,
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": true,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "samples": 7200
+    },
+    {
+     "pattern": "counter",
+     "diag": 1,
+     "per_block": 36,
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": true,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "samples": 7200
+    },
+    {
+     "pattern": "hash",
+     "diag": 0,
+     "per_block": 64,
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": true,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "samples": 7200
+    },
+    {
+     "pattern": "hash",
+     "diag": 1,
+     "per_block": 36,
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": true,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "samples": 7200
+    },
+    {
+     "pattern": "extremes",
+     "diag": 0,
+     "per_block": 64,
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": true,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "samples": 7200
+    },
+    {
+     "pattern": "extremes",
+     "diag": 1,
+     "per_block": 36,
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": true,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "samples": 7200
+    }
+   ],
+   "detail": "6/6"
+  },
+  {
+   "id": "H-05",
+   "name": "sobrecarga proposital do link → overruns contados no dispositivo = lacunas vistas no host",
+   "passed": true,
+   "kind": "HW-REMOTO",
+   "stop": {
+    "status": 0,
+    "state": 0,
+    "session": 108,
+    "samples": 10800,
+    "blocks": 9561,
+    "overruns": 1239,
+    "missed": 0,
+    "crc32": 1902091889,
+    "t0_us": 195821192,
+    "t_last_rel_us": 29999242,
+    "max_late_us": 24,
+    "sum_late_us": 202892,
+    "late_over_period": 0,
+    "max_conv_us": 44,
+    "adc_errors": 0,
+    "ring_max_fill": 1024,
+    "dropped_on_stop": 0
+   },
+   "received": {
+    "samples": 9561,
+    "blocks": 9561,
+    "missing": 1239,
+    "gaps": [
+     [
+      5022,
+      5023
+     ],
+     [
+      5030,
+      5031
+     ],
+     [
+      5034,
+      5035
+     ],
+     [
+      5038,
+      5039
+     ],
+     [
+      5042,
+      5043
+     ],
+     [
+      5046,
+      5047
+     ],
+     [
+      5050,
+      5051
+     ],
+     [
+      5054,
+      5055
+     ],
+     [
+      5066,
+      5067
+     ],
+     [
+      5070,
+      5071
+     ],
+     [
+      5074,
+      5075
+     ],
+     [
+      5078,
+      5079
+     ],
+     [
+      5082,
+      5083
+     ],
+     [
+      5086,
+      5087
+     ],
+     [
+      5094,
+      5095
+     ],
+     [
+      5098,
+      5099
+     ],
+     [
+      5102,
+      5103
+     ],
+     [
+      5106,
+      5107
+     ],
+     [
+      5110,
+      5111
+     ],
+     [
+      5114,
+      5115
+     ]
+    ],
+    "duplicates": 0,
+    "out_of_order": 0,
+    "seq_errors": 0,
+    "pattern_mismatch": 0,
+    "first_mismatch": null,
+    "crc32_host": 2620506275,
+    "bad_blocks": []
+   },
+   "detail": "overruns 1239, lacunas no host 1239, recebidas 9561/10800"
+  },
+  {
+   "id": "H-06",
+   "name": "SP: padrão determinístico no hardware real, 3 × 10 min",
+   "passed": true,
+   "kind": "SIM no hardware real",
+   "runs": [
+    {
+     "dir": "H-06_SP_1",
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": true,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "timing": {
+      "n": 216000,
+      "latency_us_min": 19,
+      "latency_us_median": 19.0,
+      "latency_us_p99": 20,
+      "latency_us_max": 22,
+      "jitter_abs_us_p50": 0.0,
+      "jitter_abs_us_p99": 1.0,
+      "jitter_abs_us_p999": 1.0,
+      "jitter_abs_us_max": 3.0,
+      "interval_us_min": 2774,
+      "interval_us_max": 2781,
+      "interval_us_median": 2778,
+      "rate_hz_esp32_clock": 359.99999997627384,
+      "rate_ppm_esp32_clock": -6.590594736621824e-05,
+      "rate_method": "regressão t_rel × k, todas as amostras (relógio do próprio ESP32)",
+      "rate_ppm_esp32_clock_endpoints": 0.0003703721773717916
+     },
+     "host_rate": {
+      "rate_hz_host_clock": 359.99729234607656,
+      "rate_ppm_host_clock": -7.521260898424309,
+      "arrival_residual_ms_p99": 0.7340138749756817,
+      "arrival_residual_ms_max": 1.6782271113214058,
+      "duration_s": 599.9052158000413,
+      "n_blocks": 6000
+     },
+     "adc": {},
+     "lo": {
+      "n": 216000,
+      "LO+=0,LO-=0": 0,
+      "LO+=1,LO-=0": 0,
+      "LO+=0,LO-=1": 0,
+      "LO+=1,LO-=1": 216000,
+      "transitions": 0
+     },
+     "stop": {
+      "status": 0,
+      "state": 0,
+      "session": 109,
+      "samples": 216000,
+      "blocks": 6000,
+      "overruns": 0,
+      "missed": 0,
+      "crc32": 3449558105,
+      "t0_us": 230245865,
+      "t_last_rel_us": 599999241,
+      "max_late_us": 22,
+      "sum_late_us": 4172044,
+      "late_over_period": 0,
+      "max_conv_us": 42,
+      "adc_errors": 0,
+      "ring_max_fill": 36,
+      "dropped_on_stop": 0
+     }
+    },
+    {
+     "dir": "H-06_SP_2",
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": true,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "timing": {
+      "n": 216000,
+      "latency_us_min": 19,
+      "latency_us_median": 19.0,
+      "latency_us_p99": 20,
+      "latency_us_max": 22,
+      "jitter_abs_us_p50": 0.0,
+      "jitter_abs_us_p99": 1.0,
+      "jitter_abs_us_p999": 3.0,
+      "jitter_abs_us_max": 3.0,
+      "interval_us_min": 2775,
+      "interval_us_max": 2781,
+      "interval_us_median": 2778,
+      "rate_hz_esp32_clock": 360.0000000024287,
+      "rate_ppm_esp32_clock": 6.746381231437226e-06,
+      "rate_method": "regressão t_rel × k, todas as amostras (relógio do próprio ESP32)",
+      "rate_ppm_esp32_clock_endpoints": 0.0003703721773717916
+     },
+     "host_rate": {
+      "rate_hz_host_clock": 359.99733235726455,
+      "rate_ppm_host_clock": -7.41011870952768,
+      "arrival_residual_ms_p99": 0.6775023832462924,
+      "arrival_residual_ms_max": 1.8467573051961053,
+      "duration_s": 599.9040988000343,
+      "n_blocks": 6000
+     },
+     "adc": {},
+     "lo": {
+      "n": 216000,
+      "LO+=0,LO-=0": 0,
+      "LO+=1,LO-=0": 0,
+      "LO+=0,LO-=1": 0,
+      "LO+=1,LO-=1": 216000,
+      "transitions": 0
+     },
+     "stop": {
+      "status": 0,
+      "state": 0,
+      "session": 110,
+      "samples": 216000,
+      "blocks": 6000,
+      "overruns": 0,
+      "missed": 0,
+      "crc32": 2746187044,
+      "t0_us": 831017855,
+      "t_last_rel_us": 599999241,
+      "max_late_us": 22,
+      "sum_late_us": 4123901,
+      "late_over_period": 0,
+      "max_conv_us": 42,
+      "adc_errors": 0,
+      "ring_max_fill": 36,
+      "dropped_on_stop": 0
+     }
+    },
+    {
+     "dir": "H-06_SP_3",
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": true,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "timing": {
+      "n": 216000,
+      "latency_us_min": 19,
+      "latency_us_median": 20.0,
+      "latency_us_p99": 22,
+      "latency_us_max": 22,
+      "jitter_abs_us_p50": 0.0,
+      "jitter_abs_us_p99": 2.0,
+      "jitter_abs_us_p999": 2.0,
+      "jitter_abs_us_max": 2.0,
+      "interval_us_min": 2774,
+      "interval_us_max": 2781,
+      "interval_us_median": 2778,
+      "rate_hz_esp32_clock": 359.9999999722209,
+      "rate_ppm_esp32_clock": -7.716416394742964e-05,
+      "rate_method": "regressão t_rel × k, todas as amostras (relógio do próprio ESP32)",
+      "rate_ppm_esp32_clock_endpoints": 0.0003703721773717916
+     },
+     "host_rate": {
+      "rate_hz_host_clock": 359.997281883808,
+      "rate_ppm_host_clock": -7.550322755567329,
+      "arrival_residual_ms_p99": 0.7223555105558919,
+      "arrival_residual_ms_max": 2.5722561799176877,
+      "duration_s": 599.9041309999302,
+      "n_blocks": 6000
+     },
+     "adc": {},
+     "lo": {
+      "n": 216000,
+      "LO+=0,LO-=0": 0,
+      "LO+=1,LO-=0": 0,
+      "LO+=0,LO-=1": 0,
+      "LO+=1,LO-=1": 216000,
+      "transitions": 0
+     },
+     "stop": {
+      "status": 0,
+      "state": 0,
+      "session": 111,
+      "samples": 216000,
+      "blocks": 6000,
+      "overruns": 0,
+      "missed": 0,
+      "crc32": 1304796231,
+      "t0_us": 1431817995,
+      "t_last_rel_us": 599999242,
+      "max_late_us": 22,
+      "sum_late_us": 4273021,
+      "late_over_period": 0,
+      "max_conv_us": 47,
+      "adc_errors": 0,
+      "ring_max_fill": 36,
+      "dropped_on_stop": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-07",
+   "name": "S0: ADC no estado atual (AD8232 sem eletrodos), 3 × 10 min",
+   "passed": true,
+   "kind": "HW-REMOTO",
+   "runs": [
+    {
+     "dir": "H-07_S0_1",
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": null,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "timing": {
+      "n": 216000,
+      "latency_us_min": 19,
+      "latency_us_median": 20.0,
+      "latency_us_p99": 22,
+      "latency_us_max": 25,
+      "jitter_abs_us_p50": 0.0,
+      "jitter_abs_us_p99": 2.0,
+      "jitter_abs_us_p999": 5.0,
+      "jitter_abs_us_max": 5.0,
+      "interval_us_min": 2771,
+      "interval_us_max": 2784,
+      "interval_us_median": 2778,
+      "rate_hz_esp32_clock": 359.9999999921019,
+      "rate_ppm_esp32_clock": -2.193922821192018e-05,
+      "rate_method": "regressão t_rel × k, todas as amostras (relógio do próprio ESP32)",
+      "rate_ppm_esp32_clock_endpoints": 0.0003703721773717916
+     },
+     "host_rate": {
+      "rate_hz_host_clock": 359.9973248551212,
+      "rate_ppm_host_clock": -7.430957996712451,
+      "arrival_residual_ms_p99": 0.6956526670061411,
+      "arrival_residual_ms_max": 2.0353571997268127,
+      "duration_s": 599.9049301999621,
+      "n_blocks": 6000
+     },
+     "adc": {
+      "n": 216000,
+      "min": 0,
+      "max": 4095,
+      "mean": 1941.7871712962963,
+      "std": 504.1143944575608,
+      "distinct": 3052,
+      "n_zero": 87,
+      "n_4095": 133,
+      "top_codes": [
+       [
+        2559,
+        2490
+       ],
+       [
+        1535,
+        2035
+       ],
+       [
+        2352,
+        499
+       ],
+       [
+        2416,
+        499
+       ],
+       [
+        1360,
+        498
+       ],
+       [
+        1424,
+        495
+       ],
+       [
+        2480,
+        491
+       ],
+       [
+        2448,
+        489
+       ],
+       [
+        1456,
+        485
+       ],
+       [
+        1392,
+        484
+       ]
+      ],
+      "mean_mv_estimated": 1696.361652126736,
+      "std_mv_estimated_local_slope": 382.33124708492244
+     },
+     "lo": {
+      "n": 216000,
+      "LO+=0,LO-=0": 0,
+      "LO+=1,LO-=0": 0,
+      "LO+=0,LO-=1": 0,
+      "LO+=1,LO-=1": 216000,
+      "transitions": 0
+     },
+     "stop": {
+      "status": 0,
+      "state": 0,
+      "session": 112,
+      "samples": 216000,
+      "blocks": 6000,
+      "overruns": 0,
+      "missed": 0,
+      "crc32": 956538458,
+      "t0_us": 2032621823,
+      "t_last_rel_us": 599999242,
+      "max_late_us": 25,
+      "sum_late_us": 4317240,
+      "late_over_period": 0,
+      "max_conv_us": 42,
+      "adc_errors": 0,
+      "ring_max_fill": 36,
+      "dropped_on_stop": 0
+     }
+    },
+    {
+     "dir": "H-07_S0_2",
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": null,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "timing": {
+      "n": 216000,
+      "latency_us_min": 19,
+      "latency_us_median": 20.0,
+      "latency_us_p99": 22,
+      "latency_us_max": 22,
+      "jitter_abs_us_p50": 0.0,
+      "jitter_abs_us_p99": 2.0,
+      "jitter_abs_us_p999": 2.0,
+      "jitter_abs_us_max": 2.0,
+      "interval_us_min": 2774,
+      "interval_us_max": 2781,
+      "interval_us_median": 2778,
+      "rate_hz_esp32_clock": 359.9999999626362,
+      "rate_ppm_esp32_clock": -0.00010378831127866306,
+      "rate_method": "regressão t_rel × k, todas as amostras (relógio do próprio ESP32)",
+      "rate_ppm_esp32_clock_endpoints": 0.0003703721773717916
+     },
+     "host_rate": {
+      "rate_hz_host_clock": 359.99737843650325,
+      "rate_ppm_host_clock": -7.282120824347871,
+      "arrival_residual_ms_p99": 0.6782653456433563,
+      "arrival_residual_ms_max": 1.82460547791831,
+      "duration_s": 599.9044071000535,
+      "n_blocks": 6000
+     },
+     "adc": {
+      "n": 216000,
+      "min": 0,
+      "max": 4095,
+      "mean": 1940.6800648148148,
+      "std": 495.4137747068152,
+      "distinct": 2526,
+      "n_zero": 44,
+      "n_4095": 42,
+      "top_codes": [
+       [
+        2559,
+        2338
+       ],
+       [
+        1535,
+        2036
+       ],
+       [
+        2224,
+        541
+       ],
+       [
+        2320,
+        524
+       ],
+       [
+        2256,
+        517
+       ],
+       [
+        1680,
+        511
+       ],
+       [
+        2288,
+        508
+       ],
+       [
+        1648,
+        498
+       ],
+       [
+        2192,
+        495
+       ],
+       [
+        2160,
+        487
+       ]
+      ],
+      "mean_mv_estimated": 1695.4794266493057,
+      "std_mv_estimated_local_slope": 375.73250910741694
+     },
+     "lo": {
+      "n": 216000,
+      "LO+=0,LO-=0": 0,
+      "LO+=1,LO-=0": 0,
+      "LO+=0,LO-=1": 0,
+      "LO+=1,LO-=1": 216000,
+      "transitions": 0
+     },
+     "stop": {
+      "status": 0,
+      "state": 0,
+      "session": 113,
+      "samples": 216000,
+      "blocks": 6000,
+      "overruns": 0,
+      "missed": 0,
+      "crc32": 1885132249,
+      "t0_us": 2633471865,
+      "t_last_rel_us": 599999242,
+      "max_late_us": 22,
+      "sum_late_us": 4327313,
+      "late_over_period": 0,
+      "max_conv_us": 41,
+      "adc_errors": 0,
+      "ring_max_fill": 36,
+      "dropped_on_stop": 0
+     }
+    },
+    {
+     "dir": "H-07_S0_3",
+     "passed": true,
+     "checks": {
+      "complete": true,
+      "no_gaps": true,
+      "no_duplicates": true,
+      "no_out_of_order": true,
+      "block_seq_continuous": true,
+      "session_and_flags_ok": true,
+      "pattern_exact": null,
+      "crc32_equal": true,
+      "device_overruns_zero": true,
+      "device_missed_zero": true,
+      "device_late_over_period_zero": true,
+      "device_adc_errors_zero": true,
+      "device_dropped_on_stop_zero": true,
+      "host_frame_crc_errors_zero": true,
+      "blocks_equal": true
+     },
+     "timing": {
+      "n": 216000,
+      "latency_us_min": 19,
+      "latency_us_median": 19.0,
+      "latency_us_p99": 25,
+      "latency_us_max": 28,
+      "jitter_abs_us_p50": 0.0,
+      "jitter_abs_us_p99": 6.0,
+      "jitter_abs_us_p999": 6.0,
+      "jitter_abs_us_max": 9.0,
+      "interval_us_min": 2768,
+      "interval_us_max": 2787,
+      "interval_us_median": 2778,
+      "rate_hz_esp32_clock": 360.00000000251947,
+      "rate_ppm_esp32_clock": 6.998623902632062e-06,
+      "rate_method": "regressão t_rel × k, todas as amostras (relógio do próprio ESP32)",
+      "rate_ppm_esp32_clock_endpoints": -0.004629650884879766
+     },
+     "host_rate": {
+      "rate_hz_host_clock": 359.99741980726816,
+      "rate_ppm_host_clock": -7.167202032865028,
+      "arrival_residual_ms_p99": 0.7199052948047047,
+      "arrival_residual_ms_max": 1.5802762042454077,
+      "duration_s": 599.904285299941,
+      "n_blocks": 6000
+     },
+     "adc": {
+      "n": 216000,
+      "min": 669,
+      "max": 3175,
+      "mean": 1939.1495694444445,
+      "std": 617.3150998059465,
+      "distinct": 2241,
+      "n_zero": 0,
+      "n_4095": 0,
+      "top_codes": [
+       [
+        2559,
+        2460
+       ],
+       [
+        1535,
+        1292
+       ],
+       [
+        2704,
+        667
+       ],
+       [
+        1168,
+        634
+       ],
+       [
+        2672,
+        577
+       ],
+       [
+        1136,
+        574
+       ],
+       [
+        1200,
+        567
+       ],
+       [
+        1104,
+        567
+       ],
+       [
+        2736,
+        565
+       ],
+       [
+        2768,
+        547
+       ]
+      ],
+      "mean_mv_estimated": 1694.2598131510417,
+      "std_mv_estimated_local_slope": 468.18510748363536
+     },
+     "lo": {
+      "n": 216000,
+      "LO+=0,LO-=0": 0,
+      "LO+=1,LO-=0": 0,
+      "LO+=0,LO-=1": 0,
+      "LO+=1,LO-=1": 216000,
+      "transitions": 0
+     },
+     "stop": {
+      "status": 0,
+      "state": 0,
+      "session": 114,
+      "samples": 216000,
+      "blocks": 6000,
+      "overruns": 0,
+      "missed": 0,
+      "crc32": 2813059305,
+      "t0_us": 3234332803,
+      "t_last_rel_us": 599999244,
+      "max_late_us": 28,
+      "sum_late_us": 4301189,
+      "late_over_period": 0,
+      "max_conv_us": 42,
+      "adc_errors": 0,
+      "ring_max_fill": 36,
+      "dropped_on_stop": 0
+     }
+    }
+   ]
+  }
+ ]
+}

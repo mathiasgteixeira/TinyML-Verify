@@ -1,0 +1,31 @@
+﻿{
+ "run": "20261129-212135",
+ "summary": "7/9 aprovados",
+ "manifest_sha256_matches_run": true,
+ "frozen_files_intact": true,
+ "rows_per_pass_set": {
+  "p1/edge": 8,
+  "p1/random": 2000,
+  "p1/xtest": 600,
+  "p2/xtest": 600,
+  "p3_pos_reset/xtest": 600
+ },
+ "mismatch_per_pass_set": {
+  "p1/random": 15,
+  "p1/xtest": 9,
+  "p2/xtest": 9,
+  "p3_pos_reset/xtest": 9
+ },
+ "csv_matches_results": true,
+ "crc_all_equal_in_csv": true,
+ "build_id": "dfb7484e",
+ "build_commit": "dfb7484e28b994577d19a559764ad1fbcc929fbd",
+ "build_clean": true,
+ "firmware_unchanged_since_build_commit": true,
+ "sha256": {
+  "comparison.csv": "e547d3fdc1dcf81536536f154169c30877f6647d0d5ef22bc89bc265ee02513b",
+  "frames.jsonl.gz": "eaaef463b8b5a0f41e4cb6021b05c1ed44e2cbf03585e9c582a265140609a4e6",
+  "results.json": "abc218d34256e3cf20b65a0755be5b7532db3b42ae85dda44de91f42d0be1da8"
+ }
+}
+CONSISTENTE
