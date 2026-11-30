@@ -8,7 +8,7 @@
 - **Restrição operacional:** só acesso USB/serial remoto. Nenhuma alteração física, medição externa, conexão de fonte ou manipulação do AD8232.
 - A Fase 3 é dividida em **Fase 3A** (remota: software, simulação e leitura do hardware por software) e **Fase 3B** (validação física, **pendente**, não iniciada e não planejada para execução agora).
 - **A3, A4 e A7 continuam metas propostas** (§13). As partes que exigem instrumento passam para a Fase 3B e **não são flexibilizadas**: ficam registradas como "não verificadas".
-- **Executado até agora:** só a leitura das eFuses de calibração do ADC (§12). **Nenhum firmware da Fase 3 foi implementado.**
+- ~~Executado até agora: só a leitura das eFuses~~ — **Atualização 2026-11-29 (noite): Fase 3A EXECUTADA** (aprovada pela equipe). Resultados em `docs/PHASE3A_REPORT.md`: suíte remota 7/7; 6 × 10 min com 0 perdas e CRC igual; A1, A2, A2b, A2c, A5, A9, A11 atendidos; metas A3a e A4a atendidas pelo relógio do ESP32; A6a e A7r registrados. `hil_infer` restaurado e regressão do Gate 2 idêntica. **Fase 3B continua pendente** (A3b, A4b, A6b, A7, A8, A10, T3-F07).
 
 Base: `fcf4013` (Gate 2 aprovado sob R1–R7, decisão F2-GATE em `DECISIONS.md`) + commits locais `4746c79`, `48cc53a`.
 
@@ -358,6 +358,14 @@ Cada etapa em commit separado, sem push sem autorização. Nenhuma etapa altera 
 **Nota sobre a gravação remota (E3-4/E3-5):** gravar o `hil_acq` substitui temporariamente o `hil_infer` na flash da placa. O código e o binário do `hil_infer` continuam no repositório, e ele é regravado e conferido ao final (T3-H06). Isso exige sua aprovação explícita junto com este plano.
 
 ---
+
+### 11.1 Notas de execução (Fase 3A aprovada em 2026-11-29)
+
+Desvios de implementação em relação ao texto do plano, sem efeito nos critérios:
+- **Núcleos invertidos:** a tarefa de aquisição e a interrupção do temporizador ficaram no **núcleo 0**; o `loop()` do Arduino (protocolo, UART e montagem de blocos) ficou no **núcleo 1**, onde o core já o executa. O plano dizia o contrário. O objetivo, separar a temporização da comunicação, continua atendido, e a interrupção da UART não divide núcleo com a do temporizador.
+- **Biblioteca `tvacq` em `firmware/hil_acq/lib/`**, não em `firmware/common/`: assim `firmware/common` (usado por `hil_node` e `hil_infer`) não muda, e a verificação de evidências do Gate 2 continua válida.
+- **Gravação só da região do app (`0x10000`)**: bootloader e partições do `hil_acq` são idênticos aos do `hil_infer` (`docs/PHASE3A_FLASH_PROCEDURE.md`).
+- **D3-05** foi implementado como proposto (grade exata `LEAD + floor(k·10⁶/360)` µs, equivalente ao acumulador fracionário).
 
 ## 12. Leitura das eFuses de calibração do ADC (T3-H00, executado em 2026-11-29)
 

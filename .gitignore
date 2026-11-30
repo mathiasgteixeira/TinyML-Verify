@@ -7,6 +7,9 @@ __pycache__/
 # Builds PlatformIO / ESP-IDF
 .pio/
 build/
+# Nota (Fase 3A): esta regra também exclui runs/phase3/backup_hil_infer_dfb7484e/build/, uma cópia
+# REDUNDANTE do build do hil_infer. A cópia versionada e oficial para restauração é
+# runs/phase3/backup_hil_infer_dfb7484e/device_readback/ (mesmos SHA-256; docs/PHASE3A_FLASH_PROCEDURE.md §1.1).
 sdkconfig.old
 
 # Saídas regeneráveis da auditoria
